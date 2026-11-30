@@ -7,7 +7,7 @@ import { FamiliarityLevel } from '../../../types/base';
 import { apiService } from '../../../lib/api';
 import { FAMILIARITY_LABELS } from '../../shared/constants/familiarity';
 
-import { WordQuiz } from './WordQuiz';
+import { clickShowAnswer, WordQuizWithFooter } from './wordQuizTestHelpers';
 
 const RED_LABEL = FAMILIARITY_LABELS[FamiliarityLevel.RED];
 const YELLOW_LABEL = FAMILIARITY_LABELS[FamiliarityLevel.YELLOW];
@@ -43,7 +43,7 @@ describe('WordQuiz', () => {
     );
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={1}
         onQuizComplete={noop}
@@ -61,7 +61,7 @@ describe('WordQuiz', () => {
     );
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={1}
         onQuizComplete={noop}
@@ -81,7 +81,7 @@ describe('WordQuiz', () => {
     vi.spyOn(apiService, 'getRandomWords').mockResolvedValue([buildWord()]);
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={1}
         onQuizComplete={noop}
@@ -96,7 +96,7 @@ describe('WordQuiz', () => {
       screen.queryByRole('button', { name: RED_LABEL }),
     ).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
 
     expect(screen.getByRole('button', { name: RED_LABEL })).toBeInTheDocument();
     expect(
@@ -118,7 +118,7 @@ describe('WordQuiz', () => {
       .mockResolvedValue(buildWord());
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={2}
         onQuizComplete={noop}
@@ -127,7 +127,7 @@ describe('WordQuiz', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
 
     await user.click(
       screen.getByRole('checkbox', { name: 'Set a reminder note' }),
@@ -162,7 +162,7 @@ describe('WordQuiz', () => {
       .mockResolvedValue(buildWord());
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={1}
         onQuizComplete={noop}
@@ -171,7 +171,7 @@ describe('WordQuiz', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     await user.click(screen.getByRole('button', { name: RED_LABEL }));
 
     await waitFor(() =>
@@ -193,7 +193,7 @@ describe('WordQuiz', () => {
     const onError = vi.fn();
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={1}
         onQuizComplete={noop}
@@ -203,7 +203,7 @@ describe('WordQuiz', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     await user.click(screen.getByRole('button', { name: GREEN_LABEL }));
 
     expect(await screen.findByText('update failed')).toBeInTheDocument();
@@ -221,7 +221,7 @@ describe('WordQuiz', () => {
     const onQuizComplete = vi.fn();
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.RED]}
         questionCount={1}
         onQuizComplete={onQuizComplete}
@@ -230,7 +230,7 @@ describe('WordQuiz', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     await user.click(screen.getByRole('button', { name: GREEN_LABEL }));
 
     await waitFor(() =>
@@ -258,7 +258,7 @@ describe('WordQuiz', () => {
     const updateSpy = vi.spyOn(apiService, 'updateWordFields');
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.YELLOW]}
         questionCount={2}
         onQuizComplete={noop}
@@ -267,7 +267,7 @@ describe('WordQuiz', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     await user.click(screen.getByRole('button', { name: 'Next' }));
 
     expect(
@@ -291,7 +291,7 @@ describe('WordQuiz', () => {
       .mockReturnValue(updatePromise);
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={2}
         onQuizComplete={noop}
@@ -300,7 +300,7 @@ describe('WordQuiz', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     const familiarButton = screen.getByRole('button', { name: GREEN_LABEL });
     await user.click(familiarButton);
     await user.click(familiarButton);
@@ -315,7 +315,7 @@ describe('WordQuiz', () => {
     await screen.findByRole('heading', { name: 'banana' });
 
     expect(
-      screen.getByRole('button', { name: 'Show Answer' }),
+      await screen.findByRole('button', { name: 'Show Answer' }),
     ).not.toBeDisabled();
   });
 
@@ -327,7 +327,7 @@ describe('WordQuiz', () => {
     );
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={1}
         onQuizComplete={noop}
@@ -336,7 +336,7 @@ describe('WordQuiz', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     await user.click(screen.getByRole('button', { name: GREEN_LABEL }));
 
     await screen.findByText('update failed');
@@ -353,7 +353,7 @@ describe('WordQuiz', () => {
     const updateSpy = vi.spyOn(apiService, 'updateWordFields');
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={1}
         onQuizComplete={noop}
@@ -362,7 +362,7 @@ describe('WordQuiz', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     expect(
       screen.getByRole('button', { name: GREEN_LABEL }),
     ).toBeInTheDocument();

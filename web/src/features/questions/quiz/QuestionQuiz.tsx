@@ -3,6 +3,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { QuestionQuizResult } from '../../../types/api';
 import { QuizLoadingScreen } from '../../shared/components/QuizLoadingScreen';
 import { ReminderNoteInput } from '../../shared/components/ReminderNoteInput';
+import { NextActionProps } from '../../shared/components/QuizFooterActionButton';
 import { FormErrorMessage } from '../../../components/ui/FormErrorMessage';
 import { apiService } from '../../../lib/api';
 import { getApiErrorMessage } from '../../../lib/apiErrorMessage';
@@ -13,14 +14,6 @@ import { useQuestionQuizData } from './hooks/useQuestionQuizData';
 import { useQuestionReminder } from './hooks/useQuestionReminder';
 import { useShuffledOptions } from './hooks/useShuffledOptions';
 import { formatAccuracyWithCount } from './utils/formatAccuracy';
-
-export interface NextActionProps {
-  onClick: () => void;
-  label: string;
-  disabled?: boolean;
-  loading?: boolean;
-  className?: string;
-}
 
 interface QuestionQuizProps {
   questionCount: number;

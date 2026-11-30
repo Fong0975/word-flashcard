@@ -12,6 +12,10 @@ import { InvalidQuizConfigScreen } from '../../shared/components/InvalidQuizConf
 import { getFamiliarityGlowClass } from '../../shared/constants/familiarity';
 
 import { WordQuiz } from './WordQuiz';
+import {
+  WordQuizFooter,
+  WordQuizFooterContent,
+} from './components/WordQuizFooter';
 import { WordQuizResults } from './WordQuizResults';
 
 type PageState = 'quiz' | 'results';
@@ -53,6 +57,8 @@ export const WordQuizPage: React.FC = () => {
 
   const [pageState, setPageState] = useState<PageState>('quiz');
   const [results, setResults] = useState<WordQuizResult[]>([]);
+  const [footerContent, setFooterContent] =
+    useState<WordQuizFooterContent | null>(null);
   const [glowFamiliarity, setGlowFamiliarity] = useState<
     FamiliarityLevel | undefined
   >();
@@ -87,6 +93,7 @@ export const WordQuizPage: React.FC = () => {
     <>
       <DetailPageLayout
         onBack={handleBackButton}
+        compact={pageState === 'quiz' && footerContent?.type === 'rating'}
         cardClassName={
           pageState === 'quiz' && glowFamiliarity
             ? getFamiliarityGlowClass(glowFamiliarity)
@@ -102,6 +109,7 @@ export const WordQuizPage: React.FC = () => {
                   perCategoryCounts={perCategoryCounts}
                   onQuizComplete={handleQuizComplete}
                   onBackToHome={handleBackButton}
+                  onFooterChange={setFooterContent}
                   onFamiliarityGlowChange={setGlowFamiliarity}
                 />
               </div>
@@ -111,7 +119,9 @@ export const WordQuizPage: React.FC = () => {
           </>
         }
         footer={
-          pageState === 'results' ? (
+          pageState === 'quiz' && footerContent ? (
+            <WordQuizFooter content={footerContent} />
+          ) : pageState === 'results' ? (
             <QuizResultsFooter
               onRetakeQuiz={handleRetakeQuiz}
               onBackToHome={handleBackToHome}

@@ -6,7 +6,7 @@ import { FamiliarityLevel } from '../../../types/base';
 import { apiService } from '../../../lib/api';
 import { FAMILIARITY_LABELS } from '../../shared/constants/familiarity';
 
-import { WordQuiz } from './WordQuiz';
+import { clickShowAnswer, WordQuizWithFooter } from './wordQuizTestHelpers';
 
 const RED_LABEL = FAMILIARITY_LABELS[FamiliarityLevel.RED];
 const GREEN_LABEL = FAMILIARITY_LABELS[FamiliarityLevel.GREEN];
@@ -44,7 +44,7 @@ describe('WordQuiz quiz_session_id', () => {
       .mockResolvedValue(buildWord());
 
     render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.GREEN]}
         questionCount={2}
         onQuizComplete={noop}
@@ -53,7 +53,7 @@ describe('WordQuiz quiz_session_id', () => {
     );
 
     await screen.findByRole('heading', { name: 'apple' });
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     await user.click(screen.getByRole('button', { name: GREEN_LABEL }));
 
     await screen.findByRole('heading', { name: 'banana' });

@@ -4,8 +4,9 @@ import type { Mock } from 'vitest';
 
 import { Question } from '../../../types/api';
 import { apiService } from '../../../lib/api';
+import type { NextActionProps } from '../../shared/components/QuizFooterActionButton';
 
-import { QuestionQuiz, NextActionProps } from './QuestionQuiz';
+import { QuestionQuiz } from './QuestionQuiz';
 
 // Companion to QuestionQuiz.test.tsx, split out to stay under the project's
 // max-lines limit. Covers the answer outcome reported for the card glow as the

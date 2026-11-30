@@ -1,8 +1,7 @@
 import type { Mock } from 'vitest';
 
 import { Question } from '../../../types/api';
-
-import type { NextActionProps } from './QuestionQuiz';
+import type { NextActionProps } from '../../shared/components/QuizFooterActionButton';
 
 export const buildQuestion = (overrides: Partial<Question> = {}): Question => ({
   id: 1,

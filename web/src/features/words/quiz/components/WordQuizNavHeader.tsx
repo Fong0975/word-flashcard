@@ -27,7 +27,7 @@ export const WordQuizNavHeader: React.FC<WordQuizNavHeaderProps> = ({
   onPrev,
   onNext,
 }) => (
-  <div className='mb-6 shrink-0'>
+  <div className={`shrink-0 ${showAnswer ? 'mb-2 lg:mb-3' : 'mb-6'}`}>
     {/* Navigation + Progress Bar */}
     <div className='flex items-center gap-3'>
       {/* Prev button */}
@@ -91,16 +91,13 @@ export const WordQuizNavHeader: React.FC<WordQuizNavHeaderProps> = ({
     </div>
 
     {showAnswer && (
-      <div className='mt-4 mb-2 text-center md:mt-8 md:mb-4'>
+      <div className='mt-2 text-center md:mt-3'>
         {/* Centered Word Display */}
-        <h1 className='mb-4 text-4xl font-bold text-gray-900 md:text-4xl lg:text-6xl dark:text-white'>
+        <h1 className='mb-2 text-4xl font-bold text-gray-900 md:text-4xl lg:text-6xl dark:text-white'>
           {currentWord.word}
         </h1>
 
-        <FamiliarityBar
-          familiarity={familiarity}
-          className='mb-2 w-40 md:mb-4'
-        />
+        <FamiliarityBar familiarity={familiarity} className='w-40' />
       </div>
     )}
   </div>

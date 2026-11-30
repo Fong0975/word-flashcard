@@ -18,9 +18,10 @@ import { WordQuizNavHeader } from './components/WordQuizNavHeader';
 import { WordQuestionDisplay } from './components/WordQuestionDisplay';
 import { PronunciationControls } from './components/PronunciationControls';
 import { WordDefinitionsPanel } from './components/WordDefinitionsPanel';
-import { FamiliarityRatingButtons } from './components/FamiliarityRatingButtons';
+import type { WordQuizFooterContent } from './components/WordQuizFooter';
 import { useWordQuizData } from './hooks/useWordQuizData';
 import { useWordQuizStep } from './hooks/useWordQuizStep';
+import { useWordQuizFooter } from './hooks/useWordQuizFooter';
 
 interface WordQuizProps {
   selectedFamiliarity: readonly FamiliarityLevel[];
@@ -29,6 +30,11 @@ interface WordQuizProps {
   onQuizComplete: (results: WordQuizResult[]) => void;
   onBackToHome: () => void;
   onError?: (message: string) => void;
+  /**
+   * Reports the controls for the page footer, or `null` whenever no word is on
+   * screen. Must be referentially stable.
+   */
+  onFooterChange?: (content: WordQuizFooterContent | null) => void;
   /**
    * Reports the familiarity the surrounding card should glow with: the level
    * being submitted, else the word's latest rating. `undefined` whenever no
@@ -44,6 +50,7 @@ export const WordQuiz: React.FC<WordQuizProps> = ({
   onQuizComplete,
   onBackToHome,
   onError,
+  onFooterChange,
   onFamiliarityGlowChange,
 }) => {
   const { state, setState, words, error, setError } = useWordQuizData({
@@ -175,6 +182,16 @@ export const WordQuiz: React.FC<WordQuizProps> = ({
     }
   };
 
+  useWordQuizFooter({
+    onFooterChange,
+    isWordOnScreen,
+    showAnswer,
+    isProcessing,
+    processingLevel,
+    onShowAnswer: handleNext,
+    onRate: handleFamiliaritySelect,
+  });
+
   if (error) {
     return (
       <QuizErrorScreen
@@ -223,17 +240,6 @@ export const WordQuiz: React.FC<WordQuizProps> = ({
               hasUkUrl={hasUkUrl}
               hasUsUrl={hasUsUrl}
             />
-
-            {/* Bottom Action */}
-            <div className='shrink-0 text-center'>
-              <button
-                onClick={handleNext}
-                disabled={isProcessing}
-                className='glass-button-primary w-full rounded-lg px-8 py-3 font-medium'
-              >
-                Show Answer
-              </button>
-            </div>
           </div>
         ) : (
           // Stage 2: Word details and familiarity selection
@@ -266,18 +272,11 @@ export const WordQuiz: React.FC<WordQuizProps> = ({
                 onTextChange={setReminderText}
               />
 
-              <div className='mb-6 text-center'>
+              <div className='text-center'>
                 <p className='text-gray-600 lg:text-lg dark:text-gray-400'>
                   How familiar are you with this word?
                 </p>
               </div>
-
-              {/* Familiarity Buttons */}
-              <FamiliarityRatingButtons
-                onSelect={handleFamiliaritySelect}
-                disabled={isProcessing}
-                loadingLevel={processingLevel}
-              />
             </div>
           </div>
         )}
