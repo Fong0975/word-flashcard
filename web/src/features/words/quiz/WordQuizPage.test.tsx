@@ -41,6 +41,16 @@ vi.mock('./WordQuiz', () => ({
       >
         Report Show Answer Action
       </button>
+      <button
+        onClick={() =>
+          props.onFooterChange?.({
+            type: 'rating',
+            rating: { onSelect: vi.fn() },
+          })
+        }
+      >
+        Report Rating Footer
+      </button>
       <span data-testid='word-quiz-props'>
         {JSON.stringify({
           selectedFamiliarity: props.selectedFamiliarity,
@@ -214,6 +224,26 @@ describe('WordQuizPage', () => {
     expect(
       screen.queryByRole('button', { name: 'Show Answer' }),
     ).not.toBeInTheDocument();
+  });
+
+  it('tightens the footer spacing only while the rating controls are shown', async () => {
+    const user = userEvent.setup();
+    renderPage('/word/quiz?count=5&familiarity=green');
+
+    await user.click(
+      screen.getByRole('button', { name: 'Report Show Answer Action' }),
+    );
+    expect(
+      screen.getByRole('button', { name: 'Show Answer' }).parentElement,
+    ).toHaveClass('py-3');
+
+    await user.click(
+      screen.getByRole('button', { name: 'Report Rating Footer' }),
+    );
+    expect(
+      screen.getByRole('button', { name: 'Familiar' }).parentElement
+        ?.parentElement,
+    ).toHaveClass('py-2');
   });
 
   describe('state transitions', () => {

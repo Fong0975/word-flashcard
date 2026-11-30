@@ -74,6 +74,39 @@ describe('DetailPageLayout', () => {
 
   it.each([
     {
+      name: 'regular by default',
+      compact: undefined,
+      bodyClasses: ['pt-3', 'lg:pt-6', 'pb-2', 'lg:pb-4'],
+      footerClasses: ['py-3', 'lg:py-6'],
+    },
+    {
+      name: 'tightened when compact',
+      compact: true,
+      bodyClasses: ['pt-2', 'lg:pt-3', 'pb-1', 'lg:pb-2'],
+      footerClasses: ['py-2', 'lg:py-3'],
+    },
+  ])('vertical spacing: $name', ({ compact, bodyClasses, footerClasses }) => {
+    render(
+      <MemoryRouter>
+        <DetailPageLayout
+          onBack={vi.fn()}
+          body={<p>Body content</p>}
+          footer={<p>Footer content</p>}
+          compact={compact}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Body content').parentElement).toHaveClass(
+      ...bodyClasses,
+    );
+    expect(screen.getByText('Footer content').parentElement).toHaveClass(
+      ...footerClasses,
+    );
+  });
+
+  it.each([
+    {
       name: 'keeps only the glass panel classes when omitted',
       cardClassName: undefined,
       expected:

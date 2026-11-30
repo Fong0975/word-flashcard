@@ -93,6 +93,7 @@ export const WordQuizPage: React.FC = () => {
     <>
       <DetailPageLayout
         onBack={handleBackButton}
+        compact={pageState === 'quiz' && footerContent?.type === 'rating'}
         cardClassName={
           pageState === 'quiz' && glowFamiliarity
             ? getFamiliarityGlowClass(glowFamiliarity)
