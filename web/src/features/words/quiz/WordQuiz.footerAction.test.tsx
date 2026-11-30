@@ -9,8 +9,7 @@ import { apiService } from '../../../lib/api';
 import { WordQuiz } from './WordQuiz';
 
 // Companion to WordQuiz.test.tsx, split out to stay under the project's
-// max-lines limit. Covers the "Show Answer" action reported for the page
-// footer.
+// max-lines limit. Covers the controls reported for the page footer.
 
 const buildWord = (overrides: Partial<Word> = {}): Word => ({
   id: 1,
@@ -29,10 +28,17 @@ describe('WordQuiz footer action', () => {
     vi.restoreAllMocks();
   });
 
-  it('reports Show Answer only during the question stage and clears it on unmount', async () => {
+  it('reports the controls matching each stage and clears them on unmount', async () => {
     const user = userEvent.setup();
     vi.spyOn(apiService, 'getRandomWords').mockResolvedValue([buildWord()]);
-    const onNextAction = vi.fn();
+    const onFooterChange = vi.fn();
+    const showAnswerContent = expect.objectContaining({
+      type: 'showAnswer',
+      action: expect.objectContaining({
+        label: 'Show Answer',
+        disabled: false,
+      }),
+    });
 
     const { unmount } = render(
       <WordQuiz
@@ -40,33 +46,38 @@ describe('WordQuiz footer action', () => {
         questionCount={1}
         onQuizComplete={noop}
         onBackToHome={noop}
-        onNextAction={onNextAction}
+        onFooterChange={onFooterChange}
       />,
     );
 
-    expect(onNextAction).toHaveBeenLastCalledWith(null);
+    expect(onFooterChange).toHaveBeenLastCalledWith(null);
 
     await screen.findByRole('heading', { name: 'apple' });
     await waitFor(() =>
-      expect(onNextAction).toHaveBeenLastCalledWith(
-        expect.objectContaining({ label: 'Show Answer', disabled: false }),
-      ),
+      expect(onFooterChange).toHaveBeenLastCalledWith(showAnswerContent),
     );
     expect(
       screen.queryByRole('button', { name: 'Show Answer' }),
     ).not.toBeInTheDocument();
 
-    act(() => onNextAction.mock.lastCall?.[0].onClick());
-    await waitFor(() => expect(onNextAction).toHaveBeenLastCalledWith(null));
+    act(() => onFooterChange.mock.lastCall?.[0].action.onClick());
+    await waitFor(() =>
+      expect(onFooterChange).toHaveBeenLastCalledWith({
+        type: 'rating',
+        rating: {
+          onSelect: expect.any(Function),
+          disabled: false,
+          loadingLevel: null,
+        },
+      }),
+    );
 
     await user.click(screen.getByRole('button', { name: 'Previous' }));
     await waitFor(() =>
-      expect(onNextAction).toHaveBeenLastCalledWith(
-        expect.objectContaining({ label: 'Show Answer' }),
-      ),
+      expect(onFooterChange).toHaveBeenLastCalledWith(showAnswerContent),
     );
 
     unmount();
-    expect(onNextAction).toHaveBeenLastCalledWith(null);
+    expect(onFooterChange).toHaveBeenLastCalledWith(null);
   });
 });

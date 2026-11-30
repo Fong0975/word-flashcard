@@ -6,6 +6,7 @@ import { WordQuizResult } from '../../../types/api';
 import { FamiliarityLevel } from '../../../types/base';
 
 import { WordQuizPage } from './WordQuizPage';
+import type { WordQuizFooterContent } from './components/WordQuizFooter';
 
 const mockNavigate = vi.fn();
 const mockActionClick = vi.fn();
@@ -27,16 +28,14 @@ vi.mock('./WordQuiz', () => ({
     perCategoryCounts?: { red: number; yellow: number; green: number };
     onQuizComplete: (results: WordQuizResult[]) => void;
     onFamiliarityGlowChange?: (level: FamiliarityLevel | undefined) => void;
-    onNextAction?: (
-      action: { onClick: () => void; label: string } | null,
-    ) => void;
+    onFooterChange?: (content: WordQuizFooterContent | null) => void;
   }) => (
     <div>
       <button
         onClick={() =>
-          props.onNextAction?.({
-            onClick: mockActionClick,
-            label: 'Show Answer',
+          props.onFooterChange?.({
+            type: 'showAnswer',
+            action: { onClick: mockActionClick, label: 'Show Answer' },
           })
         }
       >
@@ -201,7 +200,7 @@ describe('WordQuizPage', () => {
     });
   });
 
-  it('renders the reported action as a footer button, and drops it on the results view', async () => {
+  it('renders the reported footer controls, and drops them on the results view', async () => {
     const user = userEvent.setup();
     renderPage('/word/quiz?count=5&familiarity=green');
 

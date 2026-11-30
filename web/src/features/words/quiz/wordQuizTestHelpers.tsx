@@ -2,26 +2,26 @@ import React, { useState } from 'react';
 import { screen } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 
-import {
-  QuizFooterActionButton,
-  NextActionProps,
-} from '../../shared/components/QuizFooterActionButton';
-
 import { WordQuiz } from './WordQuiz';
+import {
+  WordQuizFooter,
+  WordQuizFooterContent,
+} from './components/WordQuizFooter';
 
 /**
- * Renders `WordQuiz` together with the footer action it reports, standing in
+ * Renders `WordQuiz` together with the footer controls it reports, standing in
  * for the footer `WordQuizPage` provides.
  */
 export const WordQuizWithFooter: React.FC<
-  Omit<React.ComponentProps<typeof WordQuiz>, 'onNextAction'>
+  Omit<React.ComponentProps<typeof WordQuiz>, 'onFooterChange'>
 > = props => {
-  const [nextAction, setNextAction] = useState<NextActionProps | null>(null);
+  const [footerContent, setFooterContent] =
+    useState<WordQuizFooterContent | null>(null);
 
   return (
     <>
-      <WordQuiz {...props} onNextAction={setNextAction} />
-      {nextAction && <QuizFooterActionButton {...nextAction} />}
+      <WordQuiz {...props} onFooterChange={setFooterContent} />
+      {footerContent && <WordQuizFooter content={footerContent} />}
     </>
   );
 };

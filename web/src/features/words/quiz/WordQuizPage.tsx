@@ -9,13 +9,13 @@ import { useQuizExitGuard } from '../../shared/hooks/useQuizExitGuard';
 import { QuizExitConfirmDialog } from '../../shared/components/QuizExitConfirmDialog';
 import { QuizResultsFooter } from '../../shared/components/QuizResultsFooter';
 import { InvalidQuizConfigScreen } from '../../shared/components/InvalidQuizConfigScreen';
-import {
-  QuizFooterActionButton,
-  NextActionProps,
-} from '../../shared/components/QuizFooterActionButton';
 import { getFamiliarityGlowClass } from '../../shared/constants/familiarity';
 
 import { WordQuiz } from './WordQuiz';
+import {
+  WordQuizFooter,
+  WordQuizFooterContent,
+} from './components/WordQuizFooter';
 import { WordQuizResults } from './WordQuizResults';
 
 type PageState = 'quiz' | 'results';
@@ -57,7 +57,8 @@ export const WordQuizPage: React.FC = () => {
 
   const [pageState, setPageState] = useState<PageState>('quiz');
   const [results, setResults] = useState<WordQuizResult[]>([]);
-  const [nextAction, setNextAction] = useState<NextActionProps | null>(null);
+  const [footerContent, setFooterContent] =
+    useState<WordQuizFooterContent | null>(null);
   const [glowFamiliarity, setGlowFamiliarity] = useState<
     FamiliarityLevel | undefined
   >();
@@ -107,7 +108,7 @@ export const WordQuizPage: React.FC = () => {
                   perCategoryCounts={perCategoryCounts}
                   onQuizComplete={handleQuizComplete}
                   onBackToHome={handleBackButton}
-                  onNextAction={setNextAction}
+                  onFooterChange={setFooterContent}
                   onFamiliarityGlowChange={setGlowFamiliarity}
                 />
               </div>
@@ -117,8 +118,8 @@ export const WordQuizPage: React.FC = () => {
           </>
         }
         footer={
-          pageState === 'quiz' && nextAction ? (
-            <QuizFooterActionButton {...nextAction} />
+          pageState === 'quiz' && footerContent ? (
+            <WordQuizFooter content={footerContent} />
           ) : pageState === 'results' ? (
             <QuizResultsFooter
               onRetakeQuiz={handleRetakeQuiz}
