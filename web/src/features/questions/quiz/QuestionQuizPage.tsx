@@ -8,9 +8,13 @@ import { useQuizExitGuard } from '../../shared/hooks/useQuizExitGuard';
 import { QuizExitConfirmDialog } from '../../shared/components/QuizExitConfirmDialog';
 import { QuizResultsFooter } from '../../shared/components/QuizResultsFooter';
 import { InvalidQuizConfigScreen } from '../../shared/components/InvalidQuizConfigScreen';
+import {
+  QuizFooterActionButton,
+  NextActionProps,
+} from '../../shared/components/QuizFooterActionButton';
 import { getAnswerGlowClass } from '../../shared/constants/quiz';
 
-import { QuestionQuiz, NextActionProps } from './QuestionQuiz';
+import { QuestionQuiz } from './QuestionQuiz';
 import { QuestionQuizResults } from './QuestionQuizResults';
 
 type PageState = 'quiz' | 'results';
@@ -96,24 +100,7 @@ export const QuestionQuizPage: React.FC = () => {
         }
         footer={
           pageState === 'quiz' && nextAction ? (
-            <button
-              onClick={nextAction.onClick}
-              disabled={nextAction.disabled || nextAction.loading}
-              className={nextAction.className}
-            >
-              {nextAction.loading ? (
-                <div className='flex items-center justify-center'>
-                  <div
-                    aria-hidden='true'
-                    data-testid='footer-action-spinner'
-                    className='mr-2 h-4 w-4 animate-spin rounded-full border-b-2 border-white'
-                  ></div>
-                  {nextAction.label}
-                </div>
-              ) : (
-                nextAction.label
-              )}
-            </button>
+            <QuizFooterActionButton {...nextAction} />
           ) : pageState === 'results' ? (
             <QuizResultsFooter
               onRetakeQuiz={handleRetakeQuiz}

@@ -8,6 +8,7 @@ import { FamiliarityLevel } from '../../../types/base';
 import { WordQuizPage } from './WordQuizPage';
 
 const mockNavigate = vi.fn();
+const mockActionClick = vi.fn();
 
 vi.mock('react-router-dom', async () => ({
   ...(await vi.importActual('react-router-dom')),
@@ -26,8 +27,21 @@ vi.mock('./WordQuiz', () => ({
     perCategoryCounts?: { red: number; yellow: number; green: number };
     onQuizComplete: (results: WordQuizResult[]) => void;
     onFamiliarityGlowChange?: (level: FamiliarityLevel | undefined) => void;
+    onNextAction?: (
+      action: { onClick: () => void; label: string } | null,
+    ) => void;
   }) => (
     <div>
+      <button
+        onClick={() =>
+          props.onNextAction?.({
+            onClick: mockActionClick,
+            label: 'Show Answer',
+          })
+        }
+      >
+        Report Show Answer Action
+      </button>
       <span data-testid='word-quiz-props'>
         {JSON.stringify({
           selectedFamiliarity: props.selectedFamiliarity,
@@ -185,6 +199,22 @@ describe('WordQuizPage', () => {
         'glass-glow',
       );
     });
+  });
+
+  it('renders the reported action as a footer button, and drops it on the results view', async () => {
+    const user = userEvent.setup();
+    renderPage('/word/quiz?count=5&familiarity=green');
+
+    await user.click(
+      screen.getByRole('button', { name: 'Report Show Answer Action' }),
+    );
+    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    expect(mockActionClick).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: 'Complete Quiz' }));
+    expect(
+      screen.queryByRole('button', { name: 'Show Answer' }),
+    ).not.toBeInTheDocument();
   });
 
   describe('state transitions', () => {

@@ -9,6 +9,10 @@ import { useQuizExitGuard } from '../../shared/hooks/useQuizExitGuard';
 import { QuizExitConfirmDialog } from '../../shared/components/QuizExitConfirmDialog';
 import { QuizResultsFooter } from '../../shared/components/QuizResultsFooter';
 import { InvalidQuizConfigScreen } from '../../shared/components/InvalidQuizConfigScreen';
+import {
+  QuizFooterActionButton,
+  NextActionProps,
+} from '../../shared/components/QuizFooterActionButton';
 import { getFamiliarityGlowClass } from '../../shared/constants/familiarity';
 
 import { WordQuiz } from './WordQuiz';
@@ -53,6 +57,7 @@ export const WordQuizPage: React.FC = () => {
 
   const [pageState, setPageState] = useState<PageState>('quiz');
   const [results, setResults] = useState<WordQuizResult[]>([]);
+  const [nextAction, setNextAction] = useState<NextActionProps | null>(null);
   const [glowFamiliarity, setGlowFamiliarity] = useState<
     FamiliarityLevel | undefined
   >();
@@ -102,6 +107,7 @@ export const WordQuizPage: React.FC = () => {
                   perCategoryCounts={perCategoryCounts}
                   onQuizComplete={handleQuizComplete}
                   onBackToHome={handleBackButton}
+                  onNextAction={setNextAction}
                   onFamiliarityGlowChange={setGlowFamiliarity}
                 />
               </div>
@@ -111,7 +117,9 @@ export const WordQuizPage: React.FC = () => {
           </>
         }
         footer={
-          pageState === 'results' ? (
+          pageState === 'quiz' && nextAction ? (
+            <QuizFooterActionButton {...nextAction} />
+          ) : pageState === 'results' ? (
             <QuizResultsFooter
               onRetakeQuiz={handleRetakeQuiz}
               onBackToHome={handleBackToHome}

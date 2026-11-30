@@ -6,7 +6,7 @@ import { FamiliarityLevel } from '../../../types/base';
 import { apiService } from '../../../lib/api';
 import { FAMILIARITY_LABELS } from '../../shared/constants/familiarity';
 
-import { WordQuiz } from './WordQuiz';
+import { clickShowAnswer, WordQuizWithFooter } from './wordQuizTestHelpers';
 
 const GREEN_LABEL = FAMILIARITY_LABELS[FamiliarityLevel.GREEN];
 
@@ -50,7 +50,7 @@ describe('WordQuiz familiarity glow', () => {
     const onFamiliarityGlowChange = vi.fn();
 
     const { unmount } = render(
-      <WordQuiz
+      <WordQuizWithFooter
         selectedFamiliarity={[FamiliarityLevel.RED]}
         questionCount={2}
         onQuizComplete={noop}
@@ -71,7 +71,7 @@ describe('WordQuiz familiarity glow', () => {
     );
     expect(screen.getByText('Familiarity: red')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Show Answer' }));
+    await clickShowAnswer(user);
     await user.click(screen.getByRole('button', { name: GREEN_LABEL }));
     expect(onFamiliarityGlowChange).toHaveBeenLastCalledWith(
       FamiliarityLevel.GREEN,

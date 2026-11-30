@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { WordQuizResult } from '../../../types/api';
 import { FamiliarityLevel } from '../../../types/base';
@@ -6,6 +6,7 @@ import { QuizLoadingScreen } from '../../shared/components/QuizLoadingScreen';
 import { QuizErrorScreen } from '../../shared/components/QuizErrorScreen';
 import { useReminderNote } from '../../shared/hooks/useReminderNote';
 import { ReminderNoteInput } from '../../shared/components/ReminderNoteInput';
+import { NextActionProps } from '../../shared/components/QuizFooterActionButton';
 import { apiService } from '../../../lib/api';
 import { getApiErrorMessage } from '../../../lib/apiErrorMessage';
 import { generateQuizSessionId } from '../../../utils/quizSessionId';
@@ -30,6 +31,11 @@ interface WordQuizProps {
   onBackToHome: () => void;
   onError?: (message: string) => void;
   /**
+   * Reports the "Show Answer" action for the page footer, or `null` whenever
+   * it is unavailable. Must be referentially stable.
+   */
+  onNextAction?: (action: NextActionProps | null) => void;
+  /**
    * Reports the familiarity the surrounding card should glow with: the level
    * being submitted, else the word's latest rating. `undefined` whenever no
    * word is on screen (loading, error, completed, unmounted).
@@ -44,6 +50,7 @@ export const WordQuiz: React.FC<WordQuizProps> = ({
   onQuizComplete,
   onBackToHome,
   onError,
+  onNextAction,
   onFamiliarityGlowChange,
 }) => {
   const { state, setState, words, error, setError } = useWordQuizData({
@@ -175,6 +182,32 @@ export const WordQuiz: React.FC<WordQuizProps> = ({
     }
   };
 
+  // handleNext is recreated on every render. Reporting it directly would update
+  // the page's state on every render and loop, so the reported action calls it
+  // through a ref instead.
+  const handleNextRef = useRef(handleNext);
+  useEffect(() => {
+    handleNextRef.current = handleNext;
+  });
+
+  const canShowAnswer = isWordOnScreen && !showAnswer;
+
+  useEffect(() => {
+    onNextAction?.(
+      canShowAnswer
+        ? {
+            onClick: () => handleNextRef.current(),
+            label: 'Show Answer',
+            disabled: isProcessing,
+            className:
+              'glass-button-primary w-full rounded-lg px-8 py-3 font-medium md:text-lg',
+          }
+        : null,
+    );
+  }, [onNextAction, canShowAnswer, isProcessing]);
+
+  useEffect(() => () => onNextAction?.(null), [onNextAction]);
+
   if (error) {
     return (
       <QuizErrorScreen
@@ -223,17 +256,6 @@ export const WordQuiz: React.FC<WordQuizProps> = ({
               hasUkUrl={hasUkUrl}
               hasUsUrl={hasUsUrl}
             />
-
-            {/* Bottom Action */}
-            <div className='shrink-0 text-center'>
-              <button
-                onClick={handleNext}
-                disabled={isProcessing}
-                className='glass-button-primary w-full rounded-lg px-8 py-3 font-medium'
-              >
-                Show Answer
-              </button>
-            </div>
           </div>
         ) : (
           // Stage 2: Word details and familiarity selection
