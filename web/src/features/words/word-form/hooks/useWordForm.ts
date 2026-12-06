@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
 import { Word } from '../../../../types/api';
 import { FamiliarityLevel } from '../../../../types/base';
+import { useSyncOnChange } from '../../../../hooks/ui/useSyncOnChange';
 import { useReminderNote } from '../../../shared/hooks/useReminderNote';
 import { WordFormData } from '../types';
 
@@ -53,13 +54,13 @@ export const useWordForm = ({ mode, word, isOpen }: UseWordFormProps) => {
   } = useReminderNote();
 
   // Initialize form values when modal opens or word changes
-  useEffect(() => {
+  useSyncOnChange([mode, word, isOpen], () => {
     if ((mode === 'edit' && word) || mode === 'create') {
       const initial = getInitialValues(mode, word);
       setFormData({ word: initial.word, familiarity: initial.familiarity });
       initReminder(initial.reminder);
     }
-  }, [mode, word, isOpen, initReminder]);
+  });
 
   // Form field handlers
   const handleWordChange = useCallback((value: string) => {

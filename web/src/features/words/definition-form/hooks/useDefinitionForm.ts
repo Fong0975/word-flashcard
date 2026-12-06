@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 import { apiService } from '../../../../lib/api';
+import { useSyncOnChange } from '../../../../hooks/ui/useSyncOnChange';
 import { getApiErrorMessage } from '../../../../lib/apiErrorMessage';
 import { WordDefinition } from '../../../../types/api';
 import { DefinitionForm } from '../types';
@@ -98,13 +99,13 @@ export const useDefinitionForm = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Reset or populate form when modal opens/closes
-  useEffect(() => {
+  useSyncOnChange([isOpen, mode, definition], () => {
     if (!isOpen) {
       setFormData(createEmptyFormData());
     } else if ((mode === 'edit' && definition) || mode === 'add') {
       setFormData(getInitialFormData(mode, definition));
     }
-  }, [isOpen, mode, definition]);
+  });
 
   // Form handlers
   const handlePartOfSpeechChange = (pos: string, checked: boolean) => {
