@@ -55,6 +55,7 @@ export const LogUnreadProvider: React.FC<{ children: React.ReactNode }> = ({
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial fetch on mount; setState runs after the awaited request
     refresh();
 
     const timer = setInterval(refresh, POLL_INTERVAL_MS);
