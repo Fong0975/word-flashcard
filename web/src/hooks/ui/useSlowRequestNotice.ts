@@ -5,7 +5,9 @@
  * threshold, so the UI can reassure the user that work is still in progress.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
+
+import { useLatestRef } from './useLatestRef';
 
 /** Default delay before a loading request is considered slow. */
 export const SLOW_REQUEST_THRESHOLD_MS = 5000;
@@ -26,8 +28,7 @@ export const useSlowRequestNotice = (
   onSlow: () => void,
   thresholdMs: number = SLOW_REQUEST_THRESHOLD_MS,
 ): void => {
-  const onSlowRef = useRef(onSlow);
-  onSlowRef.current = onSlow;
+  const onSlowRef = useLatestRef(onSlow);
 
   useEffect(() => {
     if (!isLoading) {
@@ -36,5 +37,5 @@ export const useSlowRequestNotice = (
 
     const timer = setTimeout(() => onSlowRef.current(), thresholdMs);
     return () => clearTimeout(timer);
-  }, [isLoading, thresholdMs]);
+  }, [isLoading, thresholdMs, onSlowRef]);
 };

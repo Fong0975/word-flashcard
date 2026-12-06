@@ -9,6 +9,7 @@ import {
 import { apiService } from '../lib/api';
 import { createExactWordSearchFilter } from '../utils/searchFilters';
 
+import { useLatestRef } from './ui/useLatestRef';
 import { useDebounce } from './useDebounce';
 
 const WORD_LINK_LOOKUP_DEBOUNCE_MS = 300;
@@ -86,8 +87,7 @@ export const useWordLinkSuggestion = (
   const pendingQueueRef = useRef<PendingQueueItem[]>([]);
   const queueTotalRef = useRef(0);
   const queueTokenRef = useRef(0);
-  const excludeWordRef = useRef(excludeWord);
-  excludeWordRef.current = excludeWord;
+  const excludeWordRef = useLatestRef(excludeWord);
 
   const isExcludedWord = (word: string): boolean => {
     const exclude = excludeWordRef.current;

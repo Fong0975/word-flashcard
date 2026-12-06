@@ -1,6 +1,7 @@
 import { useMemo, useCallback, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
+import { useLatestRef } from '../../../hooks/ui/useLatestRef';
 import { EntityListHook, BaseEntity } from '../../../types';
 
 interface UseUrlSyncedEntityListOptions<T extends BaseEntity> {
@@ -76,12 +77,10 @@ export const useUrlSyncedEntityList = <T extends BaseEntity>({
   );
 
   // Keep a stable ref to fetchEntities to avoid stale closures in the effect below
-  const fetchEntitiesRef = useRef(entityListHook.fetchEntities);
-  fetchEntitiesRef.current = entityListHook.fetchEntities;
+  const fetchEntitiesRef = useLatestRef(entityListHook.fetchEntities);
 
   // Keep a ref to current page to check inside the effect without adding it as a dep
-  const currentPageRef = useRef(entityListHook.currentPage);
-  currentPageRef.current = entityListHook.currentPage;
+  const currentPageRef = useLatestRef(entityListHook.currentPage);
 
   // Sync URL → hook: when the URL page param changes externally (address bar, browser history),
   // fetch the corresponding page in the hook.
@@ -89,7 +88,7 @@ export const useUrlSyncedEntityList = <T extends BaseEntity>({
     if (urlPage !== currentPageRef.current) {
       fetchEntitiesRef.current(urlPage);
     }
-  }, [urlPage]);
+  }, [urlPage, currentPageRef, fetchEntitiesRef]);
 
   // Sync URL → hook: when the sort param changes, reset to page 1 and refetch.
   const prevSortRef = useRef(urlSort);
