@@ -97,7 +97,7 @@ export const useUrlSyncedEntityList = <T extends BaseEntity>({
       prevSortRef.current = urlSort;
       fetchEntitiesRef.current(1);
     }
-  }, [urlSort]);
+  }, [urlSort, fetchEntitiesRef]);
 
   // Re-fetch from page 1 when quick filter conditions change.
   // Using a previousFiltersKeyRef instead of isFirstRenderRef to safely skip the

@@ -89,10 +89,13 @@ export const useWordLinkSuggestion = (
   const queueTokenRef = useRef(0);
   const excludeWordRef = useLatestRef(excludeWord);
 
-  const isExcludedWord = (word: string): boolean => {
-    const exclude = excludeWordRef.current;
-    return !!exclude && word.toLowerCase() === exclude.toLowerCase();
-  };
+  const isExcludedWord = useCallback(
+    (word: string): boolean => {
+      const exclude = excludeWordRef.current;
+      return !!exclude && word.toLowerCase() === exclude.toLowerCase();
+    },
+    [excludeWordRef],
+  );
 
   const performLookup = useCallback(async (match: BacktickWordMatch) => {
     try {
@@ -232,7 +235,7 @@ export const useWordLinkSuggestion = (
 
       debouncedLookup(match);
     },
-    [debouncedLookup],
+    [debouncedLookup, isExcludedWord],
   );
 
   const notifyBlur = useCallback(
@@ -276,7 +279,7 @@ export const useWordLinkSuggestion = (
         token,
       );
     },
-    [suggestion, cancel, resolveQueue],
+    [suggestion, cancel, resolveQueue, isExcludedWord],
   );
 
   const dismissSuggestion = useCallback(
