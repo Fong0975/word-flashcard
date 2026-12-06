@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { flushAnimationFramesAsMicrotasks } from '../../../test-utils/animationFrame';
+
 import { MarkdownEditorField } from './MarkdownEditorField';
 import { measureCaretBounds } from './textareaCaret';
 
@@ -39,6 +41,7 @@ describe('MarkdownEditorField scroll position', () => {
   // restoreAllMocks only restores vi.spyOn spies; the vi.fn() created by
   // vi.mock keeps its calls across cases unless it is reset explicitly.
   beforeEach(() => {
+    flushAnimationFramesAsMicrotasks();
     vi.mocked(measureCaretBounds).mockReset();
   });
 
