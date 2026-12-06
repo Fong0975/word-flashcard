@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+import { flushAnimationFramesAsMicrotasks } from '../../../test-utils/animationFrame';
+
 import { MarkdownEditorField } from './MarkdownEditorField';
 
 type User = ReturnType<typeof userEvent.setup>;
@@ -29,6 +31,7 @@ const clickButton = (user: User, name: string) =>
 
 describe('MarkdownEditorField undo / redo', () => {
   beforeEach(() => {
+    flushAnimationFramesAsMicrotasks();
     vi.spyOn(global, 'fetch').mockImplementation(
       async () =>
         new Response(JSON.stringify([{ label: '→', value: '→' }]), {
