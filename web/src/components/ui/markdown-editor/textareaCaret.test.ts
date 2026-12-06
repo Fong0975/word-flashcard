@@ -30,6 +30,7 @@ describe('measureCaretBounds', () => {
       value: 'abc',
       position: 0,
       style: {},
+      unusableMetrics: true,
       expected: { bounds: { top: 42, height: 0 }, before: '', marker: 'abc' },
     },
     {
@@ -43,11 +44,22 @@ describe('measureCaretBounds', () => {
         marker: '.',
       },
     },
-  ])('$name', ({ value, position, style, expected }) => {
+  ])('$name', ({ value, position, style, unusableMetrics, expected }) => {
     const textarea = document.createElement('textarea');
     textarea.value = value;
     Object.assign(textarea.style, style);
     document.body.appendChild(textarea);
+
+    if (unusableMetrics) {
+      const realGetComputedStyle = window.getComputedStyle.bind(window);
+      vi.spyOn(window, 'getComputedStyle').mockImplementation(
+        element =>
+          new Proxy(realGetComputedStyle(element), {
+            get: (target, property) =>
+              property === 'lineHeight' ? 'normal' : '',
+          }),
+      );
+    }
 
     let measured: { before: string; marker: string } | null = null;
     vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(

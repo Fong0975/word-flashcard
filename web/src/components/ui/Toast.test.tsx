@@ -68,28 +68,23 @@ describe('Toast', () => {
     },
   );
 
-  it('renders a progress bar timed to the auto-dismiss duration', () => {
+  it.each([
+    { name: 'the auto-dismiss duration', duration: 1500, expected: '1500ms' },
+    { name: 'a 4000ms default', duration: undefined, expected: '4000ms' },
+  ])('renders a progress bar timed to $name', ({ duration, expected }) => {
     render(
       <Toast
         id='1'
         message='Saved'
-        type='success'
-        duration={1500}
+        type='info'
+        duration={duration}
         onClose={vi.fn()}
       />,
     );
 
-    expect(screen.getByTestId('toast-progress-bar')).toHaveStyle({
-      animationDuration: '1500ms',
-    });
-  });
-
-  it('defaults the progress bar duration to 4000ms', () => {
-    render(<Toast id='1' message='Saved' type='info' onClose={vi.fn()} />);
-
-    expect(screen.getByTestId('toast-progress-bar')).toHaveStyle({
-      animationDuration: '4000ms',
-    });
+    expect(
+      screen.getByTestId('toast-progress-bar').style.animationDuration,
+    ).toBe(expected);
   });
 });
 
