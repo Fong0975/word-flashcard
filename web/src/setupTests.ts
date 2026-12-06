@@ -1,5 +1,5 @@
-// Extends Jest's `expect` with DOM-specific matchers (e.g. toBeInTheDocument).
-import '@testing-library/jest-dom';
+// Extends Vitest's `expect` with DOM-specific matchers (e.g. toBeInTheDocument).
+import '@testing-library/jest-dom/vitest';
 // jsdom's test environment doesn't expose TextEncoder/TextDecoder as globals,
 // but react-router references them at module load time. Node's `util` module
 // has always provided them; just wire them onto the global object.
