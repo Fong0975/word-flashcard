@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { Note } from '../../types/api';
@@ -29,14 +29,18 @@ export const NotesTab: React.FC = () => {
     removeToast: removeRefreshToast,
   } = useRefreshAction(notesHook.refresh);
 
-  const [orderedNotes, setOrderedNotes] = useState<Note[]>([]);
+  const [orderedNotes, setOrderedNotes] = useState<Note[]>(notesHook.notes);
+  const [syncedNotes, setSyncedNotes] = useState<Note[]>(notesHook.notes);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [isReordering, setIsReordering] = useState(false);
 
-  useEffect(() => {
+  // Re-sync the locally reordered list when the fetched notes change. Done
+  // during render so the stale order is never painted.
+  if (syncedNotes !== notesHook.notes) {
+    setSyncedNotes(notesHook.notes);
     setOrderedNotes(notesHook.notes);
-  }, [notesHook.notes]);
+  }
 
   const isSearching = !!notesHook.searchTerm;
   const hasLoadedOnce = useHasLoadedOnce(notesHook.loading);

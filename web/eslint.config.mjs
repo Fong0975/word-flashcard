@@ -14,7 +14,7 @@ export default [
   ...tseslint.configs['flat/recommended'],
   react.configs.flat.recommended,
   react.configs.flat['jsx-runtime'],
-  reactHooks.configs['recommended-latest'],
+  reactHooks.configs.flat.recommended,
   prettierConfig,
   {
     files: ['**/*.{ts,tsx,js,jsx}'],

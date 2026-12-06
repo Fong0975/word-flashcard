@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { useQuestions } from '../../hooks/useQuestions';
@@ -62,8 +62,8 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
   );
 
   // Read the persisted search term from sessionStorage once on mount (clears when browser closes).
-  const initialSessionTerm = useRef(
-    sessionStorage.getItem(SESSION_SEARCH_KEY) ?? '',
+  const [initialSessionTerm] = useState(
+    () => sessionStorage.getItem(SESSION_SEARCH_KEY) ?? '',
   );
 
   const urlPage = useMemo(() => {
@@ -89,7 +89,7 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
     itemsPerPage: 20,
     autoFetch: true,
     initialPage: urlPage,
-    initialSearchTerm: initialSessionTerm.current,
+    initialSearchTerm: initialSessionTerm,
     extraConditions,
     sort: initialUrlSort,
   });

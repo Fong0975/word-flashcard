@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 
 import { apiService } from '../lib/api';
 import { Question } from '../types/api';
@@ -11,6 +11,7 @@ import {
 import { EntityListHook } from '../types';
 import { escapeLikePattern } from '../utils/searchFilters';
 
+import { useLatestRef } from './ui/useLatestRef';
 import { useEntityList, UseEntityListOptions } from './useEntityList';
 
 // Keep the original interface for backward compatibility
@@ -94,8 +95,7 @@ export const useQuestions = (
 
   // Use a ref so the fetchList closure always reads the latest sort value
   // without needing to be recreated when sort changes.
-  const sortRef = useRef(sort);
-  sortRef.current = sort;
+  const sortRef = useLatestRef(sort);
 
   // Create configuration for the generic hook
   const entityListOptions = useMemo(
@@ -116,7 +116,14 @@ export const useQuestions = (
       initialSearchTerm,
       autoFetch,
     }),
-    [itemsPerPage, initialPage, initialSearchTerm, autoFetch, extraConditions],
+    [
+      itemsPerPage,
+      initialPage,
+      initialSearchTerm,
+      autoFetch,
+      extraConditions,
+      sortRef,
+    ],
   );
 
   // Use the generic hook

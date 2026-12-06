@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 // Each guard entry carries the id of the hook instance that pushed it, so a
 // deferred pop never removes an entry that belongs to another guard.
-let nextGuardId = 0;
-
-const createGuardState = (guardId: number) => ({
+const createGuardState = (guardId: string) => ({
   unsavedChangesGuard: true,
   guardId,
 });
 
-const isOnGuardEntry = (guardId?: number): boolean =>
+const isOnGuardEntry = (guardId?: string): boolean =>
   window.history.state?.unsavedChangesGuard === true &&
   (guardId === undefined || window.history.state?.guardId === guardId);
 
@@ -58,11 +56,7 @@ export const useUnsavedChangesGuard = ({
   const isPassingThroughRef = useRef(false);
   // Timer of a guard-entry pop scheduled by the guard effect's cleanup.
   const pendingGuardPopRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const guardIdRef = useRef<number>(0);
-  if (guardIdRef.current === 0) {
-    nextGuardId += 1;
-    guardIdRef.current = nextGuardId;
-  }
+  const guardId = useId();
 
   // Declared before the guard-entry effect so this listener is already
   // detached when that effect's cleanup pops the guard entry.
@@ -79,7 +73,7 @@ export const useUnsavedChangesGuard = ({
       }
 
       if (isDirty) {
-        window.history.pushState(createGuardState(guardIdRef.current), '');
+        window.history.pushState(createGuardState(guardId), '');
         setShowConfirm(true);
       } else {
         isPassingThroughRef.current = true;
@@ -89,7 +83,7 @@ export const useUnsavedChangesGuard = ({
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [isEditing, isDirty]);
+  }, [isEditing, isDirty, guardId]);
 
   // A router without data-router support cannot block navigation, so the
   // browser back button is intercepted with an extra history entry instead.
@@ -99,8 +93,6 @@ export const useUnsavedChangesGuard = ({
     if (!isEditing) {
       return;
     }
-
-    const guardId = guardIdRef.current;
 
     if (pendingGuardPopRef.current !== null) {
       // Re-run straight after this effect's own cleanup (React StrictMode
@@ -130,7 +122,7 @@ export const useUnsavedChangesGuard = ({
         }
       }, 0);
     };
-  }, [isEditing]);
+  }, [isEditing, guardId]);
 
   // Show the browser's native dialog when the user tries to close or refresh the tab.
   useEffect(() => {

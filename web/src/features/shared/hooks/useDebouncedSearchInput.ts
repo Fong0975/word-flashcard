@@ -32,14 +32,16 @@ export const useDebouncedSearchInput = ({
   debounceMs = DEFAULT_DEBOUNCE_MS,
 }: UseDebouncedSearchInputOptions): UseDebouncedSearchInputReturn => {
   const [inputValue, setInputValue] = useState(searchTerm);
+  const [syncedSearchTerm, setSyncedSearchTerm] = useState(searchTerm);
   const isComposingRef = useRef(false);
   const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Keep the input in sync when searchTerm changes from outside this hook
   // (e.g. the clear button, or restoring a persisted search term on mount).
-  useEffect(() => {
+  if (syncedSearchTerm !== searchTerm) {
+    setSyncedSearchTerm(searchTerm);
     setInputValue(searchTerm);
-  }, [searchTerm]);
+  }
 
   useEffect(() => {
     return () => {

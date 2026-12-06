@@ -54,6 +54,7 @@ export const QuestionDetailPage: React.FC = () => {
   }, [id]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount/id change; loading flag is part of the request lifecycle
     fetchQuestion();
   }, [fetchQuestion]);
 

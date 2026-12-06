@@ -87,6 +87,7 @@ export const WordDetailPage: React.FC = () => {
   }, [wordText]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount/word change; loading flag is part of the request lifecycle
     fetchWord();
   }, [fetchWord]);
 

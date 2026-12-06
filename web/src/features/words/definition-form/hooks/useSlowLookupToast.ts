@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 
+import { useLatestRef } from '../../../../hooks/ui/useLatestRef';
 import { useSlowRequestNotice } from '../../../../hooks/ui/useSlowRequestNotice';
 
 export const SLOW_LOOKUP_MESSAGE =
@@ -26,8 +27,7 @@ export const useSlowLookupToast = (
   isFetching: boolean,
   toast?: SlowLookupToast,
 ): void => {
-  const toastRef = useRef(toast);
-  toastRef.current = toast;
+  const toastRef = useLatestRef(toast);
   const toastIdRef = useRef<string | null>(null);
 
   const handleSlow = useCallback(() => {
@@ -36,7 +36,7 @@ export const useSlowLookupToast = (
         SLOW_LOOKUP_MESSAGE,
         SLOW_LOOKUP_TOAST_DURATION_MS,
       ) ?? null;
-  }, []);
+  }, [toastRef]);
 
   useSlowRequestNotice(isFetching, handleSlow);
 
@@ -45,5 +45,5 @@ export const useSlowLookupToast = (
       toastRef.current?.dismiss(toastIdRef.current);
       toastIdRef.current = null;
     }
-  }, [isFetching]);
+  }, [isFetching, toastRef]);
 };

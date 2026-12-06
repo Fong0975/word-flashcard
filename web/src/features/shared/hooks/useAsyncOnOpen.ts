@@ -44,6 +44,7 @@ export const useAsyncOnOpen = <T>({
     if (!isOpen) {
       return;
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch whenever the modal opens; loading flag is part of the request lifecycle
     runFetch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);

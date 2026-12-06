@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 
+import { useSyncOnChange } from '../../../../hooks/ui/useSyncOnChange';
 import { Question } from '../../../../types/api';
 import { useReminderNote } from '../../../shared/hooks/useReminderNote';
 import { QuestionFormData, AnswerOption } from '../types';
@@ -99,12 +100,12 @@ export const useQuestionForm = ({
   } = useReminderNote();
 
   // Initialize form values when modal opens or question changes
-  useEffect(() => {
+  useSyncOnChange([mode, question, isOpen], () => {
     if ((mode === 'edit' && question) || mode === 'create') {
       setFormData(getInitialFormData(mode, question));
       initReminder(getInitialReminder(mode, question));
     }
-  }, [mode, question, isOpen, initReminder]);
+  });
 
   // Form field handlers
   const handleQuestionChange = useCallback((value: string) => {
