@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useMemo } from 'react';
 
 import { Question } from '../../../../types/api';
 import { getAvailableOptions } from '../../question-detail/utils/optionHelpers';
@@ -17,12 +17,9 @@ interface UseShuffledOptionsReturn {
 export const useShuffledOptions = (
   currentQuestion: Question,
 ): UseShuffledOptionsReturn => {
-  const [shuffledOptions, setShuffledOptions] = useState<ShuffledOption[]>([]);
-  const [shuffledAnswer, setShuffledAnswer] = useState<string>('');
-
-  useEffect(() => {
+  return useMemo(() => {
     if (!currentQuestion) {
-      return;
+      return { shuffledOptions: [], shuffledAnswer: '' };
     }
 
     const opts = shuffleArray(
@@ -43,9 +40,6 @@ export const useShuffledOptions = (
       return { key: newKey, value: opt.value, originalKey: opt.originalKey };
     });
 
-    setShuffledOptions(relabeled);
-    setShuffledAnswer(newAnswer);
+    return { shuffledOptions: relabeled, shuffledAnswer: newAnswer };
   }, [currentQuestion]);
-
-  return { shuffledOptions, shuffledAnswer };
 };
