@@ -154,7 +154,7 @@ export const DataManagementMenu: React.FC = () => {
         <div className='absolute top-full right-0 z-10 hidden w-40 pt-2 group-focus-within:block group-hover:block'>
           <div className='glass-panel-dropdown' role='menu'>
             <div className='py-1'>
-              <span className='text-supporting block px-4 py-1 text-xs font-semibold tracking-wide uppercase'>
+              <span className='text-supporting block px-4 py-1 text-xs font-semibold'>
                 Data
               </span>
               <button
@@ -226,7 +226,7 @@ export const DataManagementMenu: React.FC = () => {
               </button>
             </div>
             <div className='border-t border-gray-100 py-1 dark:border-gray-700'>
-              <span className='text-supporting block px-4 py-1 text-xs font-semibold tracking-wide uppercase'>
+              <span className='text-supporting block px-4 py-1 text-xs font-semibold'>
                 System
               </span>
               <button

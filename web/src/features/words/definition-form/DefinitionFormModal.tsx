@@ -131,7 +131,7 @@ export const DefinitionFormModal: React.FC<DefinitionFormModalProps> = ({
               <CopyButton
                 text={wordText}
                 title='Copy word text to clipboard'
-                successText='Word copied!'
+                successText='Word copied'
                 className='ml-2'
               />
             </div>

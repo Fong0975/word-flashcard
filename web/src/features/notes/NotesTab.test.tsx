@@ -160,7 +160,7 @@ describe('NotesTab', () => {
     {
       name: 'success',
       refresh: vi.fn().mockResolvedValue(undefined),
-      toast: 'Refresh successful!',
+      toast: 'Refresh successful',
     },
     {
       name: 'failure',

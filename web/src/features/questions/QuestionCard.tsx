@@ -59,7 +59,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 `items-center` center the glyphs themselves, in line with the
                 arrow. Browsers without `text-box` keep the line-box centering. */}
             <div className='flex items-center'>
-              <span className='mr-1 text-xs font-bold tracking-tighter text-primary-700 uppercase [text-box:trim-both_cap_alphabetic] dark:text-primary-400'>
+              <span className='mr-1 text-xs font-bold text-primary-700 [text-box:trim-both_cap_alphabetic] dark:text-primary-400'>
                 No.
               </span>
               <span className='text-supporting font-mono text-base font-bold tabular-nums transition-colors [text-box:trim-both_cap_alphabetic] group-hover:text-primary-600 dark:group-hover:text-primary-400'>

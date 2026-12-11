@@ -107,7 +107,7 @@ export const QuestionFormModal: React.FC<QuestionFormModalProps> = ({
             <CopyButton
               text={copyText}
               title='Copy current form content to clipboard'
-              successText='Form content copied!'
+              successText='Form content copied'
               className='ml-2'
             />
           </div>

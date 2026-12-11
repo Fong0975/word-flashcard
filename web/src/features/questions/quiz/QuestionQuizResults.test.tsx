@@ -54,9 +54,7 @@ describe('QuestionQuizResults', () => {
     );
 
     expect(
-      screen.getByText(
-        'Excellent! You have a great understanding of the material.',
-      ),
+      screen.getByText('Excellent understanding of the material.'),
     ).toBeInTheDocument();
   });
 
@@ -71,7 +69,7 @@ describe('QuestionQuizResults', () => {
     );
 
     expect(
-      screen.getByText('Keep studying! Review the explanations and try again.'),
+      screen.getByText('Review the explanations and try again.'),
     ).toBeInTheDocument();
   });
 
@@ -88,8 +86,24 @@ describe('QuestionQuizResults', () => {
 
     render(<QuestionQuizResults results={results} />);
 
+    expect(screen.getByText('Very good performance.')).toBeInTheDocument();
+  });
+
+  it('shows the 70-79% performance message', () => {
+    // 7 correct out of 10 rounds to exactly 70%.
+    const results: QuestionQuizResult[] = [
+      ...Array(7)
+        .fill(null)
+        .map(() => buildResult({ isCorrect: true })),
+      ...Array(3)
+        .fill(null)
+        .map(() => buildResult({ isCorrect: false })),
+    ];
+
+    render(<QuestionQuizResults results={results} />);
+
     expect(
-      screen.getByText('Great job! Your performance is very good.'),
+      screen.getByText('A solid grasp of the concepts.'),
     ).toBeInTheDocument();
   });
 
@@ -107,9 +121,7 @@ describe('QuestionQuizResults', () => {
     render(<QuestionQuizResults results={results} />);
 
     expect(
-      screen.getByText(
-        'Nice effort! Consider reviewing the questions you missed.',
-      ),
+      screen.getByText('Consider reviewing the questions you missed.'),
     ).toBeInTheDocument();
   });
 

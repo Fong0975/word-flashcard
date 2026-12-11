@@ -53,7 +53,9 @@ describe('App routing', () => {
     expect(screen.getByText('Header Stub')).toBeInTheDocument();
     expect(screen.getByText('TabNavigation Stub')).toBeInTheDocument();
     expect(screen.getByText('TabContent Stub')).toBeInTheDocument();
-    expect(screen.getByText('Welcome to use Flashcard')).toBeInTheDocument();
+    expect(
+      screen.getByText('Review words, questions and notes'),
+    ).toBeInTheDocument();
   });
 
   it.each([

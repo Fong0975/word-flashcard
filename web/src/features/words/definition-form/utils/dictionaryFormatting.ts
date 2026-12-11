@@ -58,7 +58,7 @@ export const formatPronunciationSuccessMessage = (
   }
 
   if (appliedUrls.length === 0) {
-    return 'Pronunciation data applied successfully!';
+    return 'Pronunciation data applied';
   }
 
   const urlText = appliedUrls.join(' and ');
@@ -66,7 +66,7 @@ export const formatPronunciationSuccessMessage = (
   if (pos && pos !== 'general') {
     successText += ` (${pos})`;
   }
-  successText += ' applied successfully!';
+  successText += ' applied';
   return successText;
 };
 
@@ -87,5 +87,5 @@ export const formatDefinitionSuccessMessage = (
     itemsApplied.push(`${exampleCount} example${exampleCount > 1 ? 's' : ''}`);
   }
 
-  return `Applied ${itemsApplied.join(', ')} successfully!`;
+  return `Applied ${itemsApplied.join(', ')}`;
 };

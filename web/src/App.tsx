@@ -73,11 +73,10 @@ function HomePage() {
         {/* Welcome Section */}
         <div className='mb-8'>
           <h2 className='mb-4 text-3xl font-bold text-gray-900 dark:text-white'>
-            Welcome to use Flashcard
+            Review words, questions and notes
           </h2>
           <p className='text-lg text-gray-600 dark:text-gray-300'>
-            Begin your learning journey and enhance your learning effectiveness
-            with flashcards.
+            Practice with quizzes and track how well you know each item.
           </p>
         </div>
 

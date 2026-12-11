@@ -32,7 +32,7 @@ export const useRefreshAction = (
         await onRefresh();
       }
 
-      showSuccess('Refresh successful!');
+      showSuccess('Refresh successful');
     } catch (error) {
       showError(
         getApiErrorMessage(error, 'Refresh failed, please try again later.'),

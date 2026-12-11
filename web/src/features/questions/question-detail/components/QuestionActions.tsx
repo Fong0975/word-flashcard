@@ -33,7 +33,7 @@ export const QuestionActions: React.FC<QuestionActionsProps> = ({
       <CopyButton
         text={copyText}
         title='Copy question and options to clipboard'
-        successText='Question copied!'
+        successText='Question copied'
       />
       <button
         type='button'

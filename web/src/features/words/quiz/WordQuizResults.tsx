@@ -180,10 +180,10 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
       <div className='mb-8 text-center'>
         <StatusIcon name='success' tone='success' className='mb-4' />
         <h1 className='mb-2 text-xl font-bold text-gray-900 lg:text-3xl dark:text-white'>
-          Quiz Complete!
+          Quiz Complete
         </h1>
         <p className='text-gray-600 lg:text-lg dark:text-gray-300'>
-          Great job! Here&apos;s a summary of your quiz results.
+          Summary of your quiz results.
         </p>
       </div>
 
@@ -201,7 +201,7 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
             key={row.heading}
             className='flex items-center gap-4 border-t border-gray-200 pt-4 dark:border-gray-700'
           >
-            <span className='text-supporting w-16 shrink-0 text-right text-xs font-medium tracking-wide uppercase'>
+            <span className='text-supporting w-16 shrink-0 text-right text-xs font-medium'>
               {row.heading}
             </span>
             <div className='flex flex-1 gap-2'>

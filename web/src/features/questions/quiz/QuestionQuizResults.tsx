@@ -43,18 +43,18 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
 
   const getPerformanceMessage = (percentage: number) => {
     if (percentage >= 90) {
-      return 'Excellent! You have a great understanding of the material.';
+      return 'Excellent understanding of the material.';
     }
     if (percentage >= 80) {
-      return 'Great job! Your performance is very good.';
+      return 'Very good performance.';
     }
     if (percentage >= 70) {
-      return 'Good work! You have a solid grasp of the concepts.';
+      return 'A solid grasp of the concepts.';
     }
     if (percentage >= 60) {
-      return 'Nice effort! Consider reviewing the questions you missed.';
+      return 'Consider reviewing the questions you missed.';
     }
-    return 'Keep studying! Review the explanations and try again.';
+    return 'Review the explanations and try again.';
   };
 
   return (
@@ -77,7 +77,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
           className='mb-4'
         />
         <h1 className='mb-2 text-xl font-bold text-gray-900 lg:text-3xl dark:text-white'>
-          Quiz Complete!
+          Quiz Complete
         </h1>
         <p className='text-gray-600 lg:text-lg dark:text-gray-300'>
           {getPerformanceMessage(accuracyPercentage)}

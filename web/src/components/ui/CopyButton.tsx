@@ -66,7 +66,7 @@ export const CopyButton: React.FC<CopyButtonProps> = ({
   className = '',
   size = 'md',
   title,
-  successText = 'Copied!',
+  successText = 'Copied',
   errorText = 'Copy failed',
   disabled = false,
 }) => {

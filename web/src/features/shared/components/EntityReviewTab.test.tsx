@@ -317,7 +317,7 @@ describe('EntityReviewTab', () => {
     await user.click(screen.getByRole('button', { name: 'Refresh' }));
 
     expect(onRefresh).toHaveBeenCalledTimes(1);
-    expect(await screen.findByText('Refresh successful!')).toBeInTheDocument();
+    expect(await screen.findByText('Refresh successful')).toBeInTheDocument();
   });
 
   it('renders toolbar, quick filters, and additional content', () => {

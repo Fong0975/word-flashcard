@@ -25,7 +25,7 @@ describe('useRefreshAction', () => {
     expect(result.current.toasts).toHaveLength(1);
     expect(result.current.toasts[0]).toMatchObject({
       type: 'success',
-      message: 'Refresh successful!',
+      message: 'Refresh successful',
     });
   });
 

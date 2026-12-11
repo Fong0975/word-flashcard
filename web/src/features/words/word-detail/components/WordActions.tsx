@@ -61,7 +61,7 @@ export const WordActions: React.FC<WordActionsProps> = ({
       <CopyButton
         text={word.word}
         title='Copy word to clipboard'
-        successText='Word copied!'
+        successText='Word copied'
       />
       <button
         type='button'

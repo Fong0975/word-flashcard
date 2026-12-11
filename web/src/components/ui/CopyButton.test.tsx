@@ -90,7 +90,7 @@ describe('CopyButton', () => {
     {
       name: 'success',
       state: { copySuccess: true },
-      expectedName: 'Copied!',
+      expectedName: 'Copied',
       hasBlueTint: true,
       iconClass: undefined,
     },

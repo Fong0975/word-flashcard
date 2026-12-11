@@ -116,7 +116,7 @@ export const BackupsModal: React.FC<BackupsModalProps> = ({
         <div className='max-h-72 overflow-x-auto overflow-y-auto'>
           <table className='w-full text-sm'>
             <thead>
-              <tr className='border-b border-gray-200 text-left text-xs text-gray-500 uppercase dark:border-gray-700 dark:text-gray-400'>
+              <tr className='border-b border-gray-200 text-left text-xs text-gray-500 dark:border-gray-700 dark:text-gray-400'>
                 <th className='py-2 pr-3 pl-2 font-medium'>Name</th>
                 <th className='py-2 pr-3 font-medium'>Size</th>
                 <th className='py-2 pr-2 font-medium'>Modified</th>
