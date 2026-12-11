@@ -7,6 +7,7 @@ import { getApiErrorMessage } from '../../lib/apiErrorMessage';
 import { useNotes } from '../../hooks/useNotes';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorMessage } from '../../components/ui/ErrorMessage';
+import { Pagination } from '../../components/ui/Pagination';
 import { ToastContainer } from '../../components/ui';
 import { useToast } from '../../hooks/ui/useToast';
 import { ReviewTabActionButtons } from '../shared/components/ReviewTabActionButtons';
@@ -166,7 +167,7 @@ export const NotesTab: React.FC = () => {
     <div className='space-y-6'>
       {/* Header */}
       <div>
-        <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+        <h2 className='text-2xl font-semibold text-gray-900 dark:text-white'>
           Note Review
         </h2>
         <p className='mt-1 text-gray-600 dark:text-gray-300'>
@@ -204,14 +205,14 @@ export const NotesTab: React.FC = () => {
             type='text'
             value={notesHook.searchTerm}
             onChange={e => notesHook.setSearchTerm(e.target.value)}
-            className='glass-panel block w-full rounded-md py-2 pr-8 pl-10 text-sm leading-5 text-gray-900 placeholder-gray-500 focus:border-primary-400/70 focus:ring-2 focus:ring-primary-400/30 focus:outline-hidden dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-400/50 dark:focus:ring-primary-400/20'
+            className='glass-panel block w-full rounded-lg py-2 pr-8 pl-10 text-sm leading-5 text-gray-900 placeholder-gray-500 focus:border-primary-400/70 focus:ring-2 focus:ring-primary-400/30 focus:outline-hidden dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-400/50 dark:focus:ring-primary-400/20'
             placeholder='Search notes...'
           />
           {notesHook.searchTerm && (
             <button
               type='button'
               onClick={() => notesHook.setSearchTerm('')}
-              className='focus-ring text-supporting absolute inset-y-0 right-0 flex items-center rounded-md pr-3 hover:text-gray-900 focus-visible:text-gray-900 dark:hover:text-gray-200 dark:focus-visible:text-gray-200'
+              className='focus-ring text-supporting absolute inset-y-0 right-0 flex items-center rounded-lg pr-3 hover:text-gray-900 focus-visible:text-gray-900 dark:hover:text-gray-200 dark:focus-visible:text-gray-200'
               aria-label='Clear search'
             >
               <svg
@@ -250,7 +251,7 @@ export const NotesTab: React.FC = () => {
 
         {/* Reordering indicator */}
         {isReordering && (
-          <div className='mb-3 rounded-md bg-blue-50 px-3 py-2 text-xs text-blue-600 dark:bg-blue-900/20 dark:text-blue-400'>
+          <div className='mb-3 rounded-lg bg-blue-50 px-3 py-2 text-xs text-blue-600 dark:bg-blue-900/20 dark:text-blue-400'>
             Saving order...
           </div>
         )}
@@ -266,14 +267,14 @@ export const NotesTab: React.FC = () => {
         {!notesHook.loading && orderedNotes.length === 0 ? (
           isSearching ? (
             <EmptyState
-              icon='🔍'
+              icon='search'
               title='No notes found'
               description={`No notes match "${notesHook.searchTerm}". Try a different search term.`}
               onRefresh={() => notesHook.setSearchTerm('')}
             />
           ) : (
             <EmptyState
-              icon='📒'
+              icon='notes'
               title='No notes yet'
               description='Click "Add" to create your first note card.'
               onRefresh={notesHook.refresh}
@@ -305,26 +306,18 @@ export const NotesTab: React.FC = () => {
 
         {/* Pagination */}
         {notesHook.totalPages > 1 && (
-          <div className='mt-6 flex items-center justify-center gap-3'>
-            <button
-              type='button'
-              onClick={notesHook.previousPage}
-              disabled={!notesHook.hasPrevious}
-              className='focus-ring rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'
-            >
-              Previous
-            </button>
-            <span className='text-sm text-gray-500 dark:text-gray-400'>
-              {notesHook.currentPage} / {notesHook.totalPages}
-            </span>
-            <button
-              type='button'
-              onClick={notesHook.nextPage}
-              disabled={!notesHook.hasNext}
-              className='focus-ring rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'
-            >
-              Next
-            </button>
+          <div className='mt-8 flex justify-center'>
+            <Pagination
+              currentPage={notesHook.currentPage}
+              totalPages={notesHook.totalPages}
+              hasNext={notesHook.hasNext}
+              hasPrevious={notesHook.hasPrevious}
+              onPageChange={notesHook.goToPage}
+              onNext={notesHook.nextPage}
+              onPrevious={notesHook.previousPage}
+              onFirst={notesHook.goToFirst}
+              onLast={notesHook.goToLast}
+            />
           </div>
         )}
       </div>

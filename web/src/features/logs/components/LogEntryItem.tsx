@@ -31,7 +31,7 @@ export const LogEntryItem: React.FC<LogEntryItemProps> = ({ entry }) => {
           {formatLogTimestamp(entry.timestamp)}
         </span>
         <span
-          className={`rounded-sm px-1.5 py-0.5 text-[10px] font-semibold ${LOG_LEVEL_BADGE_CLASSES[entry.level]}`}
+          className={`rounded-sm px-1.5 py-0.5 text-[11px] font-semibold ${LOG_LEVEL_BADGE_CLASSES[entry.level]}`}
         >
           {entry.level}
         </span>

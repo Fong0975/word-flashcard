@@ -111,12 +111,12 @@ export const EntityCard = <T extends BaseEntity>({
     if (config.sequenceStyle === 'detailed') {
       // Question card style - with "No." label
       return (
-        <div className='mr-2 w-12 shrink-0 border-r border-gray-100 pt-1 dark:border-gray-700'>
+        <div className='mr-3 w-12 shrink-0 border-r border-gray-100 pt-1 dark:border-gray-700'>
           <div className='flex flex-col items-center justify-center'>
-            <span className='text-xs font-bold tracking-tighter text-primary-700 uppercase dark:text-primary-400'>
+            <span className='text-xs font-semibold text-primary-700 dark:text-primary-400'>
               No.
             </span>
-            <span className='font-mono text-base font-bold text-gray-800 tabular-nums transition-colors group-hover:text-primary-600 dark:text-gray-400 dark:group-hover:text-primary-400'>
+            <span className='font-mono text-base font-semibold text-gray-800 tabular-nums transition-colors group-hover:text-primary-600 dark:text-gray-400 dark:group-hover:text-primary-400'>
               {index}
             </span>
           </div>
@@ -126,7 +126,7 @@ export const EntityCard = <T extends BaseEntity>({
 
     // Simple style - just number
     return (
-      <div className='mr-3 flex w-10 shrink-0 items-center justify-center'>
+      <div className='mr-3 flex w-12 shrink-0 items-center justify-center'>
         <span className='text-supporting text-sm font-medium tabular-nums transition-colors group-hover:text-primary-500'>
           {index}
         </span>
@@ -157,7 +157,7 @@ export const EntityCard = <T extends BaseEntity>({
   return (
     <>
       <div
-        className={`glass-panel-card glass-card-hover group flex cursor-pointer items-center rounded-lg p-4 transition-[transform,background-color,border-color,box-shadow] duration-200 ease-in-out ${config.sequenceStyle === 'detailed' ? 'items-start' : 'items-center'} ${className} `}
+        className={`glass-panel-card glass-card-hover group flex cursor-pointer items-center rounded-xl p-4 transition-[background-color,border-color,box-shadow] duration-200 ease-out ${config.sequenceStyle === 'detailed' ? 'items-start' : 'items-center'} ${className} `}
         onClick={handleCardClick}
       >
         {/* Left color indicator */}

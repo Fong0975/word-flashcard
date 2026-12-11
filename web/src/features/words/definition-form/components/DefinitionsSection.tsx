@@ -23,7 +23,7 @@ export const DefinitionsSection: React.FC<DefinitionsSectionProps> = ({
       {definitions.map(def => (
         <div
           key={def.id}
-          className='rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/50'
+          className='rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/50'
         >
           <div className='mb-3 flex items-start justify-between'>
             <div className='flex-1'>
@@ -44,7 +44,7 @@ export const DefinitionsSection: React.FC<DefinitionsSectionProps> = ({
                   {def.example.map(example => (
                     <p
                       key={example.id}
-                      className='text-xs text-gray-600 italic dark:text-gray-400'
+                      className='text-xs text-gray-600 dark:text-gray-400'
                     >
                       • {example.text} {example.translation}
                     </p>

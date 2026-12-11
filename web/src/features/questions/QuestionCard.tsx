@@ -54,15 +54,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {/* Header Row: Index on left, arrow on right */}
           <div className='mb-4 flex items-center justify-between border-b border-gray-100 pb-2 dark:border-gray-700'>
             {/* Index Number. The label and the number differ in font family and
-                size, so centering their line boxes leaves the glyphs a pixel or
-                two apart. Trimming each box to its cap height makes
-                `items-center` center the glyphs themselves, in line with the
-                arrow. Browsers without `text-box` keep the line-box centering. */}
-            <div className='flex items-center'>
-              <span className='mr-1 text-xs font-bold tracking-tighter text-primary-700 uppercase [text-box:trim-both_cap_alphabetic] dark:text-primary-400'>
+                size, so they share a baseline instead of a center line. */}
+            <div className='flex items-baseline'>
+              <span className='mr-1 text-xs font-semibold text-primary-700 dark:text-primary-400'>
                 No.
               </span>
-              <span className='text-supporting font-mono text-base font-bold tabular-nums transition-colors [text-box:trim-both_cap_alphabetic] group-hover:text-primary-600 dark:group-hover:text-primary-400'>
+              <span className='text-supporting font-mono text-base font-semibold tabular-nums transition-colors group-hover:text-primary-600 dark:group-hover:text-primary-400'>
                 {index}
               </span>
             </div>
@@ -98,7 +95,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               {availableOptions.map(option => (
                 <div
                   key={option.key}
-                  className='flex items-center space-x-2 rounded-md bg-gray-50 p-2 text-sm dark:bg-gray-700/50'
+                  className='flex items-center space-x-2 rounded-lg bg-gray-50 p-2 text-sm dark:bg-gray-700/50'
                 >
                   <span className='inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-300'>
                     {option.key}
@@ -135,7 +132,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               corners. */}
           <AccuracyBar
             accuracyRate={isPracticed ? accuracyRate : null}
-            className='absolute -inset-x-px -bottom-px h-1.5 rounded-t-none rounded-b-lg'
+            className='absolute -inset-x-px -bottom-px h-1.5 rounded-t-none rounded-b-xl'
           />
         </div>
       )}

@@ -57,7 +57,7 @@ export const NoteCreatePage: React.FC = () => {
       value={title}
       onChange={e => setTitle(e.target.value)}
       placeholder='Note title'
-      className='glass-input w-full px-3 py-1.5 text-lg font-semibold'
+      className='glass-input w-full px-3 py-2 text-lg font-semibold'
       autoFocus
     />
   );
@@ -78,7 +78,7 @@ export const NoteCreatePage: React.FC = () => {
           type='button'
           onClick={handleSave}
           disabled={isSaving || !title.trim()}
-          className='glass-button-primary rounded-md px-4 py-1.5 text-sm font-medium'
+          className='glass-button-primary rounded-lg px-4 py-2 text-sm font-medium'
         >
           {isSaving ? 'Saving...' : 'Save'}
         </button>

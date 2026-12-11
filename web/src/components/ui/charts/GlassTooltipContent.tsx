@@ -14,7 +14,7 @@ interface GlassTooltipContentProps {
 /**
  * Frosted-dark tooltip body for multi-series charts. recharts' default content
  * paints each item's text in its series color, which is unreadable for dark
- * series (e.g. indigo bars) on the dark glass; here the text stays light and
+ * series (e.g. deep blue bars) on the dark glass; here the text stays light and
  * the series color moves to a swatch instead. recharts injects `active`,
  * `payload` and `label` when it clones the element passed to `content`.
  *

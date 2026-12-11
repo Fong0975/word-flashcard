@@ -98,7 +98,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
         onMouseLeave={() => setIsOpen(false)}
         onFocus={() => setIsOpen(true)}
         onBlur={() => setIsOpen(false)}
-        className={`inline-flex items-center justify-center rounded-md text-gray-500 transition-colors hover:text-primary-600 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden dark:text-gray-400 dark:hover:text-primary-300 ${className}`}
+        className={`inline-flex items-center justify-center rounded-lg text-gray-500 transition-colors hover:text-primary-600 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden dark:text-gray-400 dark:hover:text-primary-300 ${className}`}
       >
         {children}
       </button>
@@ -114,7 +114,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
               top: position?.top ?? 0,
               visibility: position ? 'visible' : 'hidden',
             }}
-            className='glass-panel-dropdown pointer-events-none fixed z-[60] max-w-[calc(100vw-1rem)] px-3 py-1.5 text-xs font-normal whitespace-nowrap text-gray-900 dark:text-gray-100'
+            className='glass-panel-dropdown pointer-events-none fixed z-[60] max-w-[calc(100vw-1rem)] rounded-lg px-3 py-1.5 text-xs font-normal whitespace-nowrap text-gray-900 dark:text-gray-100'
           >
             {content}
           </div>,

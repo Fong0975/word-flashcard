@@ -42,7 +42,7 @@ export const ReminderBanner: React.FC<ReminderBannerProps> = ({
   return (
     <>
       <div
-        className={`flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-700/50 dark:bg-amber-900/20 ${className}`}
+        className={`flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-700/50 dark:bg-amber-900/20 ${className}`}
       >
         <svg
           className='mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400'
@@ -61,7 +61,7 @@ export const ReminderBanner: React.FC<ReminderBannerProps> = ({
         <button
           type='button'
           onClick={() => setShowClearConfirm(true)}
-          className='focus-ring-warning mt-0.5 shrink-0 rounded-md text-amber-700 transition-colors hover:text-amber-900 dark:text-amber-500 dark:hover:text-amber-300'
+          className='focus-ring-warning mt-0.5 shrink-0 rounded-lg text-amber-700 transition-colors hover:text-amber-900 dark:text-amber-500 dark:hover:text-amber-300'
           aria-label='Clear reminder'
         >
           <svg

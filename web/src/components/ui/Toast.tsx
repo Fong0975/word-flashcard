@@ -83,7 +83,7 @@ export const Toast: React.FC<ToastProps> = ({
 
   return (
     <div
-      className='glass-panel-dropdown focus-ring animate-slide-in-right relative mb-4 flex min-h-16 w-full cursor-pointer flex-col justify-center overflow-hidden rounded-lg p-3 sm:w-96 md:p-4'
+      className='glass-panel-dropdown focus-ring animate-slide-in-right relative mb-4 flex min-h-16 w-full cursor-pointer flex-col justify-center overflow-hidden rounded-xl p-3 sm:w-96 md:p-4'
       role='alert'
       onClick={() => onClose(id)}
       onKeyDown={e => {

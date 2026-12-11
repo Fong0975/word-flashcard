@@ -132,7 +132,7 @@ export const DataManagementMenu: React.FC = () => {
           )}
           <svg
             viewBox='0 0 24 24'
-            className='h-5 w-5 transition-transform duration-300 ease-out group-focus-within:rotate-90 group-hover:rotate-90'
+            className='h-5 w-5'
             fill='none'
             stroke='currentColor'
             strokeWidth={1.5}
@@ -154,7 +154,7 @@ export const DataManagementMenu: React.FC = () => {
         <div className='absolute top-full right-0 z-10 hidden w-40 pt-2 group-focus-within:block group-hover:block'>
           <div className='glass-panel-dropdown' role='menu'>
             <div className='py-1'>
-              <span className='text-supporting block px-4 py-1 text-xs font-semibold tracking-wide uppercase'>
+              <span className='text-supporting block px-4 py-1 text-xs font-semibold'>
                 Data
               </span>
               <button
@@ -225,8 +225,8 @@ export const DataManagementMenu: React.FC = () => {
                 {isExporting ? 'Exporting…' : 'Export'}
               </button>
             </div>
-            <div className='border-t border-gray-100 py-1 dark:border-gray-700'>
-              <span className='text-supporting block px-4 py-1 text-xs font-semibold tracking-wide uppercase'>
+            <div className='border-t border-gray-100 pt-1 pb-2 dark:border-gray-700'>
+              <span className='text-supporting block px-4 py-1 text-xs font-semibold'>
                 System
               </span>
               <button

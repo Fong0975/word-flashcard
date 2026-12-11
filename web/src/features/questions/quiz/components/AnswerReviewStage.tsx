@@ -41,7 +41,7 @@ export const AnswerReviewStage: React.FC<AnswerReviewStageProps> = ({
       {/* Question Display */}
       <div className='mb-6'>
         <p className='text-supporting mb-1 text-xs'>#{question.id}</p>
-        <h1 className='mb-1 text-xl leading-relaxed font-bold text-gray-900 lg:text-2xl dark:text-white'>
+        <h1 className='mb-1 text-xl leading-relaxed font-semibold text-gray-900 lg:text-2xl dark:text-white'>
           {question.question}
         </h1>
         <p className='text-supporting mb-4 text-xs'>

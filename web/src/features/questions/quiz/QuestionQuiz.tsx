@@ -5,6 +5,7 @@ import { QuizLoadingScreen } from '../../shared/components/QuizLoadingScreen';
 import { ReminderNoteInput } from '../../shared/components/ReminderNoteInput';
 import { NextActionProps } from '../../shared/components/QuizFooterActionButton';
 import { FormErrorMessage } from '../../../components/ui/FormErrorMessage';
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
 import { apiService } from '../../../lib/api';
 import { getApiErrorMessage } from '../../../lib/apiErrorMessage';
 
@@ -232,7 +233,7 @@ export const QuestionQuiz: React.FC<QuestionQuizProps> = ({
   if (error) {
     return (
       <div className='mx-auto max-w-2xl py-12 text-center'>
-        <div className='mb-4 text-6xl text-red-500 dark:text-red-400'>⚠️</div>
+        <StatusIcon name='warning' tone='warning' className='mb-4' />
         <h3 className='mb-2 text-xl font-semibold text-gray-900 dark:text-white'>
           Quiz Error
         </h3>
@@ -264,8 +265,8 @@ export const QuestionQuiz: React.FC<QuestionQuizProps> = ({
           </div>
           <div className='glass-progress-track'>
             <div
-              className='h-2 rounded-full bg-primary-500/90 transition-all duration-300'
-              style={{ width: `${progress}%` }}
+              className='h-2 w-full origin-left rounded-full bg-primary-500/90 transition-transform duration-300 ease-out'
+              style={{ transform: `scaleX(${progress / 100})` }}
             />
           </div>
         </div>
@@ -276,7 +277,7 @@ export const QuestionQuiz: React.FC<QuestionQuizProps> = ({
             {/* Question Display */}
             <div className='flex flex-1 flex-col'>
               <div className='mb-8'>
-                <h1 className='mb-1 text-xl leading-relaxed font-bold text-gray-900 lg:text-2xl dark:text-white'>
+                <h1 className='mb-1 text-xl leading-relaxed font-semibold text-gray-900 lg:text-2xl dark:text-white'>
                   {currentQuestion.question}
                 </h1>
                 <p className='text-supporting mb-6 text-xs'>

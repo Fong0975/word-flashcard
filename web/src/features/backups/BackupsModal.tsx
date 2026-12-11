@@ -78,7 +78,7 @@ export const BackupsModal: React.FC<BackupsModalProps> = ({
           onClick={refetch}
           disabled={loading}
           aria-label='Refresh backup list'
-          className='focus-ring flex items-center gap-1 rounded-md px-2 py-1 text-xs text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white'
+          className='focus-ring flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white'
         >
           <svg
             viewBox='0 0 24 24'
@@ -116,7 +116,7 @@ export const BackupsModal: React.FC<BackupsModalProps> = ({
         <div className='max-h-72 overflow-x-auto overflow-y-auto'>
           <table className='w-full text-sm'>
             <thead>
-              <tr className='border-b border-gray-200 text-left text-xs text-gray-500 uppercase dark:border-gray-700 dark:text-gray-400'>
+              <tr className='border-b border-gray-200 text-left text-xs text-gray-500 dark:border-gray-700 dark:text-gray-400'>
                 <th className='py-2 pr-3 pl-2 font-medium'>Name</th>
                 <th className='py-2 pr-3 font-medium'>Size</th>
                 <th className='py-2 pr-2 font-medium'>Modified</th>
@@ -161,7 +161,7 @@ export const BackupsModal: React.FC<BackupsModalProps> = ({
           type='button'
           onClick={handleCreateBackupClick}
           disabled={isCreating}
-          className='glass-button-primary flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium'
+          className='glass-button-primary flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium'
         >
           {isCreating && (
             <svg

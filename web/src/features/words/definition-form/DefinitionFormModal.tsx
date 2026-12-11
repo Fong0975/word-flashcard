@@ -111,7 +111,7 @@ export const DefinitionFormModal: React.FC<DefinitionFormModalProps> = ({
       disableBackdropClose={true}
       header={
         <div className='border-b border-gray-200 pb-2 dark:border-gray-700'>
-          <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+          <h2 className='text-2xl font-semibold text-gray-900 dark:text-white'>
             {mode === 'edit' ? 'Edit Definition' : 'Add New Definition'}
           </h2>
           {wordText && (
@@ -131,7 +131,7 @@ export const DefinitionFormModal: React.FC<DefinitionFormModalProps> = ({
               <CopyButton
                 text={wordText}
                 title='Copy word text to clipboard'
-                successText='Word copied!'
+                successText='Word copied'
                 className='ml-2'
               />
             </div>
@@ -144,7 +144,7 @@ export const DefinitionFormModal: React.FC<DefinitionFormModalProps> = ({
             type='button'
             onClick={onClose}
             disabled={formLogic.isSubmitting}
-            className='glass-interactive glass-border-subtle rounded-md px-6 py-2 text-sm font-medium text-gray-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-300'
+            className='glass-interactive glass-border-subtle rounded-lg px-6 py-2 text-sm font-medium text-gray-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-300'
           >
             Cancel
           </button>
@@ -152,7 +152,7 @@ export const DefinitionFormModal: React.FC<DefinitionFormModalProps> = ({
             type='button'
             onClick={formLogic.handlers.handleSubmit}
             disabled={formLogic.isSubmitting || !formLogic.isFormValid}
-            className='glass-button-primary rounded-md px-6 py-2 text-sm font-medium'
+            className='glass-button-primary rounded-lg px-6 py-2 text-sm font-medium'
           >
             {formLogic.isSubmitting ? (
               <>

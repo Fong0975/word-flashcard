@@ -273,7 +273,7 @@ export const QuestionHistorySection: React.FC<QuestionHistorySectionProps> = ({
                     {formatOptionLabel(question, entry.selected_option)}
                   </span>
                   <span
-                    className={`justify-self-end rounded-full px-2 py-0.5 text-xs font-bold ${
+                    className={`justify-self-end rounded-full px-2 py-0.5 text-xs font-semibold ${
                       entry.is_correct
                         ? 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300'
                         : 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300'

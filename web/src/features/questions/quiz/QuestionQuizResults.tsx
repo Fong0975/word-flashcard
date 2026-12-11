@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { QuestionQuizResult } from '../../../types/api';
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
 import { QuizScoreHero } from '../../shared/components/QuizScoreHero';
 import {
   ACCURACY_THRESHOLDS,
@@ -42,33 +43,41 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
 
   const getPerformanceMessage = (percentage: number) => {
     if (percentage >= 90) {
-      return 'Excellent! You have a great understanding of the material.';
+      return 'Excellent understanding of the material.';
     }
     if (percentage >= 80) {
-      return 'Great job! Your performance is very good.';
+      return 'Very good performance.';
     }
     if (percentage >= 70) {
-      return 'Good work! You have a solid grasp of the concepts.';
+      return 'A solid grasp of the concepts.';
     }
     if (percentage >= 60) {
-      return 'Nice effort! Consider reviewing the questions you missed.';
+      return 'Consider reviewing the questions you missed.';
     }
-    return 'Keep studying! Review the explanations and try again.';
+    return 'Review the explanations and try again.';
   };
 
   return (
     <div className='mx-auto max-w-4xl pt-8'>
       {/* Header */}
       <div className='mb-8 text-center'>
-        <div className='mb-4 text-6xl'>
-          {accuracyPercentage >= ACCURACY_THRESHOLDS.HIGH
-            ? '🎉'
-            : accuracyPercentage >= ACCURACY_THRESHOLDS.MEDIUM
-              ? '👍'
-              : '📚'}
-        </div>
-        <h1 className='mb-2 text-xl font-bold text-gray-900 lg:text-3xl dark:text-white'>
-          Quiz Complete!
+        <StatusIcon
+          name={
+            accuracyPercentage >= ACCURACY_THRESHOLDS.HIGH
+              ? 'success'
+              : accuracyPercentage >= ACCURACY_THRESHOLDS.MEDIUM
+                ? 'progress'
+                : 'study'
+          }
+          tone={
+            accuracyPercentage >= ACCURACY_THRESHOLDS.HIGH
+              ? 'success'
+              : 'neutral'
+          }
+          className='mb-4'
+        />
+        <h1 className='mb-2 text-xl font-semibold text-gray-900 lg:text-3xl dark:text-white'>
+          Quiz Complete
         </h1>
         <p className='text-gray-600 lg:text-lg dark:text-gray-300'>
           {getPerformanceMessage(accuracyPercentage)}
@@ -76,7 +85,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
       </div>
 
       {/* Score Summary */}
-      <div className='glass-panel mb-8 rounded-xl p-8'>
+      <div className='glass-panel mb-8 rounded-2xl p-8'>
         <QuizScoreHero
           percentage={accuracyPercentage}
           tone={getAccuracyTone(accuracyPercentage)}
@@ -86,7 +95,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
         {/* Statistics */}
         <div className='mt-8 grid grid-cols-3 gap-6 border-t border-gray-200 pt-8 dark:border-gray-700'>
           <div className='text-center'>
-            <div className='text-2xl font-bold text-green-600 dark:text-green-400'>
+            <div className='text-2xl font-semibold text-green-600 tabular-nums dark:text-green-400'>
               {correctAnswers}
             </div>
             <div className='text-sm text-gray-600 dark:text-gray-400'>
@@ -94,7 +103,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
             </div>
           </div>
           <div className='text-center'>
-            <div className='text-2xl font-bold text-red-600 dark:text-red-400'>
+            <div className='text-2xl font-semibold text-red-600 tabular-nums dark:text-red-400'>
               {totalQuestions - correctAnswers}
             </div>
             <div className='text-sm text-gray-600 dark:text-gray-400'>
@@ -102,7 +111,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
             </div>
           </div>
           <div className='text-center'>
-            <div className='text-2xl font-bold text-primary-600 dark:text-primary-400'>
+            <div className='text-2xl font-semibold text-primary-600 tabular-nums dark:text-primary-400'>
               {totalQuestions}
             </div>
             <div className='text-sm text-gray-600 dark:text-gray-400'>
@@ -113,8 +122,8 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
       </div>
 
       {/* Question by Question Results */}
-      <div className='glass-panel mb-8 rounded-xl p-2 md:p-4 lg:p-6'>
-        <h2 className='mb-6 text-xl font-bold text-gray-900 dark:text-white'>
+      <div className='glass-panel mb-8 rounded-2xl p-2 md:p-4 lg:p-6'>
+        <h2 className='mb-6 text-xl font-semibold text-gray-900 dark:text-white'>
           Question Review
         </h2>
 
@@ -122,7 +131,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
           {results.map((result, index) => (
             <div
               key={index}
-              className={`rounded-lg border p-4 ${
+              className={`rounded-xl border p-4 ${
                 result.isCorrect
                   ? 'border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-900/20'
                   : 'border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-900/20'

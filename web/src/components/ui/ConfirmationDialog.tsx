@@ -136,7 +136,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
   // block for fixed-position descendants.
   return createPortal(
     <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/30'>
-      <div className='glass-panel-strong mx-4 w-full max-w-sm rounded-lg p-6 shadow-glass-raised'>
+      <div className='glass-panel-strong mx-4 w-full max-w-sm rounded-2xl p-6 shadow-glass-raised'>
         <div className='mb-4 flex items-center'>
           <div
             className={`h-10 w-10 shrink-0 rounded-full ${styles.iconBg} flex items-center justify-center`}
@@ -159,7 +159,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
             type='button'
             onClick={onCancel}
             disabled={isConfirming}
-            className='glass-interactive glass-border-subtle rounded-md px-4 py-2 text-sm font-medium text-gray-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-300'
+            className='glass-interactive glass-border-subtle rounded-lg px-4 py-2 text-sm font-medium text-gray-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-300'
           >
             {cancelText}
           </button>
@@ -167,7 +167,7 @@ export const ConfirmationDialog: React.FC<ConfirmationDialogProps> = ({
             type='button'
             onClick={onConfirm}
             disabled={isConfirming}
-            className={`flex items-center rounded-md px-4 py-2 text-sm font-medium shadow-xs transition-colors focus:outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 ${styles.confirmButton}`}
+            className={`flex items-center rounded-lg px-4 py-2 text-sm font-medium shadow-xs transition-colors focus:outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 ${styles.confirmButton}`}
           >
             {isConfirming && (
               <svg

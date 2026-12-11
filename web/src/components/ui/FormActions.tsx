@@ -30,7 +30,7 @@ export const FormActions: React.FC<FormActionsProps> = ({
         type='button'
         onClick={onCancel}
         disabled={isSubmitting}
-        className='glass-interactive glass-border-subtle rounded-md px-4 py-2 text-sm font-medium text-gray-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-300'
+        className='glass-interactive glass-border-subtle rounded-lg px-4 py-2 text-sm font-medium text-gray-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-300'
       >
         Cancel
       </button>
@@ -38,7 +38,7 @@ export const FormActions: React.FC<FormActionsProps> = ({
         type='button'
         onClick={onSubmit}
         disabled={isSubmitting || !isFormValid}
-        className='glass-button-primary rounded-md px-4 py-2 text-sm font-medium'
+        className='glass-button-primary rounded-lg px-4 py-2 text-sm font-medium'
       >
         {isSubmitting ? (
           <div className='flex items-center'>

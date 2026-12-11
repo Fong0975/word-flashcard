@@ -36,7 +36,7 @@ export interface UseCopyToClipboardReturn {
  *     onClick={handleCopy}
  *     className={copySuccess ? 'text-green-600' : 'text-gray-600'}
  *   >
- *     {copySuccess ? 'Copied!' : 'Copy'}
+ *     {copySuccess ? 'Copied' : 'Copy'}
  *   </button>
  * );
  * ```

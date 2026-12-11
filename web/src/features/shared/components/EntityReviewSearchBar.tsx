@@ -14,7 +14,7 @@ interface EntityReviewSearchBarProps {
 }
 
 const ICON_BUTTON_CLASS =
-  'focus-ring flex h-6 w-6 items-center justify-center rounded-md hover:text-gray-900 focus-visible:text-gray-900 dark:hover:text-gray-200 dark:focus-visible:text-gray-200';
+  'focus-ring flex h-6 w-6 items-center justify-center rounded-lg hover:text-gray-900 focus-visible:text-gray-900 dark:hover:text-gray-200 dark:focus-visible:text-gray-200';
 
 export const EntityReviewSearchBar: React.FC<EntityReviewSearchBarProps> = ({
   value,
@@ -51,7 +51,7 @@ export const EntityReviewSearchBar: React.FC<EntityReviewSearchBarProps> = ({
         onChange={onChange}
         onCompositionStart={onCompositionStart}
         onCompositionEnd={onCompositionEnd}
-        className={`glass-panel block w-full rounded-md py-2 pl-10 ${onAdd ? 'pr-16' : 'pr-8'} leading-5 text-gray-900 placeholder-gray-500 focus:border-primary-400/70 focus:ring-2 focus:ring-primary-400/30 focus:outline-hidden sm:text-sm dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-400/50 dark:focus:ring-primary-400/20`}
+        className={`glass-panel block w-full rounded-lg py-2 pl-10 ${onAdd ? 'pr-16' : 'pr-8'} leading-5 text-gray-900 placeholder-gray-500 focus:border-primary-400/70 focus:ring-2 focus:ring-primary-400/30 focus:outline-hidden sm:text-sm dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-400/50 dark:focus:ring-primary-400/20`}
         placeholder={placeholder}
         aria-label={placeholder}
       />

@@ -20,7 +20,7 @@ export const SearchSuggestions: React.FC<SearchSuggestionsProps> = ({
 
   return (
     <div className='mt-2'>
-      <div className='rounded-md border border-yellow-200 bg-yellow-50 p-3 dark:border-yellow-700 dark:bg-yellow-900/20'>
+      <div className='rounded-lg border border-yellow-200 bg-yellow-50 p-3 dark:border-yellow-700 dark:bg-yellow-900/20'>
         <div className='flex items-start'>
           <svg
             className='mt-0.5 mr-2 h-5 w-5 shrink-0 text-yellow-700 dark:text-yellow-400'

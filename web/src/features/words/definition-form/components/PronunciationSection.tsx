@@ -21,7 +21,7 @@ export const PronunciationSection: React.FC<PronunciationSectionProps> = ({
   );
 
   return (
-    <div className='rounded-lg bg-gray-50 dark:bg-gray-800/50'>
+    <div className='rounded-xl bg-gray-50 dark:bg-gray-800/50'>
       <h4 className='mb-4 text-base font-medium text-gray-900 dark:text-white'>
         Pronunciation
       </h4>
@@ -29,7 +29,7 @@ export const PronunciationSection: React.FC<PronunciationSectionProps> = ({
         {groups.map((group, groupIndex) => (
           <div
             key={groupIndex}
-            className='rounded-lg border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-800/30'
+            className='rounded-xl border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-800/30'
           >
             <div className='mb-3 flex items-center justify-between'>
               <div className='flex items-center space-x-2'>
@@ -95,12 +95,12 @@ export const PronunciationSection: React.FC<PronunciationSectionProps> = ({
                 </div>
               )}
               {!group.uk && group.us && (
-                <div className='text-xs text-gray-500 italic dark:text-gray-400'>
+                <div className='text-xs text-gray-500 dark:text-gray-400'>
                   UK pronunciation not available
                 </div>
               )}
               {group.uk && !group.us && (
-                <div className='text-xs text-gray-500 italic dark:text-gray-400'>
+                <div className='text-xs text-gray-500 dark:text-gray-400'>
                   US pronunciation not available
                 </div>
               )}

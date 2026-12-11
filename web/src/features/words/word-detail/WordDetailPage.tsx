@@ -5,6 +5,7 @@ import { apiService } from '../../../lib/api';
 import { Word, WordDefinition } from '../../../types/api';
 import { DetailPageLayout } from '../../../components/layout';
 import { ToastContainer } from '../../../components/ui';
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
 import { useToast } from '../../../hooks/ui/useToast';
 import { useAsyncResource } from '../../../hooks/useAsyncResource';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle';
@@ -162,14 +163,14 @@ export const WordDetailPage: React.FC = () => {
         onBack={() => navigate('/')}
         body={
           <div className='flex flex-1 flex-col items-center justify-center'>
-            <div className='mb-4 text-6xl'>😕</div>
+            <StatusIcon name='error' tone='error' className='mb-4' />
             <h3 className='mb-2 text-xl font-semibold text-gray-900 dark:text-white'>
               {fetchError || 'Word not found'}
             </h3>
             <button
               type='button'
               onClick={() => navigate('/')}
-              className='glass-button-primary mt-4 rounded-md px-6 py-2 text-sm font-medium'
+              className='glass-button-primary mt-4 rounded-lg px-6 py-2 text-sm font-medium'
             >
               Back to Home
             </button>

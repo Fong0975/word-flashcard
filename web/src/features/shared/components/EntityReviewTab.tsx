@@ -105,7 +105,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
   } = entityListHook;
 
   const defaultEmptyState = {
-    icon: '📝',
+    icon: 'empty' as const,
     title: `No ${config.entityNamePlural.toLowerCase()} found`,
     description: `Get started by adding your first ${config.entityName.toLowerCase()}.`,
   };
@@ -150,7 +150,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
     return (
       <div className={`space-y-6 ${className}`}>
         <div>
-          <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+          <h2 className='text-2xl font-semibold text-gray-900 dark:text-white'>
             {config.title}
           </h2>
         </div>
@@ -164,7 +164,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
     <div className={`space-y-6 ${className}`}>
       {/* Header */}
       <div>
-        <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+        <h2 className='text-2xl font-semibold text-gray-900 dark:text-white'>
           {config.title}
         </h2>
         <p className='mt-1 text-gray-600 dark:text-gray-300'>
@@ -229,7 +229,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
       {/* Empty State - No search results */}
       {!loading && entities.length === 0 && searchTerm && (
         <EmptyState
-          icon='🔍'
+          icon='search'
           title={`No ${config.entityNamePlural.toLowerCase()} found`}
           description={`No ${config.entityNamePlural.toLowerCase()} match "${searchTerm}". Try a different search term.`}
           onRefresh={refresh}

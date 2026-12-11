@@ -15,7 +15,7 @@ export const WordDefinitionsPanel: React.FC<WordDefinitionsPanelProps> = ({
   }
 
   return (
-    <div className='glass-panel mb-8 rounded-lg p-6'>
+    <div className='glass-panel mb-8 rounded-2xl p-6'>
       <h3 className='mb-4 text-lg font-semibold text-gray-900 dark:text-white'>
         Definitions ({definitions.length})
       </h3>
@@ -56,7 +56,7 @@ export const WordDefinitionsPanel: React.FC<WordDefinitionsPanelProps> = ({
                     {definition.examples.map((example, exampleIndex) => (
                       <li
                         key={exampleIndex}
-                        className='border-l-2 border-gray-300 pl-4 text-sm text-gray-600 italic dark:border-gray-600 dark:text-gray-400'
+                        className='border-l-2 border-gray-300 pl-4 text-sm text-gray-600 dark:border-gray-600 dark:text-gray-400'
                       >
                         {example}
                       </li>

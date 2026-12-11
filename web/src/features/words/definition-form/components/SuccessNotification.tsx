@@ -10,7 +10,7 @@ export const SuccessNotification: React.FC<SuccessNotificationProps> = ({
   onClose,
 }) => {
   return (
-    <div className='flex items-center justify-between rounded-md bg-green-100 p-3 text-sm text-green-700 dark:bg-green-900 dark:text-green-300'>
+    <div className='flex items-center justify-between rounded-lg bg-green-100 p-3 text-sm text-green-700 dark:bg-green-900 dark:text-green-300'>
       <div className='flex items-center space-x-2'>
         <svg
           className='h-4 w-4 text-green-600 dark:text-green-400'
@@ -30,7 +30,7 @@ export const SuccessNotification: React.FC<SuccessNotificationProps> = ({
       <button
         type='button'
         onClick={onClose}
-        className='focus-ring-success rounded-md text-green-600 transition-colors hover:text-green-800 dark:text-green-400 dark:hover:text-green-200'
+        className='focus-ring-success rounded-lg text-green-600 transition-colors hover:text-green-800 dark:text-green-400 dark:hover:text-green-200'
       >
         <svg
           className='h-4 w-4'

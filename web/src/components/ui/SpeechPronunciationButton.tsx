@@ -39,8 +39,8 @@ const ICON_SIZE_CLASSES = {
 
 /**
  * Pronunciation button backed by the browser's speech synthesis. Browser
- * speech cannot be paused, so while speaking the button shows a pulsing
- * speaker icon and a highlighted style instead of a pause control.
+ * speech cannot be paused, so while speaking the button shows a speaker
+ * icon and a highlighted style instead of a pause control.
  */
 export const SpeechPronunciationButton: React.FC<
   SpeechPronunciationButtonProps
@@ -55,10 +55,10 @@ export const SpeechPronunciationButton: React.FC<
       onClick={() => speak(text, locale)}
       title={title}
       aria-busy={isSpeaking}
-      className={`focus-ring-indigo inline-flex items-center space-x-1 rounded-md font-medium transition-colors duration-200 ${SIZE_CLASSES[size]} ${
+      className={`focus-ring glass-interactive inline-flex items-center space-x-1 rounded-lg font-medium ${SIZE_CLASSES[size]} ${
         isSpeaking
-          ? 'bg-primary-200 text-primary-900 ring-1 ring-primary-400 dark:bg-primary-800/60 dark:text-primary-100 dark:ring-primary-500'
-          : 'bg-primary-50 text-primary-700 hover:bg-primary-100 active:bg-primary-200 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50 dark:active:bg-primary-900/70'
+          ? 'border-primary-400/70 bg-primary-500/25 text-primary-900 dark:border-primary-400/50 dark:bg-primary-400/25 dark:text-primary-100'
+          : 'border-primary-300/60 bg-primary-500/10 text-primary-700 hover:bg-primary-500/20 dark:border-primary-400/30 dark:bg-primary-400/10 dark:text-primary-300 dark:hover:bg-primary-400/20'
       }`}
     >
       <span className='text-xs' role='img' aria-label={`${label} accent`}>
@@ -68,7 +68,7 @@ export const SpeechPronunciationButton: React.FC<
         {isSpeaking ? (
           <svg
             data-testid='speech-playing-icon'
-            className={`animate-pulse ${iconSize}`}
+            className={iconSize}
             fill='none'
             viewBox='0 0 24 24'
             stroke='currentColor'

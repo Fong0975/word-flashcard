@@ -42,7 +42,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
       onDragOver={showReorderControls ? onDragOver : undefined}
       onDrop={showReorderControls ? onDrop : undefined}
       onDragEnd={showReorderControls ? onDragEnd : undefined}
-      className={`group flex items-center gap-3 rounded-lg border p-4 transition-[opacity,background-color,border-color,box-shadow] duration-200 ease-in-out ${
+      className={`group flex items-center gap-3 rounded-xl border p-4 transition-[opacity,background-color,border-color,box-shadow] duration-200 ease-out ${
         showReorderControls && isDragging
           ? 'opacity-50'
           : showReorderControls && isDragOver
@@ -107,7 +107,7 @@ export const NoteCard: React.FC<NoteCardProps> = ({
       <button
         type='button'
         onClick={onClick}
-        className='focus-ring min-w-0 flex-1 rounded-md text-left'
+        className='focus-ring min-w-0 flex-1 rounded-lg text-left'
       >
         <p className='mb-1 truncate text-lg font-semibold text-gray-900 dark:text-white'>
           {note.title}

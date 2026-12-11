@@ -112,7 +112,7 @@ export const Pagination: React.FC<PaginationProps> = ({
 
         <div className='ml-auto shrink-0'>
           <nav
-            className='isolate inline-flex -space-x-px rounded-md shadow-xs'
+            className='isolate inline-flex -space-x-px rounded-lg shadow-xs'
             aria-label='Pagination'
           >
             <PaginationNavButton

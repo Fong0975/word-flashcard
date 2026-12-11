@@ -12,7 +12,7 @@ export const FormErrorMessage: React.FC<FormErrorMessageProps> = ({
   }
 
   return (
-    <div className='rounded-md border border-red-200 bg-red-50 p-3 dark:border-red-700 dark:bg-red-900/20'>
+    <div className='rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-700 dark:bg-red-900/20'>
       <div className='flex items-center'>
         <svg
           className='text-error mr-2 h-5 w-5'

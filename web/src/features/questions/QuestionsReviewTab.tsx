@@ -164,7 +164,7 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
         searchPlaceholder: 'Search questions and options...',
         enableQuiz: true,
         emptyStateConfig: {
-          icon: '🧠',
+          icon: 'questions',
           title: 'No questions found',
           description:
             'This section provides review materials and random quizzes. You can practice various question types, including multiple-choice and fill-in-the-blank questions, and receive instant learning feedback.',
@@ -186,12 +186,7 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
       entityListHook={patchedQuestionsHook}
       onTotalCountClick={() => setIsStatsOpen(true)}
       renderCard={(question, index) => (
-        <QuestionCard
-          key={question.id}
-          index={index}
-          question={question}
-          className='hover:scale-[1.01]'
-        />
+        <QuestionCard key={question.id} index={index} question={question} />
       )}
       additionalContent={
         <>

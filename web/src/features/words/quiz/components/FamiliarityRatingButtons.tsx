@@ -51,7 +51,7 @@ export const FamiliarityRatingButtons: React.FC<
         key={level}
         onClick={() => onSelect(level)}
         disabled={disabled}
-        className={`flex flex-col items-center justify-center gap-1 rounded-lg border-2 px-1 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50 sm:flex-row sm:gap-2 sm:py-3 lg:py-4 ${button}`}
+        className={`flex flex-col items-center justify-center gap-1 rounded-lg border-2 px-1 py-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50 sm:flex-row sm:gap-2 sm:py-2 lg:py-2.5 ${button}`}
       >
         {loadingLevel === level ? (
           <div
@@ -63,11 +63,9 @@ export const FamiliarityRatingButtons: React.FC<
           <>
             <span
               aria-hidden='true'
-              className={`h-4 w-4 shrink-0 rounded-full lg:h-5 lg:w-5 ${getFamiliarityDisplayColors(level).dot}`}
+              className={`hidden h-4 w-4 shrink-0 rounded-full sm:block ${getFamiliarityDisplayColors(level).dot}`}
             ></span>
-            <span
-              className={`text-xs font-medium sm:text-sm lg:text-base ${label}`}
-            >
+            <span className={`text-xs font-medium sm:text-sm ${label}`}>
               {FAMILIARITY_LABELS[level]}
             </span>
           </>

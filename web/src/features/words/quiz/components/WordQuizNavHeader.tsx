@@ -27,7 +27,7 @@ export const WordQuizNavHeader: React.FC<WordQuizNavHeaderProps> = ({
   onPrev,
   onNext,
 }) => (
-  <div className={`shrink-0 ${showAnswer ? 'mb-2 lg:mb-3' : 'mb-6'}`}>
+  <div className={`shrink-0 ${showAnswer ? 'mb-4 lg:mb-6' : 'mb-6'}`}>
     {/* Navigation + Progress Bar */}
     <div className='flex items-center gap-3'>
       {/* Prev button */}
@@ -62,8 +62,8 @@ export const WordQuizNavHeader: React.FC<WordQuizNavHeaderProps> = ({
         </div>
         <div className='glass-progress-track'>
           <div
-            className='h-2 rounded-full bg-primary-500/90 transition-all duration-300'
-            style={{ width: `${progress}%` }}
+            className='h-2 w-full origin-left rounded-full bg-primary-500/90 transition-transform duration-300 ease-out'
+            style={{ transform: `scaleX(${progress / 100})` }}
           />
         </div>
       </div>
@@ -91,9 +91,9 @@ export const WordQuizNavHeader: React.FC<WordQuizNavHeaderProps> = ({
     </div>
 
     {showAnswer && (
-      <div className='mt-2 text-center md:mt-3'>
+      <div className='mt-4 text-center md:mt-6'>
         {/* Centered Word Display */}
-        <h1 className='mb-2 text-4xl font-bold text-gray-900 md:text-4xl lg:text-6xl dark:text-white'>
+        <h1 className='mb-3 text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl lg:text-5xl dark:text-white'>
           {currentWord.word}
         </h1>
 

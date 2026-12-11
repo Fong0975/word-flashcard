@@ -101,13 +101,13 @@ export const QuestionFormModal: React.FC<QuestionFormModalProps> = ({
       header={
         <div className='border-b border-gray-200 px-2 pt-2 pb-4 dark:border-gray-700'>
           <div className='flex items-center'>
-            <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+            <h2 className='text-2xl font-semibold text-gray-900 dark:text-white'>
               {modalTitle}
             </h2>
             <CopyButton
               text={copyText}
               title='Copy current form content to clipboard'
-              successText='Form content copied!'
+              successText='Form content copied'
               className='ml-2'
             />
           </div>

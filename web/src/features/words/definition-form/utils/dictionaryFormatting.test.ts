@@ -58,37 +58,37 @@ describe('groupPronunciationsByPos', () => {
 describe('formatPronunciationSuccessMessage', () => {
   it('returns a generic message when neither URL is provided', () => {
     expect(formatPronunciationSuccessMessage('', '')).toBe(
-      'Pronunciation data applied successfully!',
+      'Pronunciation data applied',
     );
   });
 
   it('mentions only UK when just the UK URL is provided', () => {
     expect(formatPronunciationSuccessMessage('uk.mp3', '')).toBe(
-      'UK pronunciation URL applied successfully!',
+      'UK pronunciation URL applied',
     );
   });
 
   it('mentions only US when just the US URL is provided', () => {
     expect(formatPronunciationSuccessMessage('', 'us.mp3')).toBe(
-      'US pronunciation URL applied successfully!',
+      'US pronunciation URL applied',
     );
   });
 
   it('uses plural phrasing and "and" when both URLs are provided', () => {
     expect(formatPronunciationSuccessMessage('uk.mp3', 'us.mp3')).toBe(
-      'UK and US pronunciation URLs applied successfully!',
+      'UK and US pronunciation URLs applied',
     );
   });
 
   it('appends the part of speech when it is not "general"', () => {
     expect(formatPronunciationSuccessMessage('uk.mp3', '', 'noun')).toBe(
-      'UK pronunciation URL (noun) applied successfully!',
+      'UK pronunciation URL (noun) applied',
     );
   });
 
   it('omits the part of speech suffix when it is "general"', () => {
     expect(formatPronunciationSuccessMessage('uk.mp3', '', 'general')).toBe(
-      'UK pronunciation URL applied successfully!',
+      'UK pronunciation URL applied',
     );
   });
 });
@@ -107,25 +107,25 @@ describe('formatDefinitionSuccessMessage', () => {
 
   it('mentions part of speech and definition when pos is present', () => {
     expect(formatDefinitionSuccessMessage(buildDefinition(), 0)).toBe(
-      'Applied part of speech, definition successfully!',
+      'Applied part of speech, definition',
     );
   });
 
   it('omits part of speech when it is missing', () => {
     expect(
       formatDefinitionSuccessMessage(buildDefinition({ pos: '' }), 0),
-    ).toBe('Applied definition successfully!');
+    ).toBe('Applied definition');
   });
 
   it('uses singular phrasing for exactly one example', () => {
     expect(
       formatDefinitionSuccessMessage(buildDefinition({ pos: '' }), 1),
-    ).toBe('Applied definition, 1 example successfully!');
+    ).toBe('Applied definition, 1 example');
   });
 
   it('uses plural phrasing for more than one example', () => {
     expect(
       formatDefinitionSuccessMessage(buildDefinition({ pos: '' }), 3),
-    ).toBe('Applied definition, 3 examples successfully!');
+    ).toBe('Applied definition, 3 examples');
   });
 });

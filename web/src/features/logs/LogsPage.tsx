@@ -190,7 +190,7 @@ export const LogsPage: React.FC = () => {
       return (
         <EmptyState
           onRefresh={refresh}
-          icon='📋'
+          icon='logs'
           title='No log entries'
           description='No entries match the current filters.'
         />

@@ -15,7 +15,7 @@ export const ReminderNoteInput: React.FC<ReminderNoteInputProps> = ({
   description,
   ...controlsProps
 }) => (
-  <div className='glass-panel mb-4 rounded-lg p-4'>
+  <div className='glass-panel mb-4 rounded-xl p-4'>
     <p className='mb-3 text-sm font-medium text-gray-700 dark:text-gray-300'>
       {description}
     </p>

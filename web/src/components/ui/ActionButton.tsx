@@ -18,7 +18,7 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
   className = '',
 }) => {
   const buttonClass = `
-    inline-flex items-center justify-center space-x-2 px-4 py-2 text-sm font-medium rounded-md
+    inline-flex items-center justify-center space-x-2 px-4 py-2 text-sm font-medium rounded-lg
     transition-colors duration-200
     ${
       disabled

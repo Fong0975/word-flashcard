@@ -2,6 +2,7 @@ import React from 'react';
 
 import { WordQuizResult } from '../../../types/api';
 import { FamiliarityLevel } from '../../../types/base';
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
 import { QuizScoreHero } from '../../shared/components/QuizScoreHero';
 import {
   FAMILIARITY_LABELS,
@@ -56,17 +57,20 @@ const SummaryStat: React.FC<SummaryStatProps> = ({
   dotClassName,
 }) => (
   <span
-    className={`glass-panel-card flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 ${colorClassName}`}
+    className={`glass-panel-card flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 ${colorClassName}`}
     title={`${label}: ${count} ${count === 1 ? 'word' : 'words'}`}
   >
     {arrow ? (
-      <span className='text-base font-bold'>{arrow}</span>
+      <span className='text-base font-semibold'>{arrow}</span>
     ) : (
       <span
         className={`h-2.5 w-2.5 shrink-0 rounded-full ${dotClassName}`}
       ></span>
     )}
-    <span aria-label={countLabel} className='text-lg font-bold'>
+    <span
+      aria-label={countLabel}
+      className='text-lg font-semibold tabular-nums'
+    >
       {count}
     </span>
   </span>
@@ -177,17 +181,17 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
     <div className='mx-auto max-w-4xl pt-8'>
       {/* Header */}
       <div className='mb-8 text-center'>
-        <div className='mb-4 text-6xl'>🎉</div>
-        <h1 className='mb-2 text-xl font-bold text-gray-900 lg:text-3xl dark:text-white'>
-          Quiz Complete!
+        <StatusIcon name='success' tone='success' className='mb-4' />
+        <h1 className='mb-2 text-xl font-semibold text-gray-900 lg:text-3xl dark:text-white'>
+          Quiz Complete
         </h1>
         <p className='text-gray-600 lg:text-lg dark:text-gray-300'>
-          Great job! Here&apos;s a summary of your quiz results.
+          Summary of your quiz results.
         </p>
       </div>
 
       {/* Summary */}
-      <div className='glass-panel mt-4 mb-8 grid grid-cols-1 gap-4 rounded-xl p-8'>
+      <div className='glass-panel mt-4 mb-8 grid grid-cols-1 gap-4 rounded-2xl p-8'>
         <QuizScoreHero
           percentage={improvementRate}
           tone={getImprovementTone(improvementRate)}
@@ -200,7 +204,7 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
             key={row.heading}
             className='flex items-center gap-4 border-t border-gray-200 pt-4 dark:border-gray-700'
           >
-            <span className='text-supporting w-16 shrink-0 text-right text-xs font-medium tracking-wide uppercase'>
+            <span className='text-supporting w-16 shrink-0 text-right text-xs font-medium'>
               {row.heading}
             </span>
             <div className='flex flex-1 gap-2'>
@@ -213,7 +217,7 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
       </div>
 
       {/* Results List */}
-      <div className='glass-panel mb-8 rounded-lg'>
+      <div className='glass-panel mb-8 rounded-2xl'>
         <div className='border-b border-gray-200 px-6 py-4 dark:border-gray-700'>
           <h2 className='text-lg font-semibold text-gray-900 dark:text-white'>
             Quiz Results ({totalQuestions} words)

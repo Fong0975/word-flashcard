@@ -195,7 +195,7 @@ describe('useDictionaryData', () => {
       phonetics: { uk: 'uk.mp3', us: 'us.mp3' },
     });
     expect(onShowSuccess).toHaveBeenCalledWith(
-      'UK and US pronunciation URLs (noun) applied successfully!',
+      'UK and US pronunciation URLs (noun) applied',
     );
   });
 
@@ -225,7 +225,7 @@ describe('useDictionaryData', () => {
       examples: ['I ate an apple 我吃了一顆蘋果'],
     });
     expect(onShowSuccess).toHaveBeenCalledWith(
-      'Applied part of speech, definition, 1 example successfully!',
+      'Applied part of speech, definition, 1 example',
     );
   });
 
@@ -273,7 +273,7 @@ describe('useDictionaryData', () => {
       examples: [],
     });
     expect(onShowSuccess).toHaveBeenCalledWith(
-      'Applied part of speech, definition successfully!',
+      'Applied part of speech, definition',
     );
   });
 

@@ -23,7 +23,7 @@ export const InfoMenu: React.FC = () => {
       >
         <svg
           viewBox='0 0 24 24'
-          className='h-5 w-5 scale-100 transition-transform duration-300 ease-out group-focus-within:-translate-y-0.5 group-focus-within:scale-110 group-hover:-translate-y-0.5 group-hover:scale-110'
+          className='h-5 w-5'
           fill='none'
           stroke='currentColor'
           strokeWidth={1.5}
@@ -45,7 +45,7 @@ export const InfoMenu: React.FC = () => {
       <div className='absolute top-full right-0 z-10 hidden w-80 max-w-[calc(100vw-2rem)] pt-2 group-focus-within:block group-hover:block'>
         <div className='glass-panel-dropdown p-4'>
           <p className='text-sm text-gray-700 dark:text-gray-200'>
-            <span className='font-extrabold'>Flashcard v{pkg.version}</span>{' '}
+            <span className='font-semibold'>Flashcard v{pkg.version}</span>{' '}
             <span className='font-light text-gray-500 dark:text-gray-400'>
               (API v{apiVersion ?? '—'})
             </span>
@@ -58,7 +58,7 @@ export const InfoMenu: React.FC = () => {
             target='_blank'
             rel='noopener noreferrer'
             role='menuitem'
-            className='focus-ring mt-2 flex items-center gap-1.5 rounded-md pt-1 text-xs text-gray-700 transition-colors hover:text-gray-900 dark:text-gray-200 dark:hover:text-white'
+            className='focus-ring mt-2 flex items-center gap-1.5 rounded-lg pt-1 text-xs text-gray-700 transition-colors hover:text-gray-900 dark:text-gray-200 dark:hover:text-white'
           >
             <svg
               viewBox='0 0 24 24'

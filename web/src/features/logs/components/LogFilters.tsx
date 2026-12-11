@@ -44,7 +44,7 @@ export const LogFilters: React.FC<LogFiltersProps> = ({
   onKeywordCompositionEnd,
   onKeywordClear,
 }) => (
-  <div className='rounded-lg border border-black/10 p-3 dark:border-white/10'>
+  <div className='rounded-xl border border-black/10 p-3 dark:border-white/10'>
     <div className='flex flex-wrap items-center gap-x-4 gap-y-2'>
       <div className='flex flex-wrap gap-1.5'>
         {LOG_LEVELS.map(level => (
@@ -77,7 +77,7 @@ export const LogFilters: React.FC<LogFiltersProps> = ({
             type='button'
             onClick={onKeywordClear}
             aria-label='Clear search'
-            className='focus-ring text-supporting absolute inset-y-0 right-2 flex items-center rounded-md hover:text-gray-900 focus-visible:text-gray-900 dark:hover:text-gray-200 dark:focus-visible:text-gray-200'
+            className='focus-ring text-supporting absolute inset-y-0 right-2 flex items-center rounded-lg hover:text-gray-900 focus-visible:text-gray-900 dark:hover:text-gray-200 dark:focus-visible:text-gray-200'
           >
             <svg
               className='h-3 w-3'
