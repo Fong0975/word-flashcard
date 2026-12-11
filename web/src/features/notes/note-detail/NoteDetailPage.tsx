@@ -103,13 +103,8 @@ export const NoteDetailPage: React.FC = () => {
     (editTitle !== note.title || editContent !== (note.content ?? ''));
 
   const unsavedChangesGuard = useUnsavedChangesGuard({
-    isEditing,
     isDirty: hasUnsavedEdits,
-    // While editing, replace the unsaved-changes guard entry so it is not
-    // left in history.
-    onLeave: isEditing
-      ? () => navigate('/?tab=notes', { replace: true })
-      : goToNotesTab,
+    onLeave: goToNotesTab,
   });
 
   const deleteConfirmation = useDeleteConfirmation({

@@ -1,9 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 
 import { Word } from '../../types/api';
 import { FamiliarityLevel } from '../../types/base';
+import { TestMemoryRouter } from '../../test-utils/TestMemoryRouter';
 
 import { WordCard } from './WordCard';
 
@@ -28,12 +29,12 @@ const buildWord = (overrides: Partial<Word> = {}): Word => ({
 
 const renderWithRouter = (word: Word) =>
   render(
-    <MemoryRouter initialEntries={['/']}>
+    <TestMemoryRouter initialEntries={['/']}>
       <Routes>
         <Route path='/' element={<WordCard index={1} word={word} />} />
         <Route path='/word/:wordText' element={<div>Word detail page</div>} />
       </Routes>
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
 describe('WordCard', () => {

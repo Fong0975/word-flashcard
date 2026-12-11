@@ -1,12 +1,19 @@
+import type { ReactElement } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { MockInstance } from 'vitest';
 
 import { Question } from '../../../types/api';
 import { apiService } from '../../../lib/api';
+import { TestMemoryRouter } from '../../../test-utils/TestMemoryRouter';
 import { modalLeaveMethods } from '../../../test-utils/unsavedChanges';
 
 import { QuestionFormModal } from './QuestionFormModal';
+
+const renderModal = (ui: ReactElement) =>
+  render(
+    <TestMemoryRouter initialEntries={['/questions']}>{ui}</TestMemoryRouter>,
+  );
 
 const buildQuestion = (overrides: Partial<Question> = {}): Question => ({
   id: 1,
@@ -37,14 +44,14 @@ describe('QuestionFormModal', () => {
   });
 
   it('renders nothing when closed', () => {
-    const { container } = render(
+    const { container } = renderModal(
       <QuestionFormModal isOpen={false} onClose={vi.fn()} mode='create' />,
     );
     expect(container).toBeEmptyDOMElement();
   });
 
   it('shows the create-mode title and an empty form', () => {
-    render(<QuestionFormModal isOpen onClose={vi.fn()} mode='create' />);
+    renderModal(<QuestionFormModal isOpen onClose={vi.fn()} mode='create' />);
 
     expect(
       screen.getByRole('heading', { name: 'Add New Question' }),
@@ -56,7 +63,7 @@ describe('QuestionFormModal', () => {
   });
 
   it('shows the edit-mode title with the question pre-filled', () => {
-    render(
+    renderModal(
       <QuestionFormModal
         isOpen
         onClose={vi.fn()}
@@ -77,7 +84,7 @@ describe('QuestionFormModal', () => {
   it('closes without confirming when the close button is clicked on an untouched form', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
-    render(
+    renderModal(
       <QuestionFormModal
         isOpen
         onClose={onClose}
@@ -95,7 +102,7 @@ describe('QuestionFormModal', () => {
   it('does not close when the backdrop is clicked', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
-    render(<QuestionFormModal isOpen onClose={onClose} mode='create' />);
+    renderModal(<QuestionFormModal isOpen onClose={onClose} mode='create' />);
 
     await user.click(screen.getByTestId('modal-backdrop'));
 
@@ -107,7 +114,7 @@ describe('QuestionFormModal', () => {
     async ({ leave }) => {
       const user = userEvent.setup();
       const onClose = vi.fn();
-      render(<QuestionFormModal isOpen onClose={onClose} mode='create' />);
+      renderModal(<QuestionFormModal isOpen onClose={onClose} mode='create' />);
       await user.type(
         screen.getByRole('textbox', { name: /Question/ }),
         'New question?',
@@ -137,7 +144,7 @@ describe('QuestionFormModal', () => {
       .mockResolvedValue(buildQuestion());
     const onClose = vi.fn();
     const onQuestionSaved = vi.fn();
-    render(
+    renderModal(
       <QuestionFormModal
         isOpen
         onClose={onClose}
@@ -173,7 +180,7 @@ describe('QuestionFormModal', () => {
     vi.spyOn(apiService, 'createQuestion').mockRejectedValue(
       new Error('network down'),
     );
-    render(<QuestionFormModal isOpen onClose={vi.fn()} mode='create' />);
+    renderModal(<QuestionFormModal isOpen onClose={vi.fn()} mode='create' />);
 
     await user.type(
       screen.getByRole('textbox', { name: /Question/ }),
@@ -192,7 +199,7 @@ describe('QuestionFormModal', () => {
 
   it('keeps submit disabled until an option is marked as the correct answer', async () => {
     const user = userEvent.setup();
-    render(<QuestionFormModal isOpen onClose={vi.fn()} mode='create' />);
+    renderModal(<QuestionFormModal isOpen onClose={vi.fn()} mode='create' />);
 
     await user.type(
       screen.getByRole('textbox', { name: /Question/ }),
@@ -215,7 +222,7 @@ describe('QuestionFormModal', () => {
     const updateQuestionSpy = vi
       .spyOn(apiService, 'updateQuestion')
       .mockResolvedValue(buildQuestion({ answer: 'C' }));
-    render(
+    renderModal(
       <QuestionFormModal
         isOpen
         onClose={vi.fn()}
@@ -249,7 +256,7 @@ describe('QuestionFormModal', () => {
     { mode: 'create', shown: false },
     { mode: 'edit', shown: true },
   ])('shows the reminder field in $mode mode: $shown', ({ mode, shown }) => {
-    render(
+    renderModal(
       <QuestionFormModal
         isOpen
         onClose={vi.fn()}
@@ -289,7 +296,7 @@ describe('QuestionFormModal', () => {
     const updateQuestionSpy = vi
       .spyOn(apiService, 'updateQuestion')
       .mockResolvedValue(question);
-    render(
+    renderModal(
       <QuestionFormModal
         isOpen
         onClose={vi.fn()}
@@ -313,7 +320,7 @@ describe('QuestionFormModal', () => {
   it('calls onClose when Cancel is clicked', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
-    render(<QuestionFormModal isOpen onClose={onClose} mode='create' />);
+    renderModal(<QuestionFormModal isOpen onClose={onClose} mode='create' />);
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(onClose).toHaveBeenCalledTimes(1);

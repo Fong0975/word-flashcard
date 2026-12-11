@@ -1,128 +1,70 @@
-import { useEffect, useId, useRef, useState } from 'react';
-
-// Each guard entry carries the id of the hook instance that pushed it, so a
-// deferred pop never removes an entry that belongs to another guard.
-const createGuardState = (guardId: string) => ({
-  unsavedChangesGuard: true,
-  guardId,
-});
-
-const isOnGuardEntry = (guardId?: string): boolean =>
-  window.history.state?.unsavedChangesGuard === true &&
-  (guardId === undefined || window.history.state?.guardId === guardId);
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useBlocker, type BlockerFunction } from 'react-router-dom';
 
 interface UseUnsavedChangesGuardOptions {
-  /**
-   * Whether the page is currently editable. The browser-back guard stays
-   * installed for as long as this is true, regardless of `isDirty`.
-   */
-  isEditing: boolean;
-  /** Whether there are unsaved edits that leaving would discard */
+  /** Whether leaving would discard unsaved edits or interrupt work in progress */
   isDirty: boolean;
   /**
    * Called to actually leave, either immediately (clean) or once the user
-   * confirms. When it navigates while `isEditing`, it should replace the
-   * current history entry so the guard entry is not left behind.
+   * confirms an in-app leave control.
    */
   onLeave: () => void;
 }
 
 interface UseUnsavedChangesGuardReturn {
+  /** Whether the leave confirmation should be on screen */
   showConfirm: boolean;
+  /** Leaves through the in-app control: confirms first while dirty */
   requestLeave: () => void;
+  /**
+   * Confirms the pending leave. A navigation that was blocked (header link,
+   * browser back) carries on to where it was heading; an in-app leave
+   * control runs `onLeave`.
+   */
   confirmLeave: () => void;
+  /** Dismisses the confirmation and stays on the page */
   cancelLeave: () => void;
+  /**
+   * Runs a navigation the page starts itself (e.g. redirecting after a
+   * successful save) without the guard intercepting it.
+   */
+  runUnguarded: (action: () => void) => void;
 }
 
 /**
- * Guards against losing unsaved edits when leaving a page or closing a modal
- * through an in-app control, the browser back button, or a tab close/refresh.
- * Leaving goes through a confirmation while dirty and happens immediately
- * otherwise.
+ * Guards against losing unsaved edits or in-progress work when leaving a page
+ * or closing a modal. While dirty it intercepts:
+ * - any in-app navigation to another route (header logo, links, the browser
+ *   back button), through the router's blocker;
+ * - an in-app leave control, via `requestLeave`;
+ * - closing or refreshing the tab, through the browser's native prompt.
  *
- * @param options.isEditing - Whether the page/modal is editable and should be guarded
+ * Navigation that only changes the query string or hash stays on the same
+ * page and is never blocked. Requires a data router (`RouterProvider`),
+ * since `useBlocker` is not available under `BrowserRouter`.
+ *
  * @param options.isDirty - Whether leaving would discard unsaved edits
  * @param options.onLeave - Leaves the page or closes the modal
  * @returns Confirmation visibility plus the request/confirm/cancel handlers
  */
 export const useUnsavedChangesGuard = ({
-  isEditing,
   isDirty,
   onLeave,
 }: UseUnsavedChangesGuardOptions): UseUnsavedChangesGuardReturn => {
-  const [showConfirm, setShowConfirm] = useState(false);
-  // Set once a clean browser-back has been let through; the follow-up
-  // popstate of that same navigation must not be handled again.
-  const isPassingThroughRef = useRef(false);
-  // Timer of a guard-entry pop scheduled by the guard effect's cleanup.
-  const pendingGuardPopRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const guardId = useId();
+  const [isLeaveRequested, setIsLeaveRequested] = useState(false);
+  // Blockers are evaluated synchronously inside `navigate()`, so a flag that
+  // is raised only around the call is enough to let one navigation through.
+  const isBypassedRef = useRef(false);
 
-  // Declared before the guard-entry effect so this listener is already
-  // detached when that effect's cleanup pops the guard entry.
-  useEffect(() => {
-    if (!isEditing) {
-      return;
-    }
-
-    const handlePopState = () => {
-      // Landing on a guard entry means the page was not left (e.g. a stale
-      // guard entry from an earlier mount), so there is nothing to protect.
-      if (isPassingThroughRef.current || isOnGuardEntry()) {
-        return;
-      }
-
-      if (isDirty) {
-        window.history.pushState(createGuardState(guardId), '');
-        setShowConfirm(true);
-      } else {
-        isPassingThroughRef.current = true;
-        window.history.back();
-      }
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, [isEditing, isDirty, guardId]);
-
-  // A router without data-router support cannot block navigation, so the
-  // browser back button is intercepted with an extra history entry instead.
-  // It is keyed on isEditing rather than isDirty so that toggling between
-  // clean and dirty does not stack up one entry per toggle.
-  useEffect(() => {
-    if (!isEditing) {
-      return;
-    }
-
-    if (pendingGuardPopRef.current !== null) {
-      // Re-run straight after this effect's own cleanup (React StrictMode
-      // remounts on mount in development): the guard entry pushed by the
-      // first run is still current, so keep it instead of popping it. An
-      // immediate pop would land on the page's own entry and be mistaken
-      // for a clean browser-back, leaving the page.
-      clearTimeout(pendingGuardPopRef.current);
-      pendingGuardPopRef.current = null;
-    } else {
-      isPassingThroughRef.current = false;
-      window.history.pushState(createGuardState(guardId), '');
-    }
-
-    return () => {
-      // Still on the guard entry means editing ended without navigating
-      // away (e.g. a modal closed, or edit mode was cancelled), so drop the
-      // entry instead of leaving a dead back press behind. An onLeave that
-      // navigates should replace the current entry to the same effect.
-      // Deferred so that an immediate re-run of the effect can cancel it;
-      // checked against this guard's own entry since, by then, another
-      // guard may have pushed one.
-      pendingGuardPopRef.current = setTimeout(() => {
-        pendingGuardPopRef.current = null;
-        if (isOnGuardEntry(guardId)) {
-          window.history.back();
-        }
-      }, 0);
-    };
-  }, [isEditing, guardId]);
+  const shouldBlock = useCallback<BlockerFunction>(
+    ({ currentLocation, nextLocation }) =>
+      isDirty &&
+      !isBypassedRef.current &&
+      currentLocation.pathname !== nextLocation.pathname,
+    [isDirty],
+  );
+  const blocker = useBlocker(shouldBlock);
+  const isNavigationBlocked = blocker.state === 'blocked';
 
   // Show the browser's native dialog when the user tries to close or refresh the tab.
   useEffect(() => {
@@ -136,27 +78,44 @@ export const useUnsavedChangesGuard = ({
     return () => window.removeEventListener('beforeunload', handler);
   }, [isDirty]);
 
+  const runUnguarded = useCallback((action: () => void) => {
+    isBypassedRef.current = true;
+    try {
+      action();
+    } finally {
+      isBypassedRef.current = false;
+    }
+  }, []);
+
   const requestLeave = () => {
     if (isDirty) {
-      setShowConfirm(true);
+      setIsLeaveRequested(true);
     } else {
       onLeave();
     }
   };
 
   const confirmLeave = () => {
-    setShowConfirm(false);
-    onLeave();
+    setIsLeaveRequested(false);
+    if (isNavigationBlocked) {
+      blocker.proceed();
+    } else {
+      runUnguarded(onLeave);
+    }
   };
 
   const cancelLeave = () => {
-    setShowConfirm(false);
+    setIsLeaveRequested(false);
+    if (isNavigationBlocked) {
+      blocker.reset();
+    }
   };
 
   return {
-    showConfirm,
+    showConfirm: isLeaveRequested || isNavigationBlocked,
     requestLeave,
     confirmLeave,
     cancelLeave,
+    runUnguarded,
   };
 };

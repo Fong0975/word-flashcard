@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
 import type { MockInstance } from 'vitest';
 
+import { TestMemoryRouter } from '../../../test-utils/TestMemoryRouter';
 import { Question } from '../../../types/api';
 import { apiService } from '../../../lib/api';
 
@@ -35,9 +35,9 @@ const buildQuestion = (overrides: Partial<Question> = {}): Question => ({
 
 const renderPage = () =>
   render(
-    <MemoryRouter>
+    <TestMemoryRouter>
       <QuestionDetailPage />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
 describe('QuestionDetailPage', () => {

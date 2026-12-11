@@ -40,8 +40,7 @@ export const DefinitionFormModal: React.FC<DefinitionFormModalProps> = ({
   });
 
   const unsavedChangesGuard = useUnsavedChangesGuard({
-    isEditing: isOpen,
-    isDirty: isOpen && formLogic.isDirty,
+    isDirty: isOpen && formLogic.isDirty && !formLogic.isSubmitting,
     onLeave: onClose,
   });
 

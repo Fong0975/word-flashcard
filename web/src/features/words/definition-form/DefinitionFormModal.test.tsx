@@ -1,9 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render as rtlRender, screen, waitFor } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import userEvent from '@testing-library/user-event';
 import type { Mocked, MockInstance } from 'vitest';
 
 import { WordDefinition } from '../../../types/api';
 import { apiService } from '../../../lib/api';
+import { TestMemoryRouter } from '../../../test-utils/TestMemoryRouter';
 
 import { DefinitionFormModal } from './DefinitionFormModal';
 import { ExternalDictionaryState } from './hooks/useDictionaryData';
@@ -42,6 +44,9 @@ const buildExternalDictionaryState = (): Mocked<ExternalDictionaryState> => ({
   setDictionaryError: vi.fn(),
   setIsCollapsed: vi.fn(),
 });
+
+const render = (ui: ReactElement) =>
+  rtlRender(ui, { wrapper: TestMemoryRouter });
 
 describe('DefinitionFormModal', () => {
   let consoleErrorSpy: MockInstance;

@@ -1,9 +1,10 @@
 import { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import type { Mock } from 'vitest';
 
+import { TestMemoryRouter } from '../../test-utils/TestMemoryRouter';
 import { useQuestions } from '../../hooks/useQuestions';
 import { WITH_REMINDER_CONDITIONS } from '../shared/constants/reminder';
 
@@ -32,10 +33,10 @@ const renderTab = (path = '/') => {
   (useQuestions as Mock).mockReturnValue(hook);
 
   render(
-    <MemoryRouter initialEntries={[path]}>
+    <TestMemoryRouter initialEntries={[path]}>
       <QuestionsReviewTab />
       <LocationSearch />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
   return hook;

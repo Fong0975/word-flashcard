@@ -1,10 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
 import type { MockInstance } from 'vitest';
 
 import { Note } from '../../../types/api';
 import { apiService } from '../../../lib/api';
+import { TestMemoryRouter } from '../../../test-utils/TestMemoryRouter';
 
 import { NoteDetailPage } from './NoteDetailPage';
 
@@ -34,9 +34,9 @@ const buildNote = (overrides: Partial<Note> = {}): Note => ({
 
 const renderPage = () =>
   render(
-    <MemoryRouter>
+    <TestMemoryRouter>
       <NoteDetailPage />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
 describe('NoteDetailPage', () => {

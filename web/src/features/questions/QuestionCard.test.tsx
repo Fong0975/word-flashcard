@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 
+import { TestMemoryRouter } from '../../test-utils/TestMemoryRouter';
 import { Question } from '../../types/api';
 
 import { QuestionCard } from './QuestionCard';
@@ -24,7 +25,7 @@ const buildQuestion = (overrides: Partial<Question> = {}): Question => ({
 
 const renderWithRouter = (question: Question) =>
   render(
-    <MemoryRouter initialEntries={['/']}>
+    <TestMemoryRouter initialEntries={['/']}>
       <Routes>
         <Route
           path='/'
@@ -32,7 +33,7 @@ const renderWithRouter = (question: Question) =>
         />
         <Route path='/question/:id' element={<div>Question detail page</div>} />
       </Routes>
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
 describe('QuestionCard', () => {

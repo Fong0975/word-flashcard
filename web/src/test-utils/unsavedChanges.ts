@@ -1,27 +1,33 @@
 import { act, screen } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 
+import { getTestRouter } from './TestMemoryRouter';
+
+/** Where `navigateAway` sends the router. */
+export const NAVIGATED_AWAY_PATH = '/__navigated-away__';
+
 /**
- * Simulates pressing the browser back button.
- *
- * Relies on setupTests.ts replacing history.back() with a synchronous
- * back press, so the resulting popstate is handled before this returns.
+ * Simulates the user leaving the page through an in-app navigation that the
+ * page does not control (the header logo, a link, the browser back button).
+ * Needs the component under test to be rendered inside `TestMemoryRouter`.
  */
-export const pressBrowserBack = (): void => {
+export const navigateAway = (): void => {
   act(() => {
-    window.history.back();
+    void getTestRouter().navigate(NAVIGATED_AWAY_PATH);
   });
 };
 
-/** One way a user can try to leave a form modal without saving. */
+/** One way a user can try to close a form modal without saving. */
 export interface ModalLeaveMethod {
   via: string;
   leave: (user: UserEvent) => Promise<void>;
 }
 
 /**
- * Every route out of a form modal that must be covered by the unsaved
- * changes confirmation, for use as an `it.each` table.
+ * Every control that closes a form modal and must be covered by the unsaved
+ * changes confirmation, for use as an `it.each` table. Leaving the page by
+ * navigation is covered separately: confirming it carries on navigating
+ * instead of closing the modal.
  */
 export const modalLeaveMethods: ModalLeaveMethod[] = [
   {
@@ -30,8 +36,4 @@ export const modalLeaveMethods: ModalLeaveMethod[] = [
       user.click(screen.getByRole('button', { name: 'Close modal' })),
   },
   { via: 'Escape', leave: user => user.keyboard('{Escape}') },
-  {
-    via: 'the browser back button',
-    leave: async () => pressBrowserBack(),
-  },
 ];

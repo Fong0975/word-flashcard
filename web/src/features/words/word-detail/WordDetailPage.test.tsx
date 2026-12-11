@@ -1,12 +1,12 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
 import type { MockInstance } from 'vitest';
 
 import { Word, WordDefinition } from '../../../types/api';
 import { FamiliarityLevel } from '../../../types/base';
 import { apiService } from '../../../lib/api';
 import { createExactWordSearchFilter } from '../word-form/utils';
+import { TestMemoryRouter } from '../../../test-utils/TestMemoryRouter';
 
 import { WordDetailPage } from './WordDetailPage';
 
@@ -90,9 +90,9 @@ const buildWord = (overrides: Partial<Word> = {}): Word => ({
 
 const renderPage = () =>
   render(
-    <MemoryRouter>
+    <TestMemoryRouter>
       <WordDetailPage />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
 describe('WordDetailPage', () => {

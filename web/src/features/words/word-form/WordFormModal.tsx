@@ -51,10 +51,12 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
   }, [submitLogic.isSubmitting, onClose]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const unsavedChangesGuard = useUnsavedChangesGuard({
-    isEditing: isOpen,
-    isDirty: isOpen && formLogic.isDirty,
+    // A save in flight navigates on its own (e.g. to a renamed word).
+    isDirty: isOpen && formLogic.isDirty && !submitLogic.isSubmitting,
     onLeave: handleClose,
   });
+
+  const { runUnguarded } = unsavedChangesGuard;
 
   // Handle word input change (both form and search)
   const handleWordChange = useCallback(
@@ -71,10 +73,10 @@ export const WordFormModal: React.FC<WordFormModalProps> = ({
       if (onOpenWordDetail) {
         // Close current modal and navigate to word detail page
         handleClose();
-        onOpenWordDetail(suggestedWord);
+        runUnguarded(() => onOpenWordDetail(suggestedWord));
       }
     },
-    [onOpenWordDetail, handleClose],
+    [onOpenWordDetail, handleClose, runUnguarded],
   );
 
   // Handle form submission

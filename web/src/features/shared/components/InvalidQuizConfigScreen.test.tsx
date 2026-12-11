@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+
+import { TestMemoryRouter } from '../../../test-utils/TestMemoryRouter';
 
 import { InvalidQuizConfigScreen } from './InvalidQuizConfigScreen';
 
@@ -23,9 +24,9 @@ describe('InvalidQuizConfigScreen', () => {
     const user = userEvent.setup();
     const onBackToHome = vi.fn();
     render(
-      <MemoryRouter>
+      <TestMemoryRouter>
         <InvalidQuizConfigScreen onBackToHome={onBackToHome} />
-      </MemoryRouter>,
+      </TestMemoryRouter>,
     );
 
     await user.click(screen.getByRole('button', { name: 'Go back' }));
