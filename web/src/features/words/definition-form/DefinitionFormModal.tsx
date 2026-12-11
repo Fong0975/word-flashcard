@@ -111,7 +111,7 @@ export const DefinitionFormModal: React.FC<DefinitionFormModalProps> = ({
       disableBackdropClose={true}
       header={
         <div className='border-b border-gray-200 pb-2 dark:border-gray-700'>
-          <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+          <h2 className='text-2xl font-semibold text-gray-900 dark:text-white'>
             {mode === 'edit' ? 'Edit Definition' : 'Add New Definition'}
           </h2>
           {wordText && (

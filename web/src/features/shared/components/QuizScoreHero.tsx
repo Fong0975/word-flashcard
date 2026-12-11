@@ -29,7 +29,7 @@ export const QuizScoreHero: React.FC<QuizScoreHeroProps> = ({
   <div className='text-center'>
     <div
       aria-label={percentageLabel}
-      className={`mb-4 text-6xl font-bold ${getScoreColor(tone)}`}
+      className={`mb-4 text-6xl font-semibold tabular-nums ${getScoreColor(tone)}`}
     >
       {percentage}%
     </div>

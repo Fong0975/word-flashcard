@@ -166,7 +166,7 @@ export const NoteDetailPage: React.FC = () => {
   const viewHeader = (
     <div className='mb-2 pb-2'>
       <div className='flex items-start justify-between gap-4'>
-        <h1 className='text-xl font-bold break-words text-gray-900 dark:text-white'>
+        <h1 className='text-xl font-semibold break-words text-gray-900 dark:text-white'>
           {note.title}
         </h1>
         <div className='flex shrink-0 gap-2'>

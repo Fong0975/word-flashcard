@@ -180,7 +180,7 @@ export const WordStatsModal: React.FC<WordStatsModalProps> = ({
 
               <div className='mt-4 grid grid-cols-3 gap-3 text-center'>
                 <div className='rounded-lg bg-red-50 p-3 dark:bg-red-900/20'>
-                  <div className='text-error text-xl font-bold'>
+                  <div className='text-error text-xl font-semibold tabular-nums'>
                     {stats.familiarity_distribution.red}
                   </div>
                   <div className='text-xs text-gray-500 dark:text-gray-400'>
@@ -188,7 +188,7 @@ export const WordStatsModal: React.FC<WordStatsModalProps> = ({
                   </div>
                 </div>
                 <div className='rounded-lg bg-yellow-50 p-3 dark:bg-yellow-900/20'>
-                  <div className='text-xl font-bold text-yellow-700 dark:text-yellow-400'>
+                  <div className='text-xl font-semibold text-yellow-700 tabular-nums dark:text-yellow-400'>
                     {stats.familiarity_distribution.yellow}
                   </div>
                   <div className='text-xs text-gray-500 dark:text-gray-400'>
@@ -196,7 +196,7 @@ export const WordStatsModal: React.FC<WordStatsModalProps> = ({
                   </div>
                 </div>
                 <div className='rounded-lg bg-green-50 p-3 dark:bg-green-900/20'>
-                  <div className='text-xl font-bold text-green-700 dark:text-green-400'>
+                  <div className='text-xl font-semibold text-green-700 tabular-nums dark:text-green-400'>
                     {stats.familiarity_distribution.green}
                   </div>
                   <div className='text-xs text-gray-500 dark:text-gray-400'>

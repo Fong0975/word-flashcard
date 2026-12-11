@@ -61,13 +61,16 @@ const SummaryStat: React.FC<SummaryStatProps> = ({
     title={`${label}: ${count} ${count === 1 ? 'word' : 'words'}`}
   >
     {arrow ? (
-      <span className='text-base font-bold'>{arrow}</span>
+      <span className='text-base font-semibold'>{arrow}</span>
     ) : (
       <span
         className={`h-2.5 w-2.5 shrink-0 rounded-full ${dotClassName}`}
       ></span>
     )}
-    <span aria-label={countLabel} className='text-lg font-bold'>
+    <span
+      aria-label={countLabel}
+      className='text-lg font-semibold tabular-nums'
+    >
       {count}
     </span>
   </span>
@@ -179,7 +182,7 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
       {/* Header */}
       <div className='mb-8 text-center'>
         <StatusIcon name='success' tone='success' className='mb-4' />
-        <h1 className='mb-2 text-xl font-bold text-gray-900 lg:text-3xl dark:text-white'>
+        <h1 className='mb-2 text-xl font-semibold text-gray-900 lg:text-3xl dark:text-white'>
           Quiz Complete
         </h1>
         <p className='text-gray-600 lg:text-lg dark:text-gray-300'>

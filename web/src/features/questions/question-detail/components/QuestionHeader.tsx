@@ -27,14 +27,14 @@ export const QuestionHeader: React.FC<QuestionHeaderProps> = ({
 
       <div>
         {/* Question */}
-        <h1 className='leading-relaxed font-bold text-gray-900 lg:text-xl dark:text-white'>
+        <h1 className='leading-relaxed font-semibold text-gray-900 lg:text-xl dark:text-white'>
           {question.question}
         </h1>
 
         {/* Reference */}
         {question.reference && (
           <div className='my-3'>
-            <p className='text-sm text-gray-500 italic dark:text-gray-400'>
+            <p className='text-sm text-gray-500 dark:text-gray-400'>
               Reference: {question.reference}
             </p>
           </div>

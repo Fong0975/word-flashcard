@@ -166,7 +166,7 @@ export const NotesTab: React.FC = () => {
     <div className='space-y-6'>
       {/* Header */}
       <div>
-        <h2 className='text-2xl font-bold text-gray-900 dark:text-white'>
+        <h2 className='text-2xl font-semibold text-gray-900 dark:text-white'>
           Note Review
         </h2>
         <p className='mt-1 text-gray-600 dark:text-gray-300'>

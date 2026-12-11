@@ -44,7 +44,7 @@ export const DefinitionsSection: React.FC<DefinitionsSectionProps> = ({
                   {def.example.map(example => (
                     <p
                       key={example.id}
-                      className='text-xs text-gray-600 italic dark:text-gray-400'
+                      className='text-xs text-gray-600 dark:text-gray-400'
                     >
                       • {example.text} {example.translation}
                     </p>

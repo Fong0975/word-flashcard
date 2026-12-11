@@ -56,10 +56,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             {/* Index Number. The label and the number differ in font family and
                 size, so they share a baseline instead of a center line. */}
             <div className='flex items-baseline'>
-              <span className='mr-1 text-xs font-bold text-primary-700 dark:text-primary-400'>
+              <span className='mr-1 text-xs font-semibold text-primary-700 dark:text-primary-400'>
                 No.
               </span>
-              <span className='text-supporting font-mono text-base font-bold tabular-nums transition-colors group-hover:text-primary-600 dark:group-hover:text-primary-400'>
+              <span className='text-supporting font-mono text-base font-semibold tabular-nums transition-colors group-hover:text-primary-600 dark:group-hover:text-primary-400'>
                 {index}
               </span>
             </div>

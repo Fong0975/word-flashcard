@@ -45,7 +45,7 @@ export const AnswerSection: React.FC<AnswerSectionProps> = ({
         </h3>
         <div className='flex items-start space-x-3'>
           {/* Answer Letter Badge */}
-          <span className='inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-sm font-bold text-green-700 dark:bg-green-900 dark:text-green-300'>
+          <span className='inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-sm font-semibold text-green-700 dark:bg-green-900 dark:text-green-300'>
             {answer.toUpperCase()}
           </span>
           {/* Answer Content */}

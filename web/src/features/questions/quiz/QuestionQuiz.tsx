@@ -277,7 +277,7 @@ export const QuestionQuiz: React.FC<QuestionQuizProps> = ({
             {/* Question Display */}
             <div className='flex flex-1 flex-col'>
               <div className='mb-8'>
-                <h1 className='mb-1 text-xl leading-relaxed font-bold text-gray-900 lg:text-2xl dark:text-white'>
+                <h1 className='mb-1 text-xl leading-relaxed font-semibold text-gray-900 lg:text-2xl dark:text-white'>
                   {currentQuestion.question}
                 </h1>
                 <p className='text-supporting mb-6 text-xs'>

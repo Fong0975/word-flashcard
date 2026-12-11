@@ -110,18 +110,18 @@ Thin (8px), transparent track, pill thumb.
 
 - **Font family: Tailwind defaults.** No custom `--font-*` theme variable in `index.css`, no `@font-face`, no web-font links. Body text is the system sans stack (`font-sans`); `font-mono` (system mono) is used only for rank numbers, logs and the markdown editor. Do not introduce a web font unless explicitly asked.
 - Plugin: `@tailwindcss/typography` (`prose`) for rendered markdown.
-- Base size 16px (Tailwind default), numerals in rank badges use `tabular-nums`.
+- Base size 16px (Tailwind default). Weights stay within 400 / 500 / 600 (`font-semibold` is the heaviest; no `font-bold`). Figures (counts, scores, ranks) use `tabular-nums`. Italic is not used for emphasis or notes; use `.text-supporting` for quieter text.
 
 | Role | Classes |
 | --- | --- |
-| App title (Header) | `text-2xl font-bold text-gray-900 dark:text-white` |
+| App title (Header) | `text-2xl font-semibold text-gray-900 dark:text-white` |
 | Empty-state title | `text-xl font-semibold text-gray-900 dark:text-white` |
 | Section / modal title | `text-lg font-semibold` (modal: `gray-900`/`white`; collapsible: `gray-800`/`gray-200`) |
 | Dialog title | `text-lg font-medium text-gray-900 dark:text-white` |
 | Body | `text-base` / `text-sm`, `text-gray-700 dark:text-gray-200` |
 | Buttons, tabs, menu items, toasts | `text-sm font-medium` |
 | Dialog message | `text-sm text-gray-600 dark:text-gray-400` |
-| Rank / numeric badge | `font-mono text-base font-bold tabular-nums` |
+| Rank / numeric badge | `font-mono text-base font-semibold tabular-nums` |
 | Log / code | `font-mono text-xs` |
 | Chart labels & tooltips | `text-xs` (12px) |
 

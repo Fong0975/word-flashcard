@@ -76,7 +76,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
           }
           className='mb-4'
         />
-        <h1 className='mb-2 text-xl font-bold text-gray-900 lg:text-3xl dark:text-white'>
+        <h1 className='mb-2 text-xl font-semibold text-gray-900 lg:text-3xl dark:text-white'>
           Quiz Complete
         </h1>
         <p className='text-gray-600 lg:text-lg dark:text-gray-300'>
@@ -95,7 +95,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
         {/* Statistics */}
         <div className='mt-8 grid grid-cols-3 gap-6 border-t border-gray-200 pt-8 dark:border-gray-700'>
           <div className='text-center'>
-            <div className='text-2xl font-bold text-green-600 dark:text-green-400'>
+            <div className='text-2xl font-semibold text-green-600 tabular-nums dark:text-green-400'>
               {correctAnswers}
             </div>
             <div className='text-sm text-gray-600 dark:text-gray-400'>
@@ -103,7 +103,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
             </div>
           </div>
           <div className='text-center'>
-            <div className='text-2xl font-bold text-red-600 dark:text-red-400'>
+            <div className='text-2xl font-semibold text-red-600 tabular-nums dark:text-red-400'>
               {totalQuestions - correctAnswers}
             </div>
             <div className='text-sm text-gray-600 dark:text-gray-400'>
@@ -111,7 +111,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
             </div>
           </div>
           <div className='text-center'>
-            <div className='text-2xl font-bold text-primary-600 dark:text-primary-400'>
+            <div className='text-2xl font-semibold text-primary-600 tabular-nums dark:text-primary-400'>
               {totalQuestions}
             </div>
             <div className='text-sm text-gray-600 dark:text-gray-400'>
@@ -123,7 +123,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
 
       {/* Question by Question Results */}
       <div className='glass-panel mb-8 rounded-xl p-2 md:p-4 lg:p-6'>
-        <h2 className='mb-6 text-xl font-bold text-gray-900 dark:text-white'>
+        <h2 className='mb-6 text-xl font-semibold text-gray-900 dark:text-white'>
           Question Review
         </h2>
 

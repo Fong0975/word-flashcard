@@ -25,7 +25,7 @@ export const Header: React.FC = () => {
                 alt='Flashcard App Logo'
                 className='h-10 w-10 rounded-lg'
               />
-              <h1 className='text-2xl font-bold text-gray-900 dark:text-white'>
+              <h1 className='text-2xl font-semibold text-gray-900 dark:text-white'>
                 Flashcard
               </h1>
             </Link>

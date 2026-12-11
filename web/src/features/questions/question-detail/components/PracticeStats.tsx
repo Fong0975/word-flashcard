@@ -20,7 +20,7 @@ export const PracticeStats: React.FC<PracticeStatsProps> = ({
             <div className='text-sm text-gray-500 dark:text-gray-400'>
               Total Practices
             </div>
-            <div className='text-lg font-semibold text-gray-900 dark:text-white'>
+            <div className='text-lg font-semibold text-gray-900 tabular-nums dark:text-white'>
               {practiceCount}
             </div>
           </div>
@@ -28,7 +28,7 @@ export const PracticeStats: React.FC<PracticeStatsProps> = ({
             <div className='text-sm text-gray-500 dark:text-gray-400'>
               Errors
             </div>
-            <div className='text-lg font-semibold text-gray-900 dark:text-white'>
+            <div className='text-lg font-semibold text-gray-900 tabular-nums dark:text-white'>
               {failureCount}
             </div>
           </div>

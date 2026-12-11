@@ -95,12 +95,12 @@ export const PronunciationSection: React.FC<PronunciationSectionProps> = ({
                 </div>
               )}
               {!group.uk && group.us && (
-                <div className='text-xs text-gray-500 italic dark:text-gray-400'>
+                <div className='text-xs text-gray-500 dark:text-gray-400'>
                   UK pronunciation not available
                 </div>
               )}
               {group.uk && !group.us && (
-                <div className='text-xs text-gray-500 italic dark:text-gray-400'>
+                <div className='text-xs text-gray-500 dark:text-gray-400'>
                   US pronunciation not available
                 </div>
               )}

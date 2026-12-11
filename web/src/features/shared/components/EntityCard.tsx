@@ -113,10 +113,10 @@ export const EntityCard = <T extends BaseEntity>({
       return (
         <div className='mr-3 w-12 shrink-0 border-r border-gray-100 pt-1 dark:border-gray-700'>
           <div className='flex flex-col items-center justify-center'>
-            <span className='text-xs font-bold text-primary-700 dark:text-primary-400'>
+            <span className='text-xs font-semibold text-primary-700 dark:text-primary-400'>
               No.
             </span>
-            <span className='font-mono text-base font-bold text-gray-800 tabular-nums transition-colors group-hover:text-primary-600 dark:text-gray-400 dark:group-hover:text-primary-400'>
+            <span className='font-mono text-base font-semibold text-gray-800 tabular-nums transition-colors group-hover:text-primary-600 dark:text-gray-400 dark:group-hover:text-primary-400'>
               {index}
             </span>
           </div>

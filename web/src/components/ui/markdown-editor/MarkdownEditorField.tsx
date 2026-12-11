@@ -354,8 +354,8 @@ export const MarkdownEditorField: React.FC<MarkdownEditorFieldProps> = ({
           // Edit and Preview share this box so a resize survives toggling.
           <ResizableEditorBox>{editorContent}</ResizableEditorBox>
         )}
-        <div className='text-supporting flex shrink-0 items-center gap-1.5 border-t border-white/40 px-2 py-1 text-xs italic dark:border-white/10'>
-          <span className='flex h-4 w-6 shrink-0 items-center justify-center rounded-sm border border-current text-[11px] leading-none font-bold not-italic'>
+        <div className='text-supporting flex shrink-0 items-center gap-1.5 border-t border-white/40 px-2 py-1 text-xs dark:border-white/10'>
+          <span className='flex h-4 w-6 shrink-0 items-center justify-center rounded-sm border border-current text-[11px] leading-none font-semibold'>
             M↓
           </span>
           <span>Markdown is supported</span>
