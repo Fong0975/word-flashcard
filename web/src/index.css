@@ -859,3 +859,36 @@ body {
   animation: toast-progress linear forwards;
   transform-origin: left;
 }
+
+/*
+ * iOS Safari zooms the page in when a text field with a computed font size
+ * below 16px gains focus, and never zooms back out on its own. Touch devices
+ * therefore get a 16px floor on every text-entry control, whatever `text-sm` /
+ * `text-xs` the component asks for.
+ *
+ * Deliberately unlayered: Tailwind utilities live in `@layer utilities`, and
+ * unlayered rules beat every layer, so this wins over `text-sm` / `text-xs`
+ * without `!important`. Fields that already declare 16px or larger are
+ * excluded so they keep their size.
+ */
+@media (pointer: coarse) {
+  input:not(
+    [type='checkbox'],
+    [type='radio'],
+    [type='file'],
+    [type='range'],
+    [type='button'],
+    [type='submit'],
+    [type='reset'],
+    [type='color'],
+    [type='image'],
+    .text-base,
+    .text-lg,
+    .text-xl,
+    .text-2xl
+  ),
+  select:not(.text-base, .text-lg, .text-xl, .text-2xl),
+  textarea:not(.text-base, .text-lg, .text-xl, .text-2xl) {
+    font-size: 16px;
+  }
+}
