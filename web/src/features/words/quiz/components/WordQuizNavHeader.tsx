@@ -93,7 +93,7 @@ export const WordQuizNavHeader: React.FC<WordQuizNavHeaderProps> = ({
     {showAnswer && (
       <div className='mt-2 text-center md:mt-3'>
         {/* Centered Word Display */}
-        <h1 className='mb-2 text-4xl font-semibold text-gray-900 md:text-4xl lg:text-6xl dark:text-white'>
+        <h1 className='mb-2 text-4xl font-semibold tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white'>
           {currentWord.word}
         </h1>
 

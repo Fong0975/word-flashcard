@@ -42,7 +42,7 @@ interface MarkdownContentProps {
  * separates a chip from its surrounding text is reset there.
  */
 const CODE_CLASSNAMES =
-  'prose-code:mx-1 prose-code:rounded-md prose-code:bg-gray-200 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:text-pink-600 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-gray-600 dark:prose-code:text-pink-400 [&_pre_code]:mx-0';
+  'prose-code:mx-1 prose-code:rounded-md prose-code:bg-gray-200 prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:text-gray-800 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-gray-600 dark:prose-code:text-gray-100 [&_pre_code]:mx-0';
 
 const OUTER_CLASSNAMES: Record<MarkdownContentVariant, string> = {
   plain: `prose prose-sm prose-slate max-w-none dark:prose-invert prose-headings:text-gray-800 prose-p:text-gray-600 prose-ul:text-gray-600 prose-hr:border-gray-400 dark:prose-headings:text-gray-200 dark:prose-p:text-gray-400 dark:prose-ul:text-gray-400 dark:prose-hr:border-gray-500 ${CODE_CLASSNAMES}`,
