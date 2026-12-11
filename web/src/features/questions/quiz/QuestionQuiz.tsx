@@ -265,8 +265,8 @@ export const QuestionQuiz: React.FC<QuestionQuizProps> = ({
           </div>
           <div className='glass-progress-track'>
             <div
-              className='h-2 rounded-full bg-primary-500/90 transition-all duration-300'
-              style={{ width: `${progress}%` }}
+              className='h-2 w-full origin-left rounded-full bg-primary-500/90 transition-transform duration-300 ease-out'
+              style={{ transform: `scaleX(${progress / 100})` }}
             />
           </div>
         </div>

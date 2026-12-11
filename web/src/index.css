@@ -813,40 +813,25 @@ body {
   }
 }
 
-/* Toast Animations */
+/* Toast Animations: a short fade and slide, not a full-width sweep */
 @keyframes slide-in-right {
   0% {
-    transform: translateX(100%);
+    transform: translateX(24px);
     opacity: 0;
   }
   100% {
     transform: translateX(0);
     opacity: 1;
-  }
-}
-
-@keyframes slide-out-right {
-  0% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(100%);
-    opacity: 0;
   }
 }
 
 .animate-slide-in-right {
-  animation: slide-in-right 0.3s ease-out forwards;
-}
-
-.animate-slide-out-right {
-  animation: slide-out-right 0.3s ease-in forwards;
+  animation: slide-in-right 0.2s ease-out forwards;
 }
 
 @keyframes slide-in-bottom {
   0% {
-    transform: translateY(100%);
+    transform: translateY(16px);
     opacity: 0;
   }
   100% {
@@ -857,7 +842,7 @@ body {
 
 @media (max-width: 639px) {
   .animate-slide-in-right {
-    animation: slide-in-bottom 0.3s ease-out forwards;
+    animation: slide-in-bottom 0.2s ease-out forwards;
   }
 }
 

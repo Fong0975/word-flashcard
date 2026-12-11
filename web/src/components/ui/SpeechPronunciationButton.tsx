@@ -39,8 +39,8 @@ const ICON_SIZE_CLASSES = {
 
 /**
  * Pronunciation button backed by the browser's speech synthesis. Browser
- * speech cannot be paused, so while speaking the button shows a pulsing
- * speaker icon and a highlighted style instead of a pause control.
+ * speech cannot be paused, so while speaking the button shows a speaker
+ * icon and a highlighted style instead of a pause control.
  */
 export const SpeechPronunciationButton: React.FC<
   SpeechPronunciationButtonProps
@@ -68,7 +68,7 @@ export const SpeechPronunciationButton: React.FC<
         {isSpeaking ? (
           <svg
             data-testid='speech-playing-icon'
-            className={`animate-pulse ${iconSize}`}
+            className={iconSize}
             fill='none'
             viewBox='0 0 24 24'
             stroke='currentColor'

@@ -270,7 +270,6 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
             key={word.id}
             index={index}
             word={word}
-            className='hover:scale-[1.02]'
             onWordUpdated={() => wordsHook.refresh().catch(() => {})}
           />
         )}

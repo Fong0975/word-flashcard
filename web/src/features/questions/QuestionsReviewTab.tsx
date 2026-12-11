@@ -186,12 +186,7 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
       entityListHook={patchedQuestionsHook}
       onTotalCountClick={() => setIsStatsOpen(true)}
       renderCard={(question, index) => (
-        <QuestionCard
-          key={question.id}
-          index={index}
-          question={question}
-          className='hover:scale-[1.01]'
-        />
+        <QuestionCard key={question.id} index={index} question={question} />
       )}
       additionalContent={
         <>

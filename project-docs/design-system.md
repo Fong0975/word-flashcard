@@ -259,17 +259,16 @@ The `glass` tokens (`--shadow-glass*` in the `@theme` block of `index.css`) bund
 | Pattern | Duration / easing | Notes |
 | --- | --- | --- |
 | Color / surface transitions (`transition-colors`) | 200ms (Tailwind default easing) | Buttons, tabs, menu items. `.glass-interactive` also transitions `box-shadow`. List rows (`EntityCard`, `NoteCard`) name their transitioned properties explicitly instead of `transition-all` |
-| Modal panel (`transition-all`) | 200ms `ease-in-out` | Scrim uses `transition-opacity` |
+| Modal panel | none | Rendered on open without a transition; there is no `transition-all` anywhere |
 | Glass glow tone change (`.glass-glow`) | 300ms, `box-shadow` + `border-color` only | Runs once when the tone changes; the glow itself never animates (no pulse) |
 | Chevron rotate | 200ms | `CollapsibleSection`, `ActionButton` |
-| Header theme icon | moon `-rotate-12` 300ms `ease-out`; sun `rotate-180` 500ms `ease-out` | Hover only |
-| Toast enter | `slide-in-right` 0.3s `ease-out` (below 640px: `slide-in-bottom`) | Defined in `index.css` |
-| Toast exit | `slide-out-right` 0.3s `ease-in` | |
+| Quiz progress fill | `transition-transform` 300ms `ease-out` | `scaleX` from the left, not `width`, so layout is not animated |
+| Toast enter | `slide-in-right` 0.2s `ease-out`, 24px fade-slide (below 640px: `slide-in-bottom`, 16px) | Defined in `index.css`; toasts leave without an exit animation |
 | Toast progress bar | `toast-progress` linear, duration = toast duration (default 4000ms) | `scaleX(1→0)` from the left |
 | Spinner | Tailwind `animate-spin` | |
 | Smooth scroll | `html { scroll-behavior: smooth }` | |
 
-Reduced motion: `@media (prefers-reduced-motion: reduce)` collapses all animation/transition durations to `0.01ms`, forces one iteration and disables smooth scroll. New motion must work under this rule and stay ≤300ms (decorative hover rotations are the only exception).
+Reduced motion: `@media (prefers-reduced-motion: reduce)` collapses all animation/transition durations to `0.01ms`, forces one iteration and disables smooth scroll. New motion must work under this rule and stay ≤300ms. Cards and icons do not scale, rotate or translate on hover; hover is a color, border or shadow change only.
 
 Light vs dark: motion is identical in both themes.
 

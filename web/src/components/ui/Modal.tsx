@@ -71,7 +71,7 @@ export const Modal: React.FC<ModalProps> = ({
     <div className='fixed inset-0 z-50 !mt-0 overflow-y-auto'>
       {/* Background overlay */}
       <div
-        className='fixed inset-0 bg-black/30 transition-opacity'
+        className='fixed inset-0 bg-black/30'
         onClick={disableBackdropClose ? undefined : onClose}
         aria-hidden='true'
         data-testid='modal-backdrop'
@@ -80,7 +80,7 @@ export const Modal: React.FC<ModalProps> = ({
       {/* Modal container */}
       <div className='flex min-h-full items-center justify-center p-4'>
         <div
-          className={`glass-panel-strong relative w-full ${maxWidthClasses[maxWidth]} transform rounded-2xl shadow-glass-raised transition-all duration-200 ease-in-out ${className} `}
+          className={`glass-panel-strong relative w-full ${maxWidthClasses[maxWidth]} rounded-2xl shadow-glass-raised ${className} `}
           onClick={e => e.stopPropagation()}
         >
           {/* Header */}
