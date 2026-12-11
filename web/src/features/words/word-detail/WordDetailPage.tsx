@@ -1,12 +1,12 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
 import { apiService } from '../../../lib/api';
-import { getApiErrorMessage } from '../../../lib/apiErrorMessage';
 import { Word, WordDefinition } from '../../../types/api';
 import { DetailPageLayout } from '../../../components/layout';
 import { ToastContainer } from '../../../components/ui';
 import { useToast } from '../../../hooks/ui/useToast';
+import { useAsyncResource } from '../../../hooks/useAsyncResource';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle';
 import { NOT_FOUND_DETAIL } from '../../../utils/pageTitle';
 import { WordFormModal } from '../word-form';
@@ -28,9 +28,26 @@ export const WordDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const { toasts, showError, removeToast } = useToast();
 
-  const [word, setWord] = useState<Word | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [fetchError, setFetchError] = useState<string | null>(null);
+  const {
+    data: word,
+    isLoading,
+    error: fetchError,
+    refetch: fetchWord,
+  } = useAsyncResource<Word>({
+    enabled: Boolean(wordText),
+    requestKey: wordText,
+    fetcher: async () => {
+      const results = await apiService.searchWords({
+        searchFilter: createExactWordSearchFilter(wordText ?? ''),
+        limit: 1,
+      });
+      if (results.length === 0) {
+        throw new Error('Word not found');
+      }
+      return results[0];
+    },
+    errorMessage: 'Failed to load word.',
+  });
 
   const [isDefinitionAddModalOpen, setIsDefinitionAddModalOpen] =
     useState(false);
@@ -58,38 +75,6 @@ export const WordDetailPage: React.FC = () => {
     setDictionaryError: setSharedDictionaryError,
     setIsCollapsed: setSharedIsCollapsed,
   };
-
-  const fetchWord = useCallback(async () => {
-    if (!wordText) {
-      return;
-    }
-
-    try {
-      setIsLoading(true);
-      setFetchError(null);
-
-      const searchFilter = createExactWordSearchFilter(wordText);
-      const results = await apiService.searchWords({
-        searchFilter,
-        limit: 1,
-      });
-
-      if (results.length > 0) {
-        setWord(results[0]);
-      } else {
-        setFetchError('Word not found');
-      }
-    } catch (error) {
-      setFetchError(getApiErrorMessage(error, 'Failed to load word.'));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [wordText]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount/word change; loading flag is part of the request lifecycle
-    fetchWord();
-  }, [fetchWord]);
 
   // While loading, the URL param stands in for the word so the tab is
   // identifiable straight away.

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { MockInstance } from 'vitest';
 
@@ -104,10 +104,16 @@ describe('LogUnreadContext', () => {
     renderProvider();
 
     // Flush the fetch kicked off on mount before advancing.
-    await vi.advanceTimersByTimeAsync(0);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
     expect(getUnreadLogsCount).toHaveBeenCalledTimes(1);
 
-    await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
+    // The poll tick is React state, so it has to be flushed inside act for
+    // the fetch effect to re-run.
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
+    });
     expect(getUnreadLogsCount).toHaveBeenCalledTimes(2);
   });
 });
