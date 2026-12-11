@@ -1,9 +1,18 @@
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import userEvent from '@testing-library/user-event';
 import type { MockInstance } from 'vitest';
 
 import { WordDefinition } from '../../../types/api';
-import { modalLeaveMethods } from '../../../test-utils/unsavedChanges';
+import {
+  TestMemoryRouter,
+  getTestRouter,
+} from '../../../test-utils/TestMemoryRouter';
+import {
+  modalLeaveMethods,
+  navigateAway,
+  NAVIGATED_AWAY_PATH,
+} from '../../../test-utils/unsavedChanges';
 
 import { DefinitionFormModal } from './DefinitionFormModal';
 
@@ -15,6 +24,9 @@ const definition: WordDefinition = {
   part_of_speech: 'noun',
   phonetics: {},
 };
+
+const render = (ui: ReactElement) =>
+  rtlRender(ui, { wrapper: TestMemoryRouter });
 
 describe('DefinitionFormModal unsaved changes', () => {
   let consoleErrorSpy: MockInstance;
@@ -99,4 +111,54 @@ describe('DefinitionFormModal unsaved changes', () => {
       expect(onClose).toHaveBeenCalledTimes(1);
     },
   );
+
+  it('confirms before leaving the page by navigation and carries on once confirmed', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <DefinitionFormModal
+        isOpen
+        onClose={onClose}
+        wordId={1}
+        wordText='apple'
+      />,
+    );
+    await user.type(
+      screen.getByPlaceholderText('Enter the definition...'),
+      'a fruit',
+    );
+
+    navigateAway();
+    expect(screen.getByText('Discard changes?')).toBeInTheDocument();
+    expect(getTestRouter().state.location.pathname).toBe('/');
+
+    await user.click(screen.getByRole('button', { name: 'Keep editing' }));
+    expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+    expect(getTestRouter().state.location.pathname).toBe('/');
+    expect(screen.getByPlaceholderText('Enter the definition...')).toHaveValue(
+      'a fruit',
+    );
+
+    navigateAway();
+    await user.click(screen.getByRole('button', { name: 'Discard changes' }));
+
+    expect(getTestRouter().state.location.pathname).toBe(NAVIGATED_AWAY_PATH);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('does not block navigation while the form is untouched', () => {
+    render(
+      <DefinitionFormModal
+        isOpen
+        onClose={vi.fn()}
+        wordId={1}
+        wordText='apple'
+      />,
+    );
+
+    navigateAway();
+
+    expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+    expect(getTestRouter().state.location.pathname).toBe(NAVIGATED_AWAY_PATH);
+  });
 });

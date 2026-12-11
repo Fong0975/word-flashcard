@@ -24,9 +24,8 @@ export const NoteCreatePage: React.FC = () => {
   });
 
   const unsavedChangesGuard = useUnsavedChangesGuard({
-    isEditing: true,
     isDirty: title.trim() !== '' || content.trim() !== '',
-    // Replaces the unsaved-changes guard entry, so it is not left in history.
+    // Replaces the create form so back does not return to an empty draft.
     onLeave: () => navigate('/?tab=notes', { replace: true }),
   });
 
@@ -43,8 +42,11 @@ export const NoteCreatePage: React.FC = () => {
         title: title.trim(),
         content,
       });
-      // Replaces the unsaved-changes guard entry, so it is not left in history.
-      navigate(`/note/${created.id}`, { replace: true });
+      // The form is still dirty here, so the guard must not intercept the
+      // redirect to the note it just created.
+      unsavedChangesGuard.runUnguarded(() =>
+        navigate(`/note/${created.id}`, { replace: true }),
+      );
     } catch (error) {
       setSaveError(getApiErrorMessage(error, 'Failed to create note.'));
       setIsSaving(false);

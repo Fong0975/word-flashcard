@@ -1,7 +1,14 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
 
+import {
+  getTestRouter,
+  TestMemoryRouter,
+} from '../../../test-utils/TestMemoryRouter';
+import {
+  NAVIGATED_AWAY_PATH,
+  navigateAway,
+} from '../../../test-utils/unsavedChanges';
 import { QuestionQuizResult } from '../../../types/api';
 
 import { QuestionQuizPage } from './QuestionQuizPage';
@@ -100,10 +107,13 @@ const mockResults: QuestionQuizResult[] = [
 
 const renderPage = (path: string) =>
   render(
-    <MemoryRouter initialEntries={[path]}>
+    <TestMemoryRouter initialEntries={[path]}>
       <QuestionQuizPage />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
+
+const queryExitDialog = () =>
+  screen.queryByRole('heading', { name: 'Exit Quiz' });
 
 describe('QuestionQuizPage', () => {
   beforeEach(() => {
@@ -293,16 +303,12 @@ describe('QuestionQuizPage', () => {
 
       await user.click(screen.getByRole('button', { name: 'Go back' }));
 
-      expect(
-        screen.getByRole('heading', { name: 'Exit Quiz' }),
-      ).toBeInTheDocument();
+      expect(queryExitDialog()).toBeInTheDocument();
       expect(mockNavigate).not.toHaveBeenCalled();
 
       await user.click(screen.getByRole('button', { name: 'Continue Quiz' }));
 
-      expect(
-        screen.queryByRole('heading', { name: 'Exit Quiz' }),
-      ).not.toBeInTheDocument();
+      expect(queryExitDialog()).not.toBeInTheDocument();
       expect(mockNavigate).not.toHaveBeenCalled();
     });
 
@@ -324,6 +330,51 @@ describe('QuestionQuizPage', () => {
       await user.click(screen.getByRole('button', { name: 'Go back' }));
 
       expect(mockNavigate).toHaveBeenCalledWith('/?tab=questions');
+    });
+
+    it.each([
+      {
+        outcome: 'carries on to the blocked destination when confirmed',
+        button: 'Exit Quiz',
+        expectedPath: NAVIGATED_AWAY_PATH,
+      },
+      {
+        outcome: 'stays on the quiz when cancelled',
+        button: 'Continue Quiz',
+        expectedPath: '/question/quiz',
+      },
+    ])(
+      'intercepts a mid-quiz navigation and $outcome, without the home navigation',
+      async ({ button, expectedPath }) => {
+        const user = userEvent.setup();
+        renderPage('/question/quiz?count=5');
+
+        navigateAway();
+        expect(queryExitDialog()).toBeInTheDocument();
+        expect(getTestRouter().state.location.pathname).toBe('/question/quiz');
+
+        await user.click(screen.getByRole('button', { name: button }));
+
+        expect(queryExitDialog()).not.toBeInTheDocument();
+        expect(getTestRouter().state.location.pathname).toBe(expectedPath);
+        expect(mockNavigate).not.toHaveBeenCalled();
+      },
+    );
+
+    it.each([
+      ['the results view', '/question/quiz?count=5', true],
+      ['an invalid config', '/question/quiz', false],
+    ])('does not block navigation on %s', async (_, path, complete) => {
+      const user = userEvent.setup();
+      renderPage(path);
+      if (complete) {
+        await user.click(screen.getByRole('button', { name: 'Complete Quiz' }));
+      }
+
+      navigateAway();
+
+      expect(queryExitDialog()).not.toBeInTheDocument();
+      expect(getTestRouter().state.location.pathname).toBe(NAVIGATED_AWAY_PATH);
     });
   });
 });

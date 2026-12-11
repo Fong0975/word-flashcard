@@ -1,8 +1,22 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 
+import { useUnsavedChangesGuard } from '../../hooks/ui/useUnsavedChangesGuard';
+import {
+  getTestRouter,
+  TestMemoryRouter,
+} from '../../test-utils/TestMemoryRouter';
+
 import { Header } from './Header';
+
+const GuardedPage = ({ isDirty }: { isDirty: boolean }) => {
+  const { showConfirm } = useUnsavedChangesGuard({
+    isDirty,
+    onLeave: vi.fn(),
+  });
+  return showConfirm ? <p>Confirm leave</p> : null;
+};
 
 const mockMatchMedia = (matches: boolean) => {
   window.matchMedia = vi.fn().mockReturnValue({
@@ -58,4 +72,28 @@ describe('Header', () => {
       screen.getByRole('button', { name: 'Switch to light mode' }),
     ).toBeInTheDocument();
   });
+
+  it.each([
+    { isDirty: true, path: '/note/1', confirmShown: true },
+    { isDirty: false, path: '/', confirmShown: false },
+  ])(
+    'clicking the logo link with isDirty=$isDirty ends up at $path',
+    async ({ isDirty, path, confirmShown }) => {
+      mockMatchMedia(false);
+      const user = userEvent.setup();
+      render(
+        <TestMemoryRouter initialEntries={['/note/1']}>
+          <Header />
+          <GuardedPage isDirty={isDirty} />
+        </TestMemoryRouter>,
+      );
+
+      await user.click(screen.getByRole('link', { name: /Flashcard/ }));
+
+      await waitFor(() => {
+        expect(getTestRouter().state.location.pathname).toBe(path);
+        expect(screen.queryByText('Confirm leave') !== null).toBe(confirmShown);
+      });
+    },
+  );
 });

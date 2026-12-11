@@ -1,13 +1,13 @@
 import { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
 import type { Mock } from 'vitest';
 
 import { SearchOperation } from '../../types';
 import { FamiliarityLevel } from '../../types/base';
 import { useWords, type UseWordsReturn } from '../../hooks/useWords';
 import { FAMILIARITY_LABELS } from '../shared/constants/familiarity';
+import { TestMemoryRouter } from '../../test-utils/TestMemoryRouter';
 
 import { WordsReviewTab } from './WordsReviewTab';
 
@@ -71,9 +71,9 @@ const renderTab = () => {
   (useWords as Mock).mockReturnValue(hook);
 
   render(
-    <MemoryRouter initialEntries={['/']}>
+    <TestMemoryRouter initialEntries={['/']}>
       <WordsReviewTab />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 };
 

@@ -1,10 +1,10 @@
 import { render, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import type { MockInstance } from 'vitest';
 
 import { Word } from '../../../types/api';
 import { FamiliarityLevel } from '../../../types/base';
 import { apiService } from '../../../lib/api';
+import { TestMemoryRouter } from '../../../test-utils/TestMemoryRouter';
 
 import { WordDetailPage } from './WordDetailPage';
 
@@ -80,9 +80,9 @@ describe('WordDetailPage document title', () => {
     vi.spyOn(apiService, 'searchWords').mockImplementation(searchWords);
 
     render(
-      <MemoryRouter>
+      <TestMemoryRouter>
         <WordDetailPage />
-      </MemoryRouter>,
+      </TestMemoryRouter>,
     );
 
     await waitFor(() => expect(document.title).toBe(expectedTitle));

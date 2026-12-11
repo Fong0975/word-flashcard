@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 
+import { TestMemoryRouter } from './test-utils/TestMemoryRouter';
 import App from './App';
 
 // HomePage's own composition (Header/TabNavigation/TabContent) and every
@@ -41,9 +41,9 @@ vi.mock('./features/notes/note-form/NoteCreatePage', () => ({
 
 const renderAt = (path: string) =>
   render(
-    <MemoryRouter initialEntries={[path]}>
+    <TestMemoryRouter initialEntries={[path]}>
       <App />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
 describe('App routing', () => {

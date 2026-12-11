@@ -1,11 +1,17 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
 import type { MockInstance } from 'vitest';
 
 import { Note } from '../../../types/api';
 import { apiService } from '../../../lib/api';
-import { pressBrowserBack } from '../../../test-utils/unsavedChanges';
+import {
+  TestMemoryRouter,
+  getTestRouter,
+} from '../../../test-utils/TestMemoryRouter';
+import {
+  NAVIGATED_AWAY_PATH,
+  navigateAway,
+} from '../../../test-utils/unsavedChanges';
 
 import { NoteDetailPage } from './NoteDetailPage';
 
@@ -35,9 +41,9 @@ const renderInEditMode = async () => {
   vi.spyOn(apiService, 'getNote').mockResolvedValue(note);
 
   render(
-    <MemoryRouter>
+    <TestMemoryRouter>
       <NoteDetailPage />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
   await screen.findByRole('heading', { name: 'My note' });
   await user.click(screen.getByRole('button', { name: 'Edit' }));
@@ -73,9 +79,7 @@ describe('NoteDetailPage unsaved changes', () => {
     await user.click(screen.getByRole('button', { name: 'Go back' }));
 
     expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
-    expect(mockNavigate).toHaveBeenCalledWith('/?tab=notes', {
-      replace: true,
-    });
+    expect(mockNavigate).toHaveBeenCalledWith('/?tab=notes');
   });
 
   it.each([
@@ -120,9 +124,7 @@ describe('NoteDetailPage unsaved changes', () => {
 
       expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
       if (expectNavigation) {
-        expect(mockNavigate).toHaveBeenCalledWith('/?tab=notes', {
-          replace: true,
-        });
+        expect(mockNavigate).toHaveBeenCalledWith('/?tab=notes');
       } else {
         expect(mockNavigate).not.toHaveBeenCalled();
         expect(screen.getByPlaceholderText(placeholder)).toHaveValue(
@@ -133,21 +135,76 @@ describe('NoteDetailPage unsaved changes', () => {
   );
 
   it.each([
-    { name: 'asks for confirmation when dirty', edit: true },
-    { name: 'does not ask for confirmation when clean', edit: false },
-  ])('browser back while editing $name', async ({ edit }) => {
+    {
+      name: 'asks for confirmation and stays put when dirty',
+      edit: true,
+      expectedPath: '/',
+    },
+    {
+      name: 'navigates without confirmation when clean',
+      edit: false,
+      expectedPath: NAVIGATED_AWAY_PATH,
+    },
+  ])('navigating away while editing $name', async ({ edit, expectedPath }) => {
     const user = await renderInEditMode();
 
     if (edit) {
       await user.type(screen.getByPlaceholderText('Note title'), ' edited');
     }
-    pressBrowserBack();
+    navigateAway();
 
     if (edit) {
       expect(screen.getByText('Discard changes?')).toBeInTheDocument();
     } else {
       expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
     }
+    expect(getTestRouter().state.location.pathname).toBe(expectedPath);
     expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { choice: 'Discard changes', expectedPath: NAVIGATED_AWAY_PATH },
+    { choice: 'Keep editing', expectedPath: '/' },
+  ])(
+    'resolves a blocked navigation when the user picks "$choice"',
+    async ({ choice, expectedPath }) => {
+      const user = await renderInEditMode();
+      await user.type(screen.getByPlaceholderText('Note title'), ' edited');
+      navigateAway();
+
+      await user.click(screen.getByRole('button', { name: choice }));
+
+      expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+      expect(getTestRouter().state.location.pathname).toBe(expectedPath);
+      expect(mockNavigate).not.toHaveBeenCalled();
+    },
+  );
+
+  it('keeps the unsaved edits when the user picks "Keep editing"', async () => {
+    const user = await renderInEditMode();
+    await user.type(screen.getByPlaceholderText('Note title'), ' edited');
+    navigateAway();
+
+    await user.click(screen.getByRole('button', { name: 'Keep editing' }));
+
+    expect(screen.getByPlaceholderText('Note title')).toHaveValue(
+      'My note edited',
+    );
+  });
+
+  it('does not block navigation that only changes the query string', async () => {
+    const user = await renderInEditMode();
+    await user.type(screen.getByPlaceholderText('Note title'), ' edited');
+
+    act(() => {
+      void getTestRouter().navigate('/?tab=words');
+    });
+
+    expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+    expect(getTestRouter().state.location.pathname).toBe('/');
+    expect(getTestRouter().state.location.search).toBe('?tab=words');
+    expect(screen.getByPlaceholderText('Note title')).toHaveValue(
+      'My note edited',
+    );
   });
 });

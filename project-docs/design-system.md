@@ -125,6 +125,13 @@ Thin (8px), transparent track, pill thumb.
 | Log / code | `font-mono text-xs` |
 | Chart labels & tooltips | `text-xs` (12px) |
 
+**Text fields never go below 16px on touch devices.** iOS Safari zooms the whole page in when a text-entry control (`input` of a text-like type, `select`, `textarea`) with a computed font size under 16px gains focus, and does not zoom back out afterwards, so the user has to pinch the page back by hand. A global rule at the end of `index.css` (`@media (pointer: coarse)`, unlayered so it beats `text-sm` / `text-xs` utilities) forces `font-size: 16px` on those controls; fields already using `text-base` or larger (`text-lg`, `text-xl`, `text-2xl`) keep their size. Consequences for new work:
+
+- Keep this rule intact. Removing it, moving it into an `@layer` (a utility such as `text-sm` would then win again), or narrowing its selector brings back the zoom-on-focus bug on every field styled `text-sm` / `text-xs` (e.g. the Quiz Setup category counts, notes search, log filters, the monospace markdown editor).
+- Do not rely on `text-sm` / `text-xs` to shrink a field on phones; it is ignored there by design. Size the surrounding layout for 16px text.
+- Do not "fix" a zoom bug by adding `maximum-scale=1` or `user-scalable=no` to the viewport meta: it blocks pinch-zoom for everyone (an accessibility failure) and iOS ignores it anyway.
+- Checkboxes, radios, file / range / color inputs and buttons are excluded because they take no typed text and do not trigger the zoom.
+
 Use `.text-supporting` / `.text-subtle` instead of hand-writing gray pairs for these two tiers; plain `hover:` / `group-hover:` color utilities still override them. Not every existing usage has been migrated yet.
 
 Use `.text-error` (`red-600` light, `red-400` dark) for error text, required-field asterisks and error icons instead of `text-red-500`, which is below AA on light glass. Status-colored icons and numbers on tinted light backgrounds use `*-600`/`*-700` (`yellow-700`, `amber-700`), keeping `*-400` for dark only.

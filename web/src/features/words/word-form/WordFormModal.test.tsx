@@ -1,11 +1,20 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render as rtlRender, screen, waitFor } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import userEvent from '@testing-library/user-event';
 import type { Mock, MockInstance } from 'vitest';
 
 import { Word } from '../../../types/api';
 import { FamiliarityLevel } from '../../../types/base';
 import { apiService } from '../../../lib/api';
-import { modalLeaveMethods } from '../../../test-utils/unsavedChanges';
+import {
+  TestMemoryRouter,
+  getTestRouter,
+} from '../../../test-utils/TestMemoryRouter';
+import {
+  modalLeaveMethods,
+  navigateAway,
+  NAVIGATED_AWAY_PATH,
+} from '../../../test-utils/unsavedChanges';
 
 import { WordFormModal } from './WordFormModal';
 
@@ -18,6 +27,9 @@ const buildWord = (overrides: Partial<Word> = {}): Word => ({
   definitions: [],
   ...overrides,
 });
+
+const render = (ui: ReactElement) =>
+  rtlRender(ui, { wrapper: TestMemoryRouter });
 
 describe('WordFormModal', () => {
   let consoleErrorSpy: MockInstance;
@@ -127,6 +139,37 @@ describe('WordFormModal', () => {
     },
   );
 
+  it('confirms before leaving the page by navigation and carries on once confirmed', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(<WordFormModal isOpen onClose={onClose} mode='create' />);
+    await user.type(screen.getByRole('textbox', { name: 'Word' }), 'banana');
+
+    navigateAway();
+    expect(screen.getByText('Discard changes?')).toBeInTheDocument();
+    expect(getTestRouter().state.location.pathname).toBe('/');
+
+    await user.click(screen.getByRole('button', { name: 'Keep editing' }));
+    expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+    expect(getTestRouter().state.location.pathname).toBe('/');
+    expect(screen.getByRole('textbox', { name: 'Word' })).toHaveValue('banana');
+
+    navigateAway();
+    await user.click(screen.getByRole('button', { name: 'Discard changes' }));
+
+    expect(getTestRouter().state.location.pathname).toBe(NAVIGATED_AWAY_PATH);
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('does not block navigation while the form is untouched', () => {
+    render(<WordFormModal isOpen onClose={vi.fn()} mode='create' />);
+
+    navigateAway();
+
+    expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+    expect(getTestRouter().state.location.pathname).toBe(NAVIGATED_AWAY_PATH);
+  });
+
   it('creates a new word and notifies the parent', async () => {
     const user = userEvent.setup();
     const createWordSpy = vi
@@ -197,6 +240,31 @@ describe('WordFormModal', () => {
 
     expect(onOpenWordDetail).toHaveBeenCalledWith(suggestedWord);
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens the suggested word without confirming even though the form is dirty', async () => {
+    vi.useFakeTimers();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    const suggestedWord = buildWord({ id: 2, word: 'apple' });
+    (apiService.searchWords as Mock).mockResolvedValue([suggestedWord]);
+    const onOpenWordDetail = vi.fn(() => {
+      void getTestRouter().navigate('/word/apple');
+    });
+    render(
+      <WordFormModal
+        isOpen
+        onClose={vi.fn()}
+        onOpenWordDetail={onOpenWordDetail}
+        mode='create'
+      />,
+    );
+    await user.type(screen.getByRole('textbox', { name: 'Word' }), 'app');
+
+    await user.click(await screen.findByRole('button', { name: 'apple' }));
+
+    expect(onOpenWordDetail).toHaveBeenCalledWith(suggestedWord);
+    expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+    expect(getTestRouter().state.location.pathname).toBe('/word/apple');
   });
 
   it('toggles the reminder checkbox', async () => {

@@ -1,10 +1,17 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import type { NavigateOptions } from 'react-router-dom';
 import type { MockInstance } from 'vitest';
 
 import { apiService } from '../../../lib/api';
-import { pressBrowserBack } from '../../../test-utils/unsavedChanges';
+import {
+  TestMemoryRouter,
+  getTestRouter,
+} from '../../../test-utils/TestMemoryRouter';
+import {
+  NAVIGATED_AWAY_PATH,
+  navigateAway,
+} from '../../../test-utils/unsavedChanges';
 
 import { NoteCreatePage } from './NoteCreatePage';
 
@@ -17,16 +24,16 @@ vi.mock('react-router-dom', async () => ({
 
 const renderPage = () =>
   render(
-    <MemoryRouter>
+    <TestMemoryRouter>
       <NoteCreatePage />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
 describe('NoteCreatePage', () => {
   let consoleErrorSpy: MockInstance;
 
   beforeEach(() => {
-    mockNavigate.mockClear();
+    mockNavigate.mockReset();
     consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     // DetailPageLayout renders the real Header, whose useDarkMode hook reads
     // window.matchMedia; jsdom doesn't implement it, so stub it out.
@@ -85,6 +92,30 @@ describe('NoteCreatePage', () => {
       content: 'Some content',
     });
     expect(mockNavigate).toHaveBeenCalledWith('/note/42', { replace: true });
+  });
+
+  it('redirects to the new note after saving without the confirm dialog', async () => {
+    const user = userEvent.setup();
+    vi.spyOn(apiService, 'createNote').mockResolvedValue({
+      id: 42,
+      title: 'My note',
+      content: 'Some content',
+      sort_order: 0,
+      updated_at: null,
+    });
+    mockNavigate.mockImplementation((to: string, options?: NavigateOptions) =>
+      getTestRouter().navigate(to, options),
+    );
+
+    renderPage();
+
+    await user.type(screen.getByPlaceholderText('Note title'), 'My note');
+    await user.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() =>
+      expect(getTestRouter().state.location.pathname).toBe('/note/42'),
+    );
+    expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
   });
 
   it('shows an error and re-enables Save when creation fails', async () => {
@@ -169,22 +200,73 @@ describe('NoteCreatePage', () => {
   );
 
   it.each([
-    { name: 'asks for confirmation when dirty', draft: 'Draft text' },
-    { name: 'does not ask for confirmation when clean', draft: '' },
-  ])('browser back $name', async ({ draft }) => {
+    {
+      name: 'asks for confirmation and stays put when dirty',
+      draft: 'Draft text',
+      expectedPath: '/',
+    },
+    {
+      name: 'navigates without confirmation when clean',
+      draft: '',
+      expectedPath: NAVIGATED_AWAY_PATH,
+    },
+  ])('navigating away $name', async ({ draft, expectedPath }) => {
     const user = userEvent.setup();
     renderPage();
 
     if (draft) {
       await user.type(screen.getByPlaceholderText('Note title'), draft);
     }
-    pressBrowserBack();
+    navigateAway();
 
     if (draft) {
       expect(screen.getByText('Discard changes?')).toBeInTheDocument();
     } else {
       expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
     }
+    expect(getTestRouter().state.location.pathname).toBe(expectedPath);
     expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    {
+      choice: 'Discard changes',
+      expectedPath: NAVIGATED_AWAY_PATH,
+      expectedValue: null,
+    },
+    { choice: 'Keep editing', expectedPath: '/', expectedValue: 'Draft text' },
+  ])(
+    'resolves a blocked navigation when the user picks "$choice"',
+    async ({ choice, expectedPath, expectedValue }) => {
+      const user = userEvent.setup();
+      renderPage();
+      await user.type(screen.getByPlaceholderText('Note title'), 'Draft text');
+      navigateAway();
+
+      await user.click(screen.getByRole('button', { name: choice }));
+
+      expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+      expect(getTestRouter().state.location.pathname).toBe(expectedPath);
+      expect(mockNavigate).not.toHaveBeenCalled();
+      if (expectedValue !== null) {
+        expect(screen.getByPlaceholderText('Note title')).toHaveValue(
+          expectedValue,
+        );
+      }
+    },
+  );
+
+  it('does not block navigation that only changes the query string', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.type(screen.getByPlaceholderText('Note title'), 'Draft text');
+
+    act(() => {
+      void getTestRouter().navigate('/?tab=words');
+    });
+
+    expect(screen.queryByText('Discard changes?')).not.toBeInTheDocument();
+    expect(getTestRouter().state.location.search).toBe('?tab=words');
+    expect(screen.getByPlaceholderText('Note title')).toHaveValue('Draft text');
   });
 });

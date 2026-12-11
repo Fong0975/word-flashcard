@@ -84,8 +84,8 @@ export const QuestionFormModal: React.FC<QuestionFormModalProps> = ({
   };
 
   const unsavedChangesGuard = useUnsavedChangesGuard({
-    isEditing: isOpen,
-    isDirty: isOpen && isDirty,
+    // A save in flight navigates on its own (e.g. to the created question).
+    isDirty: isOpen && isDirty && !isSubmitting,
     onLeave: handleClose,
   });
 

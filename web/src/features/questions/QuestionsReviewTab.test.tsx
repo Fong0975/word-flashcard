@@ -1,9 +1,9 @@
 import { ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
 import type { Mock } from 'vitest';
 
+import { TestMemoryRouter } from '../../test-utils/TestMemoryRouter';
 import { EntityListHook } from '../../types';
 import { Question } from '../../types/api';
 import { useQuestions } from '../../hooks/useQuestions';
@@ -152,9 +152,9 @@ const renderTab = (
   (useQuestions as Mock).mockReturnValue(hook);
 
   render(
-    <MemoryRouter initialEntries={[path]}>
+    <TestMemoryRouter initialEntries={[path]}>
       <QuestionsReviewTab />
-    </MemoryRouter>,
+    </TestMemoryRouter>,
   );
 
   return hook;
