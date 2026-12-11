@@ -4,7 +4,7 @@ import { OptionItemProps } from '../types/question-detail';
 
 export const OptionItem: React.FC<OptionItemProps> = ({ option }) => {
   return (
-    <div className='glass-panel-card flex items-center space-x-3 rounded-lg p-3'>
+    <div className='glass-panel-card flex items-center space-x-3 rounded-xl p-3'>
       <span className='inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-sm font-medium text-primary-800 dark:bg-primary-900 dark:text-primary-200'>
         {option.key}
       </span>

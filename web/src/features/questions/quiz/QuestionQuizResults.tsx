@@ -85,7 +85,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
       </div>
 
       {/* Score Summary */}
-      <div className='glass-panel mb-8 rounded-xl p-8'>
+      <div className='glass-panel mb-8 rounded-2xl p-8'>
         <QuizScoreHero
           percentage={accuracyPercentage}
           tone={getAccuracyTone(accuracyPercentage)}
@@ -122,7 +122,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
       </div>
 
       {/* Question by Question Results */}
-      <div className='glass-panel mb-8 rounded-xl p-2 md:p-4 lg:p-6'>
+      <div className='glass-panel mb-8 rounded-2xl p-2 md:p-4 lg:p-6'>
         <h2 className='mb-6 text-xl font-semibold text-gray-900 dark:text-white'>
           Question Review
         </h2>
@@ -131,7 +131,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
           {results.map((result, index) => (
             <div
               key={index}
-              className={`rounded-lg border p-4 ${
+              className={`rounded-xl border p-4 ${
                 result.isCorrect
                   ? 'border-green-200 bg-green-50 dark:border-green-800 dark:bg-green-900/20'
                   : 'border-red-200 bg-red-50 dark:border-red-800 dark:bg-red-900/20'

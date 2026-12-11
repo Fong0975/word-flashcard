@@ -15,7 +15,7 @@ export const WordDefinitionsPanel: React.FC<WordDefinitionsPanelProps> = ({
   }
 
   return (
-    <div className='glass-panel mb-8 rounded-lg p-6'>
+    <div className='glass-panel mb-8 rounded-2xl p-6'>
       <h3 className='mb-4 text-lg font-semibold text-gray-900 dark:text-white'>
         Definitions ({definitions.length})
       </h3>

@@ -110,13 +110,13 @@ describe('DetailPageLayout', () => {
       name: 'keeps only the glass panel classes when omitted',
       cardClassName: undefined,
       expected:
-        'glass-panel flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg',
+        'glass-panel flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl',
     },
     {
       name: 'appends the extra classes when provided',
       cardClassName: 'glass-glow glass-glow-green',
       expected:
-        'glass-panel flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg glass-glow glass-glow-green',
+        'glass-panel flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl glass-glow glass-glow-green',
     },
   ])('cardClassName: $name', ({ cardClassName, expected }) => {
     render(

@@ -95,7 +95,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               {availableOptions.map(option => (
                 <div
                   key={option.key}
-                  className='flex items-center space-x-2 rounded-md bg-gray-50 p-2 text-sm dark:bg-gray-700/50'
+                  className='flex items-center space-x-2 rounded-lg bg-gray-50 p-2 text-sm dark:bg-gray-700/50'
                 >
                   <span className='inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-700 dark:bg-gray-700 dark:text-gray-300'>
                     {option.key}
@@ -132,7 +132,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
               corners. */}
           <AccuracyBar
             accuracyRate={isPracticed ? accuracyRate : null}
-            className='absolute -inset-x-px -bottom-px h-1.5 rounded-t-none rounded-b-lg'
+            className='absolute -inset-x-px -bottom-px h-1.5 rounded-t-none rounded-b-xl'
           />
         </div>
       )}

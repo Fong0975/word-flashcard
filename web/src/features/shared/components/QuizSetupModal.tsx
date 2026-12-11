@@ -164,11 +164,11 @@ export const QuizSetupModal: React.FC<QuizSetupModalProps> = ({
         {/* Count Mode Toggle (Words Quiz only) */}
         {enableFamiliaritySelection && (
           <div className='flex justify-center'>
-            <div className='glass-panel flex overflow-hidden rounded-md text-sm'>
+            <div className='glass-panel flex overflow-hidden rounded-lg text-sm'>
               <button
                 type='button'
                 onClick={() => setCountMode('total')}
-                className={`rounded-l-md px-4 py-1.5 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 ${
+                className={`rounded-l-lg px-4 py-1.5 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 ${
                   countMode === 'total'
                     ? 'glass-button-primary'
                     : 'glass-interactive text-gray-600 dark:text-gray-300'
@@ -179,7 +179,7 @@ export const QuizSetupModal: React.FC<QuizSetupModalProps> = ({
               <button
                 type='button'
                 onClick={() => setCountMode('category')}
-                className={`segmented-divider rounded-r-md px-4 py-1.5 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 ${
+                className={`segmented-divider rounded-r-lg px-4 py-1.5 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 ${
                   countMode === 'category'
                     ? 'glass-button-primary'
                     : 'glass-interactive text-gray-600 dark:text-gray-300'
@@ -232,7 +232,7 @@ export const QuizSetupModal: React.FC<QuizSetupModalProps> = ({
           <button
             type='button'
             onClick={handleClose}
-            className='glass-interactive glass-border-subtle flex-1 rounded-md px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300'
+            className='glass-interactive glass-border-subtle flex-1 rounded-lg px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300'
           >
             Cancel
           </button>
@@ -240,7 +240,7 @@ export const QuizSetupModal: React.FC<QuizSetupModalProps> = ({
             type='button'
             onClick={handleStartQuiz}
             disabled={isStartDisabled}
-            className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+            className={`flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               isStartDisabled
                 ? 'cursor-not-allowed bg-gray-300 text-gray-500 dark:bg-gray-600 dark:text-gray-400'
                 : 'glass-button-primary'

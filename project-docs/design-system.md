@@ -3,7 +3,7 @@
 Source of truth for the visual language of the Flashcard web app (`./web/`).
 It documents what the code **currently does** (glassmorphism on Tailwind CSS, `dark` + light themes); it does not propose a new aesthetic.
 
-Key design point: **no browser-default focus ring.** The blue default outline / glow on focused inputs and buttons is intentionally suppressed globally; each interactive element supplies its own glass-style focus indicator instead (see §9).
+Key design point: **no browser-default focus ring.** The blue default outline / glow on focused inputs and buttons is suppressed for mouse focus; interactive elements supply their own glass-style focus indicator, and a global keyboard-only outline is the fallback for any element that does not (see §9).
 
 Authoritative sources:
 
@@ -21,7 +21,7 @@ Authoritative sources:
 - `hover:` is redefined as plain `&:hover` (`@custom-variant hover` in `index.css`), so it also fires on tap on touch devices as in Tailwind v3. An `@layer base` block keeps the other v3 defaults: bare `border` / `divide-*` are `gray-200`, unstyled placeholders are `gray-400`, and enabled buttons use `cursor: pointer`.
 - **Light is the absence of `dark`.** Every glass class therefore defines the light values as the default and the dark values behind `dark:`.
 - `index.html` sets `theme-color` per scheme: `#ffffff` (light), `#1f2937` (dark).
-- Known discrepancy: `index.css` declares `[data-theme='light'] { --app-bg: #ffffff }`, but no code sets `data-theme`. The `:root` value `--app-bg: #1f2937` is the one that always applies. It is never visible in practice because `PageBackground` (fixed, `-z-10`) paints over `body`. Do not rely on `--app-bg` for new work.
+- `body` carries the same base fill as `PageBackground` (`gray-100` light, `gray-950` dark), so overscroll never shows another color. There is no `data-theme` attribute and no `--app-bg` variable; the theme is class-based only.
 
 ## 2. Color
 
@@ -160,21 +160,21 @@ Blur budget: `backdrop-filter` is the most expensive property in the system, so 
 | `.glass-switch` | `red-500/80` (checked `green-600/85`) | `white/50` | `red-400/35` (checked `green-400/40`) | `white/15` | none | light: none; dark: inset `glass` highlight + edge only (no ambient shadow) | Native radio drawn as a 44×24px pill switch: white knob slides left → right (150ms, off under reduced motion), faint `white/70` "X" beside the knob when off and "O" when on. Light fills are saturated so the white knob keeps ≥3:1; dark fills are softer and translucent. Same keyboard focus ring as `.glass-radio`. Used for the correct-answer switch beside each Question form option |
 | `.glass-alert-error` | `red-50/70` | `red-200` | `red-900/40` | `red-700` | none | `xs` | Inline `ErrorMessage` banner (text / icon colors set per usage) |
 | `.glass-progress-track` | `white/20` | `white/30` | `gray-800/30` | `white/10` | none | `inner` | Quiz progress track (fill stays solid primary) |
-| `.glass-card-hover` | hover: `gray-100/80`, border `primary-300`, `shadow-glass-raised` | unchanged | hover: `gray-800/70`, border `primary-600` | unchanged | none | `glass-raised` on hover | Add next to `.glass-panel-card` on clickable record rows (EntityCard, NoteCard) |
-| `.glass-panel-dropdown` | `white/90` | `white/60` | `gray-800/90` | `white/[8%]` | `xl` + saturate 125 (radius `md`) | `glass-raised` | Every small floating panel: Info and Settings dropdown panels, `DropdownMenu` (sort, page, answer and familiarity selects, action menus) and `Toast` (which adds `rounded-lg`). Near-opaque so its text stays readable over the list rows and form fields behind it; do not use `.glass-panel-strong` for a menu or toast |
+| `.glass-card-hover` | hover: `gray-100/70`, border `primary-300/70`, `shadow-glass-raised` | unchanged | hover: `gray-800/60`, border `primary-500/40` | unchanged | none | `glass-raised` on hover | Add next to `.glass-panel-card` on clickable record rows (EntityCard, NoteCard) |
+| `.glass-panel-dropdown` | `white/90` | `white/60` | `gray-800/90` | `white/[8%]` | `xl` + saturate 125 (radius `xl`) | `glass-raised` | Every small floating panel: Info and Settings dropdown panels, `DropdownMenu` (sort, page, answer and familiarity selects, action menus) and `Toast`; `Tooltip` overrides the radius to `rounded-lg`. Near-opaque so its text stays readable over the list rows and form fields behind it; do not use `.glass-panel-strong` for a menu or toast |
 | `.glass-glow` + `.glass-glow-green` / `-yellow` / `-red` / `-blue` | unchanged | tone / .60 (`green-500`, `yellow-500`, `red-500`, `blue-500`) | unchanged | tone / .50 (`green-400`, `yellow-400`, `red-400`, `blue-400`) | none | `glass-glow` | Modifier stacked on a `.glass-panel*` surface: a tinted rim light (inner edge glow + short outer halo) in a status hue. Used on the quiz content card (`DetailPageLayout` `cardClassName`): the word quiz shows the current word's familiarity (`getFamiliarityGlowClass`), and the question quiz shows the outcome of the submitted answer while it is under review (`getAnswerGlowClass`: green when correct, red when incorrect, no glow while answering). Also stacked with `-blue` on the `MarkdownEditorField` box (`.glass-input`) while a word link suggestion banner is shown below its toolbar; the `.glass-input.glass-glow` rule lets it beat the field's own shadow and border, and the box fades it in and out over 300ms (off under reduced motion). A tone class is required (it sets `--glass-glow`). Static: no keyframes, no extra layer, no blur. Pair it with a text equivalent (`sr-only`) so the status is not carried by color alone |
-| `.glass-glow-bar` (+ a `.glass-glow-*` tone) | tone / .80 (`gray-400` without a tone) | `white/50` | tone / .80 | `white/20` | none | inset highlight + edge only (no outer halo) | Familiarity bar (shared `FamiliarityBar`: word detail header, word quiz question and answer stages, and as a vertical `h-12 w-1.5` band on the left of each `WordCard` row) and accuracy bar (`AccuracyBar`: a full-width `h-1.5` band laid over the bottom border of each `QuestionCard` row, `rounded-b-lg rounded-t-none` so it follows the card's bottom corners; tone from `getAccuracyToneClass`, neutral when never practiced). `h-2`, `rounded-full`; add size and margin per use. Static; only a tone change transitions (300ms) |
+| `.glass-glow-bar` (+ a `.glass-glow-*` tone) | tone / .80 (`gray-400` without a tone) | `white/50` | tone / .80 | `white/20` | none | inset highlight + edge only (no outer halo) | Familiarity bar (shared `FamiliarityBar`: word detail header, word quiz question and answer stages, and as a vertical `h-12 w-1.5` band on the left of each `WordCard` row) and accuracy bar (`AccuracyBar`: a full-width `h-1.5` band laid over the bottom border of each `QuestionCard` row, `rounded-b-xl rounded-t-none` so it follows the card's bottom corners; tone from `getAccuracyToneClass`, neutral when never practiced). `h-2`, `rounded-full`; add size and margin per use. Static; only a tone change transitions (300ms) |
 | `.glass-tint-green` | `green-100/50` | `green-300/60` | `green-900/30` | `green-700/40` | none | none | Collapsible dictionary lookup section; add `overflow-hidden` and rounding per use. Other collapsible sections use the neutral `CollapsibleSection` (`.glass-panel-card`) |
 | `.glass-interactive` | transparent → `primary-500/[15%]` hover/focus, `/25` active | transparent | transparent → `primary-400/20` hover/focus, `/30` active | transparent | none | `xs` on hover/focus | Secondary buttons, icon buttons, back button |
 | `.glass-border-subtle` | n/a (border only) | `gray-500/25` | n/a | `white/15` | none | none | Modifier stacked on `.glass-interactive` for standalone buttons (Cancel, Quick select, ActionButton, mobile pagination) so they read as buttons at rest. Do not use inside an already-bordered group (segmented toggles, toolbars). Defined after `.glass-interactive` so it overrides its transparent border |
 | `.glass-nav-button` / `.glass-nav-button-group` | transparent → `gray-100/60` hover/focus (`-group`: parent `group` hover or focus-within) | transparent | transparent → `gray-800/50` hover/focus | transparent | none | none | Header icon buttons (theme toggle; `-group` variant for the Info and Settings dropdown triggers). Icon `gray-500` / `gray-400` → `gray-900` / `white` |
 | `.glass-hover-fill` | transparent → `gray-100/60` hover | transparent | transparent → `gray-800/50` hover | transparent | none | none | Hover fill for bordered buttons (Pagination nav buttons); border and text color stay with the usage |
 | `.segmented-divider` | `border-l white/30` | `white/30` | `border-l white/10` | `white/10` | none | none | Left divider on every segment except the first in a segmented control (applied by the shared `SegmentedToggle`) |
-| `.glass-button-primary` | `primary-600/90` (hover `primary-700/90`) | transparent | `primary-500/60` (hover `/75`) | transparent | none | `md` (dark `lg`) | Primary CTA, active filter / page |
-| `.glass-button-success` | `green-700/90` (hover `green-800/90`) | transparent | `green-600/60` (hover `/75`) | transparent | none | `md` (dark `lg`) | Success / fetch CTA |
-| `.glass-button-danger` | `red-600/90` (hover `red-700/90`) | transparent | `red-600/60` (hover `/75`) | transparent | none | `md` (dark `lg`) | `ConfirmationDialog` `danger` confirm |
-| `.glass-button-warning` | `yellow-700/90` (hover `yellow-800/90`) | transparent | `yellow-600/60` (hover `/75`) | transparent | none | `md` (dark `lg`) | `ConfirmationDialog` `warning` confirm |
-| `.focus-ring` / `-danger` / `-success` / `-warning` | unchanged | unchanged | unchanged | unchanged | none | none | Keyboard focus ring (`focus-visible:ring-2`, `primary-400/60`, `red-400/60`, `green-400/60`, `yellow-500/60`) for buttons/links without a glass class; add `focus-visible:ring-inset` under `overflow-hidden` parents |
+| `.glass-button-primary` | `primary-600/90` (hover `primary-700/90`) | transparent | `primary-500/60` (hover `/75`) | transparent | none | `sm` (dark `md`) | Primary CTA, active filter / page |
+| `.glass-button-success` | `green-700/90` (hover `green-800/90`) | transparent | `green-600/60` (hover `/75`) | transparent | none | `sm` (dark `md`) | Success / fetch CTA |
+| `.glass-button-danger` | `red-600/90` (hover `red-700/90`) | transparent | `red-600/60` (hover `/75`) | transparent | none | `sm` (dark `md`) | `ConfirmationDialog` `danger` confirm |
+| `.glass-button-warning` | `yellow-700/90` (hover `yellow-800/90`) | transparent | `yellow-600/60` (hover `/75`) | transparent | none | `sm` (dark `md`) | `ConfirmationDialog` `warning` confirm |
+| `.focus-ring` / `-danger` / `-success` / `-warning` | unchanged | unchanged | unchanged | unchanged | none | none | Keyboard focus ring (`focus-visible:ring-2`, `primary-400/60`, `red-400/60`, `green-400/60`, `yellow-500/60`) for buttons/links without a glass class; add `focus-visible:ring-inset` under `overflow-hidden` parents. One shared rule also serves every `.glass-button-*`; the tone only sets `--focus-ring-rgb` |
 
 Layering invariants (documented in `index.css`; breaking them makes a surface vanish):
 
@@ -215,9 +215,10 @@ Both live at the end of the `@layer components` block in `index.css`, after the 
 | Token | px | Used by |
 | --- | --- | --- |
 | `rounded-sm` | 4 | `.glass-checkbox`, scrollbar-picker icon |
-| `rounded-md` | 6 | Buttons, inputs (`.glass-input`), dropdown panel, tabs' hover chips, header icon buttons, toast progress edge |
-| `rounded-lg` | 8 | Panels, cards, modals, dialogs, toasts, error banners, logo |
-| `rounded-r-md` | 6 (right only) | `.markdown-alert` |
+| `rounded-md` | 6 | Inline `prose-code`, chart tooltip, `.markdown-alert` (right side only, `rounded-r-md`) |
+| `rounded-lg` | 8 | Controls: buttons, inputs (`.glass-input`), segmented toggles, pagination, header icon buttons, `Tooltip`, logo |
+| `rounded-xl` | 12 | Cards and floating panels: record rows (`.glass-panel-card`), stat tiles, banners, `.glass-panel-dropdown`, `Toast` |
+| `rounded-2xl` | 16 | Panels and modals: page-level `.glass-panel` containers, `Modal`, `ConfirmationDialog`, quiz result panels |
 | `rounded-full` | 9999 | Spinners, progress track, scrollbar thumb, icon bubbles, `.glass-radio`, `.glass-switch` |
 
 Rule: controls = `md`, containers = `lg`, pills/circles = `full`. Nothing larger than `lg` is used on rectangular surfaces.
@@ -235,7 +236,7 @@ The `glass` tokens (`--shadow-glass*` in the `@theme` block of `index.css`) bund
 | `shadow-glass-glow` | `.glass-glow`: `shadow-glass` plus `inset 0 0 28px -8px` and `0 0 14px 0` in the `--glass-glow` hue. The outer halo is kept within the 12px page gutter so the `overflow-hidden` page shell does not cut it off at phone width |
 | `shadow-xs` | Inputs, checkbox, radio, error banner, pagination group |
 | `shadow-inner` | Progress track |
-| `shadow-md` (dark: `shadow-lg`) | CTA buttons |
+| `shadow-sm` (dark: `shadow-md`) | CTA buttons |
 
 | Variable | Light | Dark |
 | --- | --- | --- |
@@ -274,14 +275,14 @@ Light vs dark: motion is identical in both themes.
 
 ## 9. Focus and accessibility
 
-- By design there is **no browser-default focus ring**. `index.css` has a single `@layer base { *:focus { outline: none !important } }` rule and no other global outline rule, so there is no global focus ring. Every interactive element must supply its own visible keyboard indicator:
+- Mouse focus shows nothing (`:focus:not(:focus-visible)` has no outline). Keyboard focus falls back to a global `2px` `primary-400/70` outline (`@layer base`, `:focus-visible`), so an element without its own ring (Tab buttons, plain links) is never left without an indicator; `[tabindex='-1']` containers stay unmarked. Elements that draw their own ring opt out of the fallback with `outline-hidden` (a utility, so it beats the base layer). Prefer supplying a glass-style indicator:
   - Primary / success CTA, checkbox: `focus-visible:ring-2` (`primary-400/60`, `green-400/60`, `red-400/60` or `yellow-400/60` for buttons; `primary-500` for checkbox). No `ring-offset-*`: its default offset color is white and shows as a white gap around the ring on dark glass.
   - `.glass-input`: `focus:border-primary-400/70 focus:ring-2 focus:ring-primary-400/30` (dark: `/50` border, `/20` ring).
   - `.glass-interactive`: `focus-visible:` mirrors the hover tint (`primary-500/[15%]` light, `primary-400/20` dark) plus shadow.
   - Pagination mobile buttons: `focus-visible:ring-2 focus-visible:ring-primary-500`.
 - Use `focus-visible:ring-*`, not `focus:ring-*`, on buttons and other click targets: `focus:` also fires on mouse click and leaves a conspicuous ring on the clicked element. `focus:ring-*` is for text fields only (`.glass-input`, search bars, the markdown editor wrapper), where the ring should show on any focus. Do not add `ring-offset-*`.
 - Buttons and links that have no glass class (`.glass-interactive`, `.glass-button-*`) take `.focus-ring` (or the `-danger` / `-success` / `-warning` variant matching their hue) instead of repeating the ring utilities. Where the ring would be clipped by an `overflow-hidden` parent (e.g. the `CollapsibleSection` header), add `focus-visible:ring-inset`.
-- Do not add `outline-hidden` without a replacement style. When creating a bare `<button>` check that it actually has one; several legacy controls (Modal close icon, Tab buttons: `focus:ring-0`) rely only on the color change of the active/hover state.
+- Do not add `outline-hidden` without a replacement ring, since it also removes the global fallback outline. Controls that rely only on the global fallback (Tab buttons, `focus:ring-0`) are acceptable but not preferred.
 - Icon-only buttons need `aria-label` (Header, Modal close, Pagination use `sr-only` text).
 - Toast: `role='alert'`, container `aria-live='polite'`, keyboard-dismissable (Enter/Space).
 - Do not rely on color alone for status: toasts pair a color with a status-specific icon shape (check, x, triangle, i) and message; keep this when adding statuses.
@@ -296,13 +297,13 @@ Reuse these before building new UI (`web/src/components/ui`, `web/src/components
 | Page shell | `DetailPageLayout` (`PageBackground` + `Header` + back button + `glass-panel` card) |
 | Top bar | `Header` (`glass-panel-strong`, `border-x-0 border-t-0`) |
 | Tabs | `TabNavigation` / `TabContent` (active: `border-primary-500 text-primary-600 dark:text-primary-400`; inactive: `gray-500`/`gray-400`, hover `gray-700`/`gray-300`) |
-| Modal | `Modal` (`glass-panel-strong rounded-lg shadow-xl`, scrim `black/30`, header divider `gray-200`/`gray-700`) |
+| Modal | `Modal` (`glass-panel-strong rounded-2xl shadow-xl`, scrim `black/30`, header divider `gray-200`/`gray-700`) |
 | Tall form modal | `SectionedModal` (`Modal` with fixed header and footer around a scrollable body, `h-[90vh]`; panel uses `overflow-clip`, never `overflow-hidden`) |
 | Confirm | `ConfirmationDialog` (`danger` / `warning` / `info`) |
 | Menu | `DropdownMenu`, `ActionButton` (selected item: `primary-500/10` + `primary-700` light, `primary-400/20` + `primary-200` dark) |
 | Section | `CollapsibleSection` (`glass-panel-card`, hover `gray-100/80` / `gray-800/70`); optional `iconPath` draws a decorative `gray-500` / `gray-400` icon before the title |
-| Primary action | `.glass-button-primary` + `rounded-md px-4 py-2 text-sm font-medium` |
-| Secondary action | `.glass-interactive .glass-border-subtle` + `rounded-md px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300` |
+| Primary action | `.glass-button-primary` + `rounded-lg px-4 py-2 text-sm font-medium` |
+| Secondary action | `.glass-interactive .glass-border-subtle` + `rounded-lg px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300` |
 | Form field | `.glass-input` (add width, padding, rounding per use), `.glass-checkbox`, `.glass-radio`, `.glass-switch` |
 | Feedback | `Toast`/`ToastContainer`, `ErrorMessage`, `EmptyState`, `StatusIcon` (`ui/icons`), `LoadingSpinner` |
 | Pagination | `Pagination` (segmented on desktop with `border-gray-300`/`gray-600`, standalone `.glass-interactive` on mobile) |
@@ -339,4 +340,4 @@ Extraction rule: if the same glass utility combination appears more than twice, 
 
 ## 11. Known gaps (for awareness, not yet fixed)
 
-- `data-theme='light'` selector in `index.css` is unused (theme is class-based); see §1.
+- None currently.

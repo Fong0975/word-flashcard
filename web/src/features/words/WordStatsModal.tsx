@@ -179,7 +179,7 @@ export const WordStatsModal: React.FC<WordStatsModalProps> = ({
               </ResponsiveContainer>
 
               <div className='mt-4 grid grid-cols-3 gap-3 text-center'>
-                <div className='rounded-lg bg-red-50 p-3 dark:bg-red-900/20'>
+                <div className='rounded-xl bg-red-50 p-3 dark:bg-red-900/20'>
                   <div className='text-error text-xl font-semibold tabular-nums'>
                     {stats.familiarity_distribution.red}
                   </div>
@@ -187,7 +187,7 @@ export const WordStatsModal: React.FC<WordStatsModalProps> = ({
                     {FAMILIARITY_LABELS[FamiliarityLevel.RED]}
                   </div>
                 </div>
-                <div className='rounded-lg bg-yellow-50 p-3 dark:bg-yellow-900/20'>
+                <div className='rounded-xl bg-yellow-50 p-3 dark:bg-yellow-900/20'>
                   <div className='text-xl font-semibold text-yellow-700 tabular-nums dark:text-yellow-400'>
                     {stats.familiarity_distribution.yellow}
                   </div>
@@ -195,7 +195,7 @@ export const WordStatsModal: React.FC<WordStatsModalProps> = ({
                     {FAMILIARITY_LABELS[FamiliarityLevel.YELLOW]}
                   </div>
                 </div>
-                <div className='rounded-lg bg-green-50 p-3 dark:bg-green-900/20'>
+                <div className='rounded-xl bg-green-50 p-3 dark:bg-green-900/20'>
                   <div className='text-xl font-semibold text-green-700 tabular-nums dark:text-green-400'>
                     {stats.familiarity_distribution.green}
                   </div>

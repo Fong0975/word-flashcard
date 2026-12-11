@@ -24,7 +24,7 @@ export const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
   iconPath,
 }) => {
   return (
-    <div className='glass-panel-card overflow-hidden rounded-lg'>
+    <div className='glass-panel-card overflow-hidden rounded-xl'>
       <button
         onClick={onToggle}
         aria-expanded={isOpen}

@@ -9,7 +9,7 @@ import { LogLevel } from '../../types/logs';
 
 /** Icon-only action buttons in the log viewer's header row. */
 export const HEADER_ICON_BUTTON_CLASS =
-  'focus-ring rounded-md p-1 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white';
+  'focus-ring rounded-lg p-1 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white';
 
 /** Dot colour for each level's quick-filter pill. */
 export const LOG_LEVEL_DOT_CLASSES: Readonly<Record<LogLevel, string>> = {

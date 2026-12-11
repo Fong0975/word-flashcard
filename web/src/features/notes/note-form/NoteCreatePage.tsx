@@ -78,7 +78,7 @@ export const NoteCreatePage: React.FC = () => {
           type='button'
           onClick={handleSave}
           disabled={isSaving || !title.trim()}
-          className='glass-button-primary rounded-md px-4 py-2 text-sm font-medium'
+          className='glass-button-primary rounded-lg px-4 py-2 text-sm font-medium'
         >
           {isSaving ? 'Saving...' : 'Save'}
         </button>

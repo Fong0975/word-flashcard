@@ -43,21 +43,21 @@ describe('SegmentedToggle', () => {
     {
       name: 'a single segment is rounded on both sides',
       count: 1,
-      expected: [['rounded-l-md', 'rounded-r-md']],
+      expected: [['rounded-l-lg', 'rounded-r-lg']],
       unexpected: [['segmented-divider']],
     },
     {
       name: 'only the outer segments are rounded and inner ones get a divider',
       count: 3,
       expected: [
-        ['rounded-l-md'],
+        ['rounded-l-lg'],
         ['segmented-divider'],
-        ['segmented-divider', 'rounded-r-md'],
+        ['segmented-divider', 'rounded-r-lg'],
       ],
       unexpected: [
-        ['segmented-divider', 'rounded-r-md'],
-        ['rounded-l-md', 'rounded-r-md'],
-        ['rounded-l-md'],
+        ['segmented-divider', 'rounded-r-lg'],
+        ['rounded-l-lg', 'rounded-r-lg'],
+        ['rounded-l-lg'],
       ],
     },
   ])('$name', ({ count, expected, unexpected }) => {

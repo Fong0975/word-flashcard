@@ -157,7 +157,6 @@
   --primary-700: #1d4ed8;
   --primary-800: #1e40af;
   --primary-900: #1e3a8a;
-  --app-bg: #1f2937;
 
   /* Glass lighting, consumed by the `shadow-glass*` tokens in `@theme` above */
   --glass-highlight: rgb(255 255 255 / 0.7);
@@ -183,10 +182,6 @@
   --chart-line-accuracy: #e24a80;
 }
 
-[data-theme='light'] {
-  --app-bg: #ffffff;
-}
-
 .dark {
   --glass-highlight: rgb(255 255 255 / 0.14);
   --glass-edge: rgb(0 0 0 / 0.25);
@@ -205,8 +200,9 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Same base fill as `PageBackground`, so overscroll never flashes a different color */
 body {
-  background-color: var(--app-bg);
+  @apply bg-gray-100 dark:bg-gray-950;
 }
 
 /* Legacy flashcard styles - kept for backward compatibility */
@@ -223,10 +219,25 @@ body {
   }
 }
 
-/* Customization - Hide Focus Outline */
+/*
+ * Focus indication. Mouse focus shows nothing; keyboard focus falls back to a
+ * visible outline on any element that has no ring of its own. The shared
+ * `.focus-ring*` / `.glass-*` classes opt out through `outline-hidden`
+ * (a utility, so it wins over this layer) and draw a ring instead.
+ * Programmatically focused containers (`tabindex='-1'`) stay unmarked.
+ */
 @layer base {
-  *:focus {
-    outline: none !important;
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(96 165 250 / 0.7);
+    outline-offset: 2px;
+  }
+
+  [tabindex='-1']:focus-visible {
+    outline: none;
   }
 }
 
@@ -366,7 +377,7 @@ body {
    * padding per use.
    */
   .glass-panel-dropdown {
-    @apply rounded-md border border-white/60 bg-white/90 shadow-glass-raised backdrop-blur-xl backdrop-saturate-125 dark:border-white/[8%] dark:bg-gray-800/90;
+    @apply rounded-xl border border-white/60 bg-white/90 shadow-glass-raised backdrop-blur-xl backdrop-saturate-125 dark:border-white/[8%] dark:bg-gray-800/90;
   }
 
   /*
@@ -459,9 +470,9 @@ body {
     @apply border border-white/60 bg-white/[22%] shadow-glass dark:border-white/[12%] dark:bg-white/[5%];
   }
 
-  /* Hover state for clickable `.glass-panel-card` rows (EntityCard, NoteCard): primary-tinted border, denser fill, lifted shadow */
+  /* Hover state for clickable `.glass-panel-card` rows (EntityCard, NoteCard): soft primary-tinted border, denser fill, lifted shadow */
   .glass-card-hover {
-    @apply hover:border-primary-300 hover:bg-gray-100/80 hover:shadow-glass-raised dark:hover:border-primary-600 dark:hover:bg-gray-800/70;
+    @apply hover:border-primary-300/70 hover:bg-gray-100/70 hover:shadow-glass-raised dark:hover:border-primary-500/40 dark:hover:bg-gray-800/60;
   }
 
   /* Secondary buttons/icons: transparent at rest, tinted fill only on hover/focus/active */
@@ -481,32 +492,17 @@ body {
 
   /* Header icon buttons: muted icon that gains a glass chip and full-contrast color on hover/keyboard focus */
   .glass-nav-button {
-    @apply rounded-md p-2 text-gray-500 transition-colors duration-200 hover:bg-gray-100/60 hover:text-gray-900 focus:outline-hidden focus-visible:bg-gray-100/60 focus-visible:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800/50 dark:hover:text-white dark:focus-visible:bg-gray-800/50 dark:focus-visible:text-white;
+    @apply rounded-lg p-2 text-gray-500 transition-colors duration-200 hover:bg-gray-100/60 hover:text-gray-900 focus:outline-hidden focus-visible:bg-gray-100/60 focus-visible:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800/50 dark:hover:text-white dark:focus-visible:bg-gray-800/50 dark:focus-visible:text-white;
   }
 
   /* Same as `.glass-nav-button`, but driven by a parent `group` (hover or focus inside) so a dropdown panel keeps the chip lit */
   .glass-nav-button-group {
-    @apply rounded-md p-2 text-gray-500 transition-colors duration-200 group-focus-within:bg-gray-100/60 group-focus-within:text-gray-900 group-hover:bg-gray-100/60 group-hover:text-gray-900 focus:outline-hidden dark:text-gray-400 dark:group-focus-within:bg-gray-800/50 dark:group-focus-within:text-white dark:group-hover:bg-gray-800/50 dark:group-hover:text-white;
+    @apply rounded-lg p-2 text-gray-500 transition-colors duration-200 group-focus-within:bg-gray-100/60 group-focus-within:text-gray-900 group-hover:bg-gray-100/60 group-hover:text-gray-900 focus:outline-hidden dark:text-gray-400 dark:group-focus-within:bg-gray-800/50 dark:group-focus-within:text-white dark:group-hover:bg-gray-800/50 dark:group-hover:text-white;
   }
 
   /* Left divider between buttons of a segmented control (apply to every segment except the first) */
   .segmented-divider {
     @apply border-l border-white/30 dark:border-white/10;
-  }
-
-  /*
-   * Primary CTA buttons (Submit/Start Quiz/Retry/active filter/active page):
-   * a tinted translucent surface, kept far more opaque than
-   * `.glass-interactive`'s resting state so it stays the clearest,
-   * highest-contrast action on the page.
-   */
-  .glass-button-primary {
-    @apply border border-transparent bg-primary-600/90 text-white shadow-md transition-colors duration-200 hover:bg-primary-700/90 focus-visible:ring-2 focus-visible:ring-primary-400/60 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:bg-primary-500/60 dark:shadow-lg dark:hover:bg-primary-500/75;
-  }
-
-  /* Same treatment as `.glass-button-primary`, tinted green for success/fetch-style CTAs */
-  .glass-button-success {
-    @apply border border-transparent bg-green-700/90 text-white shadow-md transition-colors duration-200 hover:bg-green-800/90 focus-visible:ring-2 focus-visible:ring-green-400/60 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:bg-green-600/60 dark:shadow-lg dark:hover:bg-green-600/75;
   }
 
   /*
@@ -518,36 +514,119 @@ body {
     @apply border border-red-200 bg-red-50/70 shadow-xs dark:border-red-700 dark:bg-red-900/40;
   }
 
-  /* Same treatment as `.glass-button-primary`, tinted red for destructive confirmations */
-  .glass-button-danger {
-    @apply border border-transparent bg-red-600/90 text-white shadow-md transition-colors duration-200 hover:bg-red-700/90 focus-visible:ring-2 focus-visible:ring-red-400/60 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:bg-red-600/60 dark:shadow-lg dark:hover:bg-red-600/75;
+  /*
+   * Keyboard focus ring shared by every `.focus-ring*` class and every
+   * `.glass-button-*`. Deliberately no `ring-offset-*` (it paints a white gap)
+   * and `focus-visible` rather than `focus` (so mouse clicks show nothing).
+   * Add Tailwind's `focus-visible:ring-inset` where a parent has
+   * `overflow-hidden`. The tone only decides `--focus-ring-rgb`.
+   */
+  .focus-ring,
+  .focus-ring-danger,
+  .focus-ring-success,
+  .focus-ring-warning,
+  .glass-button-primary,
+  .glass-button-success,
+  .glass-button-danger,
+  .glass-button-warning {
+    @apply focus-visible:ring-2 focus-visible:outline-hidden;
+
+    &:focus-visible {
+      --tw-ring-color: rgb(var(--focus-ring-rgb) / 0.6);
+    }
   }
 
-  /* Same treatment as `.glass-button-primary`, tinted yellow for cautionary confirmations */
+  .focus-ring,
+  .glass-button-primary {
+    --focus-ring-rgb: 96 165 250;
+  }
+
+  .focus-ring-danger,
+  .glass-button-danger {
+    --focus-ring-rgb: 248 113 113;
+  }
+
+  .focus-ring-success,
+  .glass-button-success {
+    --focus-ring-rgb: 74 222 128;
+  }
+
+  .focus-ring-warning,
   .glass-button-warning {
-    @apply border border-transparent bg-yellow-700/90 text-white shadow-md transition-colors duration-200 hover:bg-yellow-800/90 focus-visible:ring-2 focus-visible:ring-yellow-400/60 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:bg-yellow-600/60 dark:shadow-lg dark:hover:bg-yellow-600/75;
+    --focus-ring-rgb: 234 179 8;
   }
 
   /*
-   * Keyboard-only focus ring for buttons and links that have no glass class of
-   * their own. Deliberately no `ring-offset-*` (it paints a white gap) and
-   * `focus-visible` rather than `focus` (so mouse clicks show nothing). Add
-   * Tailwind's `focus-visible:ring-inset` where a parent has `overflow-hidden`.
+   * CTA buttons (Submit / Start quiz / Retry / active filter / active page):
+   * a tinted translucent surface, kept far more opaque than
+   * `.glass-interactive`'s resting state so it stays the clearest,
+   * highest-contrast action on the page. The tone classes below only supply
+   * the fill channels; the fill alpha and the shadow come from here, so the
+   * four tones cannot drift apart.
    */
-  .focus-ring {
-    @apply focus-visible:ring-2 focus-visible:ring-primary-400/60 focus-visible:outline-hidden;
+  .glass-button-primary,
+  .glass-button-success,
+  .glass-button-danger,
+  .glass-button-warning {
+    --btn-alpha: 0.9;
+    --btn-alpha-hover: 0.9;
+    @apply border border-transparent text-white shadow-sm transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 dark:shadow-md;
+    background-color: rgb(var(--btn-rgb) / var(--btn-alpha));
+
+    &:hover {
+      background-color: rgb(var(--btn-rgb-hover) / var(--btn-alpha-hover));
+    }
   }
 
-  .focus-ring-danger {
-    @apply focus-visible:ring-2 focus-visible:ring-red-400/60 focus-visible:outline-hidden;
+  .dark .glass-button-primary,
+  .dark .glass-button-success,
+  .dark .glass-button-danger,
+  .dark .glass-button-warning {
+    --btn-alpha: 0.6;
+    --btn-alpha-hover: 0.75;
   }
 
-  .focus-ring-success {
-    @apply focus-visible:ring-2 focus-visible:ring-green-400/60 focus-visible:outline-hidden;
+  .glass-button-primary {
+    --btn-rgb: 37 99 235;
+    --btn-rgb-hover: 29 78 216;
   }
 
-  .focus-ring-warning {
-    @apply focus-visible:ring-2 focus-visible:ring-yellow-500/60 focus-visible:outline-hidden;
+  .dark .glass-button-primary {
+    --btn-rgb: 59 130 246;
+    --btn-rgb-hover: 59 130 246;
+  }
+
+  /* Tinted green for success / fetch-style CTAs */
+  .glass-button-success {
+    --btn-rgb: 21 128 61;
+    --btn-rgb-hover: 22 101 52;
+  }
+
+  .dark .glass-button-success {
+    --btn-rgb: 22 163 74;
+    --btn-rgb-hover: 22 163 74;
+  }
+
+  /* Tinted red for destructive confirmations */
+  .glass-button-danger {
+    --btn-rgb: 220 38 38;
+    --btn-rgb-hover: 185 28 28;
+  }
+
+  .dark .glass-button-danger {
+    --btn-rgb: 220 38 38;
+    --btn-rgb-hover: 220 38 38;
+  }
+
+  /* Tinted yellow for cautionary confirmations */
+  .glass-button-warning {
+    --btn-rgb: 161 98 7;
+    --btn-rgb-hover: 133 77 14;
+  }
+
+  .dark .glass-button-warning {
+    --btn-rgb: 202 138 4;
+    --btn-rgb-hover: 202 138 4;
   }
 
   /*
@@ -644,7 +723,7 @@ body {
    * blending into its container, mirroring the `.glass-panel-card` rule.
    */
   .glass-input {
-    @apply rounded-md border border-white/70 bg-gray-100/70 text-gray-900 placeholder-gray-500 shadow-xs transition-colors focus:border-primary-400/70 focus:ring-2 focus:ring-primary-400/30 focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-gray-900/50 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-400/50 dark:focus:ring-primary-400/20;
+    @apply rounded-lg border border-white/70 bg-gray-100/70 text-gray-900 placeholder-gray-500 shadow-xs transition-colors focus:border-primary-400/70 focus:ring-2 focus:ring-primary-400/30 focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-gray-900/50 dark:text-white dark:placeholder-gray-400 dark:focus:border-primary-400/50 dark:focus:ring-primary-400/20;
     /* Without this, native controls (date/time picker icon, selected-segment
        highlight) keep rendering in light-scheme colors even inside a dark
        glass field, which reads as a mismatched opaque widget rather than

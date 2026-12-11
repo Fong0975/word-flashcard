@@ -34,7 +34,7 @@ export const DictionaryLookup: React.FC<DictionaryLookupProps> = ({
   }
 
   return (
-    <div className='glass-tint-green mb-4 overflow-hidden rounded-lg'>
+    <div className='glass-tint-green mb-4 overflow-hidden rounded-xl'>
       <DictionaryLookupHeader
         isLoadingDictionary={isLoadingDictionary}
         isCollapsed={isCollapsed}
@@ -48,14 +48,14 @@ export const DictionaryLookup: React.FC<DictionaryLookupProps> = ({
           <div className='max-h-[45vh] space-y-4 overflow-y-auto p-4'>
             {/* Error Display */}
             {dictionaryError && (
-              <div className='rounded-md bg-red-100 p-3 text-sm text-red-700 dark:bg-red-900 dark:text-red-300'>
+              <div className='rounded-lg bg-red-100 p-3 text-sm text-red-700 dark:bg-red-900 dark:text-red-300'>
                 {dictionaryError}
               </div>
             )}
 
             {/* Empty State */}
             {!dictionaryError && !dictionaryData && (
-              <div className='rounded-md p-3 text-sm text-gray-700 dark:text-gray-300'>
+              <div className='rounded-lg p-3 text-sm text-gray-700 dark:text-gray-300'>
                 No dictionary data available.
               </div>
             )}

@@ -22,13 +22,13 @@ export const QuizErrorScreen: React.FC<QuizErrorScreenProps> = ({
     <div className='flex justify-center gap-3'>
       <button
         onClick={onRetry}
-        className='glass-button-primary rounded-md px-6 py-2 text-sm font-medium'
+        className='glass-button-primary rounded-lg px-6 py-2 text-sm font-medium'
       >
         Try Again
       </button>
       <button
         onClick={onBackToHome}
-        className='glass-panel glass-hover-fill focus-ring rounded-md px-6 py-2 text-sm font-medium text-gray-700 transition-colors dark:text-gray-300'
+        className='glass-panel glass-hover-fill focus-ring rounded-lg px-6 py-2 text-sm font-medium text-gray-700 transition-colors dark:text-gray-300'
       >
         Back to Home
       </button>

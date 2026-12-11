@@ -57,7 +57,7 @@ const SummaryStat: React.FC<SummaryStatProps> = ({
   dotClassName,
 }) => (
   <span
-    className={`glass-panel-card flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 ${colorClassName}`}
+    className={`glass-panel-card flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 ${colorClassName}`}
     title={`${label}: ${count} ${count === 1 ? 'word' : 'words'}`}
   >
     {arrow ? (
@@ -191,7 +191,7 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
       </div>
 
       {/* Summary */}
-      <div className='glass-panel mt-4 mb-8 grid grid-cols-1 gap-4 rounded-xl p-8'>
+      <div className='glass-panel mt-4 mb-8 grid grid-cols-1 gap-4 rounded-2xl p-8'>
         <QuizScoreHero
           percentage={improvementRate}
           tone={getImprovementTone(improvementRate)}
@@ -217,7 +217,7 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
       </div>
 
       {/* Results List */}
-      <div className='glass-panel mb-8 rounded-lg'>
+      <div className='glass-panel mb-8 rounded-2xl'>
         <div className='border-b border-gray-200 px-6 py-4 dark:border-gray-700'>
           <h2 className='text-lg font-semibold text-gray-900 dark:text-white'>
             Quiz Results ({totalQuestions} words)

@@ -105,7 +105,7 @@ export const QuestionDetailPage: React.FC = () => {
             <button
               type='button'
               onClick={() => navigate('/?tab=questions')}
-              className='glass-button-primary mt-4 rounded-md px-6 py-2 text-sm font-medium'
+              className='glass-button-primary mt-4 rounded-lg px-6 py-2 text-sm font-medium'
             >
               Back to Home
             </button>

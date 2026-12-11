@@ -18,12 +18,12 @@ interface SegmentedToggleProps<T extends string> {
 const getSegmentShapeClass = (index: number, count: number): string => {
   const classes: string[] = [];
   if (index === 0) {
-    classes.push('rounded-l-md');
+    classes.push('rounded-l-lg');
   } else {
     classes.push('segmented-divider');
   }
   if (index === count - 1) {
-    classes.push('rounded-r-md');
+    classes.push('rounded-r-lg');
   }
   return classes.join(' ');
 };
@@ -39,7 +39,7 @@ export const SegmentedToggle = <T extends string>({
   className = '',
 }: SegmentedToggleProps<T>): React.ReactElement => (
   <div className={`flex justify-center ${className}`.trim()}>
-    <div className='glass-panel flex overflow-hidden rounded-md text-sm'>
+    <div className='glass-panel flex overflow-hidden rounded-lg text-sm'>
       {options.map((option, index) => (
         <button
           key={option.value}

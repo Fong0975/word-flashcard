@@ -22,7 +22,7 @@ export const FamiliaritySelectionList: React.FC<
       {FAMILIARITY_OPTIONS.map(option => (
         <label
           key={option.value}
-          className={`flex cursor-pointer items-center rounded-lg border p-3 transition-colors ${
+          className={`flex cursor-pointer items-center rounded-xl border p-3 transition-colors ${
             selectedFamiliarity.includes(option.value)
               ? option.bgColor + ' border-current'
               : 'border-gray-200 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800'

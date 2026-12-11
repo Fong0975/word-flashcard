@@ -80,7 +80,7 @@ export const Modal: React.FC<ModalProps> = ({
       {/* Modal container */}
       <div className='flex min-h-full items-center justify-center p-4'>
         <div
-          className={`glass-panel-strong relative w-full ${maxWidthClasses[maxWidth]} transform rounded-lg shadow-glass-raised transition-all duration-200 ease-in-out ${className} `}
+          className={`glass-panel-strong relative w-full ${maxWidthClasses[maxWidth]} transform rounded-2xl shadow-glass-raised transition-all duration-200 ease-in-out ${className} `}
           onClick={e => e.stopPropagation()}
         >
           {/* Header */}
@@ -91,7 +91,7 @@ export const Modal: React.FC<ModalProps> = ({
               </h3>
               <button
                 onClick={onClose}
-                className='focus-ring rounded-md text-gray-500 transition-colors hover:text-gray-700 focus-visible:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 dark:focus-visible:text-gray-200'
+                className='focus-ring rounded-lg text-gray-500 transition-colors hover:text-gray-700 focus-visible:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 dark:focus-visible:text-gray-200'
                 aria-label='Close modal'
               >
                 <svg
@@ -118,7 +118,7 @@ export const Modal: React.FC<ModalProps> = ({
           {!title && (
             <button
               onClick={onClose}
-              className='focus-ring absolute top-4 right-4 rounded-md text-gray-500 transition-colors hover:text-gray-700 focus-visible:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 dark:focus-visible:text-gray-200'
+              className='focus-ring absolute top-4 right-4 rounded-lg text-gray-500 transition-colors hover:text-gray-700 focus-visible:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 dark:focus-visible:text-gray-200'
               aria-label='Close modal'
             >
               <svg

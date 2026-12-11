@@ -81,7 +81,7 @@ function HomePage() {
         </div>
 
         {/* Tab Navigation and Content */}
-        <div className='glass-panel overflow-hidden rounded-lg'>
+        <div className='glass-panel overflow-hidden rounded-2xl'>
           <TabNavigation currentTab={currentTab} onTabChange={switchTab} />
           <TabContent currentTab={currentTab} />
         </div>

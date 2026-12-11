@@ -24,12 +24,12 @@ const SR_LABELS: Record<NavButtonType, string> = {
 };
 
 const DESKTOP_ROUNDED_CLASS: Partial<Record<NavButtonType, string>> = {
-  first: 'rounded-l-md',
-  last: 'rounded-r-md',
+  first: 'rounded-l-lg',
+  last: 'rounded-r-lg',
 };
 
 const mobileBaseClass = `
-  px-3 py-2 text-sm font-medium rounded-md
+  px-3 py-2 text-sm font-medium rounded-lg
   focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:border-transparent
   w-full mx-1 relative inline-flex items-center justify-center
 `;

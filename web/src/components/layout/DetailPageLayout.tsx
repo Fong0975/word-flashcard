@@ -53,7 +53,7 @@ export const DetailPageLayout: React.FC<DetailPageLayoutProps> = ({
           <button
             type='button'
             onClick={onBack}
-            className='glass-interactive mb-3 flex shrink-0 items-center space-x-2 self-start rounded-md p-2 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
+            className='glass-interactive mb-3 flex shrink-0 items-center space-x-2 self-start rounded-lg p-2 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
             aria-label='Go back'
           >
             <svg
@@ -75,7 +75,7 @@ export const DetailPageLayout: React.FC<DetailPageLayoutProps> = ({
           {/* Content card */}
           <div
             data-testid='detail-page-card'
-            className={`glass-panel flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg${
+            className={`glass-panel flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl${
               cardClassName ? ` ${cardClassName}` : ''
             }`}
           >

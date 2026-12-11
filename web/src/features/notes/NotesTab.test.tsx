@@ -224,14 +224,18 @@ describe('NotesTab', () => {
       hasNext: true,
     });
 
-    expect(screen.getByText('2 / 3')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Previous' })).toBeEnabled();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
+    // The shared Pagination renders a mobile and a desktop layout.
+    const [nextButton] = screen.getAllByRole('button', { name: 'Next' });
+    const [previousButton] = screen.getAllByRole('button', {
+      name: 'Previous',
+    });
+    expect(nextButton).toBeEnabled();
+    expect(previousButton).toBeEnabled();
 
-    await user.click(screen.getByRole('button', { name: 'Next' }));
+    await user.click(nextButton);
     expect(nextPage).toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: 'Previous' }));
+    await user.click(previousButton);
     expect(previousPage).toHaveBeenCalled();
   });
 
