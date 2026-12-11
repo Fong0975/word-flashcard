@@ -5,6 +5,7 @@ import { QuizLoadingScreen } from '../../shared/components/QuizLoadingScreen';
 import { ReminderNoteInput } from '../../shared/components/ReminderNoteInput';
 import { NextActionProps } from '../../shared/components/QuizFooterActionButton';
 import { FormErrorMessage } from '../../../components/ui/FormErrorMessage';
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
 import { apiService } from '../../../lib/api';
 import { getApiErrorMessage } from '../../../lib/apiErrorMessage';
 
@@ -232,7 +233,7 @@ export const QuestionQuiz: React.FC<QuestionQuizProps> = ({
   if (error) {
     return (
       <div className='mx-auto max-w-2xl py-12 text-center'>
-        <div className='mb-4 text-6xl text-red-500 dark:text-red-400'>⚠️</div>
+        <StatusIcon name='warning' tone='warning' className='mb-4' />
         <h3 className='mb-2 text-xl font-semibold text-gray-900 dark:text-white'>
           Quiz Error
         </h3>

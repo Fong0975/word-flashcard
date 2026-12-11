@@ -266,14 +266,14 @@ export const NotesTab: React.FC = () => {
         {!notesHook.loading && orderedNotes.length === 0 ? (
           isSearching ? (
             <EmptyState
-              icon='🔍'
+              icon='search'
               title='No notes found'
               description={`No notes match "${notesHook.searchTerm}". Try a different search term.`}
               onRefresh={() => notesHook.setSearchTerm('')}
             />
           ) : (
             <EmptyState
-              icon='📒'
+              icon='notes'
               title='No notes yet'
               description='Click "Add" to create your first note card.'
               onRefresh={notesHook.refresh}

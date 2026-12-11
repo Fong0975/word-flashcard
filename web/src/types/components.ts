@@ -7,6 +7,8 @@
 
 import { ReactNode, CSSProperties } from 'react';
 
+import type { IconName } from '../components/ui/icons/iconPaths';
+
 import {
   BaseEntity,
   ModalSize,
@@ -110,7 +112,7 @@ export interface EntityReviewConfig {
  * Empty state configuration
  */
 export interface EmptyStateConfig {
-  readonly icon: string;
+  readonly icon: IconName;
   readonly title: string;
   readonly description: string;
   readonly action?: EmptyStateAction;

@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
+
 interface QuizErrorScreenProps {
   error: string;
   onRetry: () => void;
@@ -12,7 +14,7 @@ export const QuizErrorScreen: React.FC<QuizErrorScreenProps> = ({
   onBackToHome,
 }) => (
   <div className='flex flex-1 flex-col items-center justify-center text-center'>
-    <div className='mb-4 text-6xl'>❌</div>
+    <StatusIcon name='failure' tone='error' className='mb-4' />
     <h3 className='mb-2 text-xl font-semibold text-gray-900 dark:text-white'>
       Error
     </h3>

@@ -2,6 +2,7 @@ import React from 'react';
 
 import { WordQuizResult } from '../../../types/api';
 import { FamiliarityLevel } from '../../../types/base';
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
 import { QuizScoreHero } from '../../shared/components/QuizScoreHero';
 import {
   FAMILIARITY_LABELS,
@@ -177,7 +178,7 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
     <div className='mx-auto max-w-4xl pt-8'>
       {/* Header */}
       <div className='mb-8 text-center'>
-        <div className='mb-4 text-6xl'>🎉</div>
+        <StatusIcon name='success' tone='success' className='mb-4' />
         <h1 className='mb-2 text-xl font-bold text-gray-900 lg:text-3xl dark:text-white'>
           Quiz Complete!
         </h1>

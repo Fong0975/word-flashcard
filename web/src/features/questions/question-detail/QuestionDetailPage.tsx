@@ -7,6 +7,7 @@ import { DetailPageLayout } from '../../../components/layout';
 import { QuestionFormModal } from '../question-form/QuestionFormModal';
 import { ConfirmationDialog } from '../../../components/ui/ConfirmationDialog';
 import { ToastContainer } from '../../../components/ui';
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
 import { useToast } from '../../../hooks/ui/useToast';
 import { useAsyncResource } from '../../../hooks/useAsyncResource';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle';
@@ -97,7 +98,7 @@ export const QuestionDetailPage: React.FC = () => {
         onBack={() => navigate('/?tab=questions')}
         body={
           <div className='flex flex-1 flex-col items-center justify-center'>
-            <div className='mb-4 text-6xl'>😕</div>
+            <StatusIcon name='error' tone='error' className='mb-4' />
             <h3 className='mb-2 text-xl font-semibold text-gray-900 dark:text-white'>
               {fetchError || 'Question not found'}
             </h3>

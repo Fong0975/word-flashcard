@@ -304,24 +304,35 @@ Reuse these before building new UI (`web/src/components/ui`, `web/src/components
 | Primary action | `.glass-button-primary` + `rounded-md px-4 py-2 text-sm font-medium` |
 | Secondary action | `.glass-interactive .glass-border-subtle` + `rounded-md px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300` |
 | Form field | `.glass-input` (add width, padding, rounding per use), `.glass-checkbox`, `.glass-radio`, `.glass-switch` |
-| Feedback | `Toast`/`ToastContainer`, `ErrorMessage`, `EmptyState`, `LoadingSpinner` |
+| Feedback | `Toast`/`ToastContainer`, `ErrorMessage`, `EmptyState`, `StatusIcon` (`ui/icons`), `LoadingSpinner` |
 | Pagination | `Pagination` (segmented on desktop with `border-gray-300`/`gray-600`, standalone `.glass-interactive` on mobile) |
 | Segmented control | `SegmentedToggle` (`.glass-panel` group; selected segment `.glass-button-primary`, others `.glass-interactive`, `.segmented-divider` between segments). Used for the Stats modal tabs and the question history chart switch |
 | Charts | `chartGlassStyles` constants (`GLASS_TOOLTIP_*`, `CHART_TEXT_CLASSNAME`, `GLASS_BAR_*`, `PRACTICE_COUNT_BAR_COLOR`, `CHART_AXIS_TICK_MARGIN` / `CHART_X_AXIS_HEIGHT` for line charts without axis lines, `CHART_DOT_RADIUS` / `CHART_ACTIVE_DOT_RADIUS`); `GlassDot` (always-visible line chart point with the bar edge stroke); `GlassTooltipContent` (frosted-dark tooltip body with series swatches, for multi-series charts such as the Stats modal trend tabs); `renderHaloLine` (trend line outlined by a halo line hidden from legend and tooltip, used by the Stats modal trend tabs); `PracticeCountBarChart` (practice count distribution bars with heading and caption, shared by the word and question Stats modals) |
 
 ### Icons
 
-Two icon styles are used on purpose, each for its own job. No icon library is installed; do not add one unless explicitly asked.
+All icons are inline outline SVG (`stroke='currentColor'`, `strokeWidth` 1.5, `aria-hidden='true'`), so they follow the text color and the light / dark theme. No icon library is installed; do not add one unless explicitly asked.
 
-| Use | Style | Why |
-| --- | --- | --- |
-| Controls and status (Header, Toast, dialogs, menus, buttons, tab labels) | Inline SVG, outline style, `stroke='currentColor'`, `aria-hidden='true'` | Follows the text color and the light / dark theme |
-| Empty states, error / result screens (📝 📚 🧠 🔍 😕 🎉 ❌ ⚠️) | Emoji | Conveys tone at a glance with zero dependencies; the platform-specific look is accepted |
+Shared icon files live in `web/src/components/ui/icons/`:
+
+| File | Role |
+| --- | --- |
+| `iconPaths.ts` | `ICON_PATHS` (24×24 path data by name) and the `IconName` type. Add a new icon here, not inline |
+| `StatusIcon.tsx` | Illustration for empty, error and result screens: a `h-8 w-8` icon centered in a `h-16 w-16` round `.glass-panel-card` chip. Props: `name`, `tone` (`neutral` / `error` / `warning` / `success`), `className` (spacing, e.g. `mb-4`) |
+
+Usage:
+
+| Use | Component |
+| --- | --- |
+| Empty states | `EmptyState` `icon` prop takes an `IconName` (default `empty`); `EmptyStateConfig.icon` is typed the same |
+| Error screens | `StatusIcon` with `tone='error'` (`error`, `failure`) or `tone='warning'` (`warning`) |
+| Quiz results | `StatusIcon`: `success` (green tone) at the high score band, `progress` at medium, `study` below it (neutral tone) |
+| Tab labels | `TabNavigation` reads `ICON_PATHS.words` / `questions` / `notes`, drawn `h-4 w-4` from `sm` up |
 
 Rules:
 
-- Emoji are decorative, never the only carrier of meaning. Keep a text label or message next to them (tab label, empty-state title).
-- Use emoji for empty-state / result / error illustration (`text-6xl`) only; use inline SVG for anything that must recolor with the theme. Tab labels (`TabNavigation`) use a `h-4 w-4` outline SVG (`strokeWidth` 1.5) shown from `sm` up.
+- Icons are decorative, never the only carrier of meaning. Keep a title or message next to them.
+- Do not use emoji as illustrations. The only emoji left are the accent flags on the pronunciation buttons (they identify the accent).
 - Status marks inside text (`✓ Correct`, `✗ Incorrect`) stay plain text glyphs and are colored through the surrounding text color classes.
 
 Extraction rule: if the same glass utility combination appears more than twice, promote it to a shared component, `@layer components` class or Tailwind token.

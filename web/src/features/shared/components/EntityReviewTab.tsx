@@ -105,7 +105,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
   } = entityListHook;
 
   const defaultEmptyState = {
-    icon: '📝',
+    icon: 'empty' as const,
     title: `No ${config.entityNamePlural.toLowerCase()} found`,
     description: `Get started by adding your first ${config.entityName.toLowerCase()}.`,
   };
@@ -229,7 +229,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
       {/* Empty State - No search results */}
       {!loading && entities.length === 0 && searchTerm && (
         <EmptyState
-          icon='🔍'
+          icon='search'
           title={`No ${config.entityNamePlural.toLowerCase()} found`}
           description={`No ${config.entityNamePlural.toLowerCase()} match "${searchTerm}". Try a different search term.`}
           onRefresh={refresh}

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { QuestionQuizResult } from '../../../types/api';
+import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
 import { QuizScoreHero } from '../../shared/components/QuizScoreHero';
 import {
   ACCURACY_THRESHOLDS,
@@ -60,13 +61,21 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
     <div className='mx-auto max-w-4xl pt-8'>
       {/* Header */}
       <div className='mb-8 text-center'>
-        <div className='mb-4 text-6xl'>
-          {accuracyPercentage >= ACCURACY_THRESHOLDS.HIGH
-            ? '🎉'
-            : accuracyPercentage >= ACCURACY_THRESHOLDS.MEDIUM
-              ? '👍'
-              : '📚'}
-        </div>
+        <StatusIcon
+          name={
+            accuracyPercentage >= ACCURACY_THRESHOLDS.HIGH
+              ? 'success'
+              : accuracyPercentage >= ACCURACY_THRESHOLDS.MEDIUM
+                ? 'progress'
+                : 'study'
+          }
+          tone={
+            accuracyPercentage >= ACCURACY_THRESHOLDS.HIGH
+              ? 'success'
+              : 'neutral'
+          }
+          className='mb-4'
+        />
         <h1 className='mb-2 text-xl font-bold text-gray-900 lg:text-3xl dark:text-white'>
           Quiz Complete!
         </h1>

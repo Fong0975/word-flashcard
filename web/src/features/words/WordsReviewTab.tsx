@@ -238,7 +238,7 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
           enableQuiz: true,
           searchPlaceholder: 'Search words...',
           emptyStateConfig: {
-            icon: '📚',
+            icon: 'words',
             title: 'No words found',
             description:
               'It looks like there are no words in your collection yet. Get started by adding your first word.',
