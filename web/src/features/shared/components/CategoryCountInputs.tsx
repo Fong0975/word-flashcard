@@ -46,7 +46,7 @@ export const CategoryCountInputs: React.FC<CategoryCountInputsProps> = ({
             max={maxCount}
             value={categoryInputs[level]}
             onChange={e => onChange(level, e.target.value)}
-            className='glass-input w-20 px-2 py-2 text-center text-sm'
+            className='glass-input w-20 [appearance:textfield] px-2 py-2 text-center text-sm [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
           />
         </div>
       ))}
@@ -56,7 +56,7 @@ export const CategoryCountInputs: React.FC<CategoryCountInputsProps> = ({
       <span className='flex-1 text-sm font-medium text-gray-700 dark:text-gray-300'>
         Total
       </span>
-      <div className='w-20 text-center text-sm font-semibold text-gray-900 dark:text-white'>
+      <div className='w-20 text-center text-sm font-semibold text-gray-900 tabular-nums dark:text-white'>
         {Object.values(categoryCounts).reduce((a, b) => a + b, 0)}
       </div>
     </div>

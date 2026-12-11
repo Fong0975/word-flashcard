@@ -225,7 +225,7 @@ export const DataManagementMenu: React.FC = () => {
                 {isExporting ? 'Exporting…' : 'Export'}
               </button>
             </div>
-            <div className='border-t border-gray-100 py-1 dark:border-gray-700'>
+            <div className='border-t border-gray-100 pt-1 pb-2 dark:border-gray-700'>
               <span className='text-supporting block px-4 py-1 text-xs font-semibold'>
                 System
               </span>
