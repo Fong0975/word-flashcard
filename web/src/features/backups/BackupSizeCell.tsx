@@ -69,7 +69,7 @@ export const BackupSizeCell: React.FC<{ backup: BackupFile }> = ({
     >
       <svg
         viewBox='0 0 20 20'
-        className='h-[18px] w-[18px] shrink-0'
+        className='h-5 w-5 shrink-0'
         fill='currentColor'
         aria-hidden='true'
       >

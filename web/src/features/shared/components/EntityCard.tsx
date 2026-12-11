@@ -111,7 +111,7 @@ export const EntityCard = <T extends BaseEntity>({
     if (config.sequenceStyle === 'detailed') {
       // Question card style - with "No." label
       return (
-        <div className='mr-2 w-12 shrink-0 border-r border-gray-100 pt-1 dark:border-gray-700'>
+        <div className='mr-3 w-12 shrink-0 border-r border-gray-100 pt-1 dark:border-gray-700'>
           <div className='flex flex-col items-center justify-center'>
             <span className='text-xs font-bold tracking-tighter text-primary-700 uppercase dark:text-primary-400'>
               No.
@@ -126,7 +126,7 @@ export const EntityCard = <T extends BaseEntity>({
 
     // Simple style - just number
     return (
-      <div className='mr-3 flex w-10 shrink-0 items-center justify-center'>
+      <div className='mr-3 flex w-12 shrink-0 items-center justify-center'>
         <span className='text-supporting text-sm font-medium tabular-nums transition-colors group-hover:text-primary-500'>
           {index}
         </span>

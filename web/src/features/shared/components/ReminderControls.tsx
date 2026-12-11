@@ -38,7 +38,7 @@ export const ReminderControls: React.FC<ReminderControlsProps> = ({
       disabled={!enabled || disabled}
       placeholder='Enter reminder note...'
       maxLength={100}
-      className='glass-input w-full px-3 py-1.5'
+      className='glass-input w-full px-3 py-2'
     />
   </div>
 );

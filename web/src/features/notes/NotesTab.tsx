@@ -310,7 +310,7 @@ export const NotesTab: React.FC = () => {
               type='button'
               onClick={notesHook.previousPage}
               disabled={!notesHook.hasPrevious}
-              className='focus-ring rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'
+              className='focus-ring rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'
             >
               Previous
             </button>
@@ -321,7 +321,7 @@ export const NotesTab: React.FC = () => {
               type='button'
               onClick={notesHook.nextPage}
               disabled={!notesHook.hasNext}
-              className='focus-ring rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'
+              className='focus-ring rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700'
             >
               Next
             </button>

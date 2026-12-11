@@ -46,7 +46,7 @@ export const CategoryCountInputs: React.FC<CategoryCountInputsProps> = ({
             max={maxCount}
             value={categoryInputs[level]}
             onChange={e => onChange(level, e.target.value)}
-            className='glass-input w-20 px-2 py-1.5 text-center text-sm'
+            className='glass-input w-20 px-2 py-2 text-center text-sm'
           />
         </div>
       ))}
