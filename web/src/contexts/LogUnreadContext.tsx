@@ -1,12 +1,6 @@
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import React, { createContext, useCallback, useContext, useMemo } from 'react';
 
+import { useAsyncResource } from '../hooks/useAsyncResource';
 import { apiService } from '../lib/api';
 
 /**
@@ -40,37 +34,24 @@ const LogUnreadContext = createContext<LogUnreadContextValue>({
 export const LogUnreadProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [unreadCount, setUnreadCount] = useState(0);
-
-  const refresh = useCallback(async (): Promise<void> => {
-    try {
-      const { count } = await apiService.getUnreadLogsCount();
-      setUnreadCount(count);
-    } catch (error) {
-      // Non-critical: the indicator just keeps its last known value rather
-      // than surfacing an error for something nobody explicitly asked for.
-      // eslint-disable-next-line no-console
-      console.error('Failed to fetch unread log count:', error);
-    }
-  }, []);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- initial fetch on mount; setState runs after the awaited request
-    refresh();
-
-    const timer = setInterval(refresh, POLL_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, [refresh]);
+  // Non-critical: a failed poll keeps the last known count rather than
+  // surfacing an error for something nobody explicitly asked for.
+  const { data, setData } = useAsyncResource({
+    fetcher: () => apiService.getUnreadLogsCount(),
+    errorMessage: 'Failed to fetch unread log count.',
+    pollIntervalMs: POLL_INTERVAL_MS,
+  });
+  const unreadCount = data?.count ?? 0;
 
   const markRead = useCallback(async (): Promise<void> => {
     try {
       await apiService.markLogsRead();
-      setUnreadCount(0);
+      setData(previous => previous && { ...previous, count: 0 });
     } catch (error) {
       // eslint-disable-next-line no-console
       console.error('Failed to mark logs as read:', error);
     }
-  }, []);
+  }, [setData]);
 
   const value = useMemo(
     () => ({ unreadCount, markRead }),

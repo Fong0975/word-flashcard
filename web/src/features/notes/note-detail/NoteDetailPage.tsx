@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
 import { Note } from '../../../types/api';
@@ -13,6 +13,7 @@ import { useToast } from '../../../hooks/ui/useToast';
 import { useDeleteConfirmation } from '../../../hooks/ui/useDeleteConfirmation';
 import { useUnsavedChangesGuard } from '../../../hooks/ui/useUnsavedChangesGuard';
 import { useTemplateButtons } from '../../../hooks/shared';
+import { useAsyncResource } from '../../../hooks/useAsyncResource';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle';
 import {
   MAX_SHORT_DETAIL_WIDTH,
@@ -24,9 +25,17 @@ export const NoteDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  const [note, setNote] = useState<Note | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [fetchError, setFetchError] = useState<string | null>(null);
+  const {
+    data: note,
+    isLoading,
+    error: fetchError,
+    setData: setNote,
+  } = useAsyncResource<Note>({
+    enabled: Boolean(id),
+    requestKey: id,
+    fetcher: () => apiService.getNote(Number(id)),
+    errorMessage: 'Failed to load note.',
+  });
 
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState('');
@@ -38,28 +47,6 @@ export const NoteDetailPage: React.FC = () => {
   const { templateButtonsConfig } = useTemplateButtons({
     configFileName: 'noteContentButtonsConfig.json',
   });
-
-  const fetchNote = useCallback(async () => {
-    if (!id) {
-      return;
-    }
-
-    try {
-      setIsLoading(true);
-      setFetchError(null);
-      const fetched = await apiService.getNote(Number(id));
-      setNote(fetched);
-    } catch (error) {
-      setFetchError(getApiErrorMessage(error, 'Failed to load note.'));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount/id change; loading flag is part of the request lifecycle
-    fetchNote();
-  }, [fetchNote]);
 
   const titleDetail = isLoading
     ? undefined

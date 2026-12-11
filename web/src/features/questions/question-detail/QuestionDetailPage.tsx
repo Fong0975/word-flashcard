@@ -1,14 +1,14 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 
 import { apiService } from '../../../lib/api';
-import { getApiErrorMessage } from '../../../lib/apiErrorMessage';
 import { Question } from '../../../types/api';
 import { DetailPageLayout } from '../../../components/layout';
 import { QuestionFormModal } from '../question-form/QuestionFormModal';
 import { ConfirmationDialog } from '../../../components/ui/ConfirmationDialog';
 import { ToastContainer } from '../../../components/ui';
 import { useToast } from '../../../hooks/ui/useToast';
+import { useAsyncResource } from '../../../hooks/useAsyncResource';
 import { useDocumentTitle } from '../../../hooks/useDocumentTitle';
 import {
   MAX_SHORT_DETAIL_WIDTH,
@@ -31,32 +31,18 @@ export const QuestionDetailPage: React.FC = () => {
   const navigate = useNavigate();
   const { toasts, showError, removeToast } = useToast();
 
-  const [question, setQuestion] = useState<Question | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [fetchError, setFetchError] = useState<string | null>(null);
+  const {
+    data: question,
+    isLoading,
+    error: fetchError,
+    setData: setQuestion,
+  } = useAsyncResource<Question>({
+    enabled: Boolean(id),
+    requestKey: id,
+    fetcher: () => apiService.getQuestion(Number(id)),
+    errorMessage: 'Failed to load question.',
+  });
   const [isAnswerExpanded, setIsAnswerExpanded] = useState(false);
-
-  const fetchQuestion = useCallback(async () => {
-    if (!id) {
-      return;
-    }
-
-    try {
-      setIsLoading(true);
-      setFetchError(null);
-      const q = await apiService.getQuestion(Number(id));
-      setQuestion(q);
-    } catch (error) {
-      setFetchError(getApiErrorMessage(error, 'Failed to load question.'));
-    } finally {
-      setIsLoading(false);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount/id change; loading flag is part of the request lifecycle
-    fetchQuestion();
-  }, [fetchQuestion]);
 
   // Applies the response directly rather than refetching, so that clearing the
   // note does not swap the whole page for the loading spinner.
@@ -65,7 +51,7 @@ export const QuestionDetailPage: React.FC = () => {
       return;
     }
     setQuestion(await apiService.updateQuestionReminder(question.id, ''));
-  }, [question]);
+  }, [question, setQuestion]);
 
   const titleDetail = isLoading
     ? undefined
