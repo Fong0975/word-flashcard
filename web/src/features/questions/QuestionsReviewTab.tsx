@@ -163,12 +163,6 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
         enableSearch: true,
         searchPlaceholder: 'Search questions and options...',
         enableQuiz: true,
-        emptyStateConfig: {
-          icon: 'questions',
-          title: 'No questions found',
-          description:
-            'This section provides review materials and random quizzes. You can practice various question types, including multiple-choice and fill-in-the-blank questions, and receive instant learning feedback.',
-        },
       }}
       actions={{
         onNew: handleNew,
@@ -183,6 +177,7 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
           onToggle={toggleFilter}
         />
       }
+      hasActiveFilters={activeFilters.length > 0}
       entityListHook={patchedQuestionsHook}
       onTotalCountClick={() => setIsStatsOpen(true)}
       renderCard={(question, index) => (

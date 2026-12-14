@@ -4,7 +4,7 @@ import { EmptyState } from './EmptyState';
 
 describe('EmptyState', () => {
   it('renders default title, description, and icon', () => {
-    render(<EmptyState onRefresh={vi.fn()} />);
+    render(<EmptyState />);
 
     expect(screen.getByText('No data found')).toBeInTheDocument();
     expect(
@@ -16,7 +16,6 @@ describe('EmptyState', () => {
   it('renders custom title, description, and icon when provided', () => {
     render(
       <EmptyState
-        onRefresh={vi.fn()}
         icon='search'
         title='No results'
         description='Try a different search term.'

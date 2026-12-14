@@ -11,6 +11,8 @@ interface StatusIconProps {
   tone?: StatusIconTone;
   /** Extra spacing utilities for this usage, e.g. `mb-4`. */
   className?: string;
+  /** Draws the icon twice as large, without the round glass chip behind it. */
+  plain?: boolean;
 }
 
 const TONE_CLASSES: Record<StatusIconTone, string> = {
@@ -22,21 +24,22 @@ const TONE_CLASSES: Record<StatusIconTone, string> = {
 
 /**
  * Illustration for empty, error and result screens: an outline icon centered
- * in a round glass chip. Decorative (`aria-hidden`); the screen's title and
- * message carry the meaning.
+ * in a round glass chip unless `plain` is set. Decorative (`aria-hidden`); the
+ * screen's title and message carry the meaning.
  */
 export const StatusIcon: React.FC<StatusIconProps> = ({
   name,
   tone = 'neutral',
   className = '',
+  plain = false,
 }) => (
   <div
     data-testid='status-icon'
     aria-hidden='true'
-    className={`glass-panel-card mx-auto flex h-16 w-16 items-center justify-center rounded-full ${TONE_CLASSES[tone]} ${className}`}
+    className={`mx-auto flex h-16 w-16 items-center justify-center ${plain ? '' : 'glass-panel-card rounded-full'} ${TONE_CLASSES[tone]} ${className}`}
   >
     <svg
-      className='h-8 w-8'
+      className={plain ? 'h-16 w-16' : 'h-8 w-8'}
       fill='none'
       viewBox='0 0 24 24'
       strokeWidth={1.5}

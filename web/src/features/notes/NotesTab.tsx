@@ -5,13 +5,13 @@ import { Note } from '../../types/api';
 import { apiService } from '../../lib/api';
 import { getApiErrorMessage } from '../../lib/apiErrorMessage';
 import { useNotes } from '../../hooks/useNotes';
-import { EmptyState } from '../../components/ui/EmptyState';
 import { ErrorMessage } from '../../components/ui/ErrorMessage';
 import { Pagination } from '../../components/ui/Pagination';
 import { ToastContainer } from '../../components/ui';
 import { useToast } from '../../hooks/ui/useToast';
 import { ReviewTabActionButtons } from '../shared/components/ReviewTabActionButtons';
 import { TotalCountLabel } from '../shared/components/TotalCountLabel';
+import { EntityEmptyState } from '../shared/components/EntityEmptyState';
 import { useRefreshAction } from '../shared/hooks/useRefreshAction';
 import { useHasLoadedOnce } from '../shared/hooks/useHasLoadedOnce';
 
@@ -265,21 +265,11 @@ export const NotesTab: React.FC = () => {
 
         {/* Note list or empty state */}
         {!notesHook.loading && orderedNotes.length === 0 ? (
-          isSearching ? (
-            <EmptyState
-              icon='search'
-              title='No notes found'
-              description={`No notes match "${notesHook.searchTerm}". Try a different search term.`}
-              onRefresh={() => notesHook.setSearchTerm('')}
-            />
-          ) : (
-            <EmptyState
-              icon='notes'
-              title='No notes yet'
-              description='Click "Add" to create your first note card.'
-              onRefresh={notesHook.refresh}
-            />
-          )
+          <EntityEmptyState
+            entityName='note'
+            entityNamePlural='notes'
+            searchTerm={notesHook.searchTerm}
+          />
         ) : (
           <div className='space-y-3'>
             {orderedNotes.map((note, index) => (

@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { ICON_PATHS } from '../../../components/ui/icons/iconPaths';
+
 interface ReviewTabActionButtonsProps {
   showQuiz: boolean;
   onQuizSetup?: () => void;
@@ -84,7 +86,7 @@ export const ReviewTabActionButtons: React.FC<ReviewTabActionButtonsProps> = ({
             strokeLinecap='round'
             strokeLinejoin='round'
             strokeWidth='2'
-            d='M12 4v16m8-8H4'
+            d={ICON_PATHS.add}
           />
         </svg>
         Add

@@ -220,7 +220,23 @@ describe('EntityReviewTab', () => {
       />,
     );
 
-    expect(screen.getByText('No words found')).toBeInTheDocument();
+    expect(screen.getByText('No words yet')).toBeInTheDocument();
+  });
+
+  it('shows a no-results message when quick filters return nothing', () => {
+    render(
+      <EntityReviewTab
+        config={buildConfig()}
+        actions={buildActions()}
+        entityListHook={buildEntityListHook({ entities: [] })}
+        renderCard={entity => <span>{entity.name}</span>}
+        hasActiveFilters
+      />,
+    );
+
+    expect(
+      screen.getByText('No words match the selected filters.'),
+    ).toBeInTheDocument();
   });
 
   it('shows a no-results message when a search returns nothing', () => {

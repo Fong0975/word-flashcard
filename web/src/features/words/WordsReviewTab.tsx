@@ -237,12 +237,6 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
           enableSearch: true,
           enableQuiz: true,
           searchPlaceholder: 'Search words...',
-          emptyStateConfig: {
-            icon: 'words',
-            title: 'No words found',
-            description:
-              'It looks like there are no words in your collection yet. Get started by adding your first word.',
-          },
         }}
         actions={{
           onNew: handleNew,
@@ -258,6 +252,7 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
             onToggle={toggleFilter}
           />
         }
+        hasActiveFilters={activeFilters.length > 0}
         entityListHook={patchedWordsHook}
         onTotalCountClick={() => setIsStatsOpen(true)}
         addFromSearch={{
