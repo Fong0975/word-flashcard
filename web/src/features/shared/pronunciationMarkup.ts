@@ -2,12 +2,21 @@ import { Accent } from './accents';
 
 /**
  * Pronunciation markup is an ordinary markdown link whose target names the
- * accent, e.g. `[schedule](#say-uk)`.
+ * accent, e.g. `[schedule](#say-uk)`. Optional `&`-separated flags after a `?`
+ * trim what is shown: `#say-uk?hide-text&hide-accent`.
  */
-const HREF_PATTERN = /^#say-(us|uk)$/;
-const MARKUP_PATTERN = /\]\(#say-(?:us|uk)\)/;
+const HREF_PATTERN = /^#say-(us|uk)(?:\?(.*))?$/;
+/** A pronunciation target as written in markdown source. */
+const TARGET_SOURCE = String.raw`\]\(#say-(?:us|uk)(?:\?[^\s()]*)?\)`;
+const MARKUP_PATTERN = new RegExp(TARGET_SOURCE);
 /** The rest of a label, up to and including the pronunciation target. */
-const LABEL_TAIL_PATTERN = /^[^[\]\n]*\]\(#say-(?:us|uk)\)/;
+const LABEL_TAIL_PATTERN = new RegExp(String.raw`^[^[\]\n]*${TARGET_SOURCE}`);
+
+export interface PronunciationMark {
+  accent: Accent;
+  hideText: boolean;
+  hideAccent: boolean;
+}
 
 interface TextTreeNode {
   type: string;
@@ -18,9 +27,25 @@ interface TextTreeNode {
 export const buildPronunciationHref = (accent: Accent): string =>
   `#say-${accent}`;
 
-/** Returns the accent named by `href`, or null if it is an ordinary link. */
-export const parsePronunciationHref = (href?: string): Accent | null =>
-  (href?.match(HREF_PATTERN)?.[1] as Accent | undefined) ?? null;
+/**
+ * Returns what `href` asks to pronounce and show, or null if it is an ordinary
+ * link. Unknown flags are ignored.
+ */
+export const parsePronunciationHref = (
+  href?: string,
+): PronunciationMark | null => {
+  const match = href?.match(HREF_PATTERN);
+  if (!match) {
+    return null;
+  }
+
+  const flags = match[2]?.split('&') ?? [];
+  return {
+    accent: match[1] as Accent,
+    hideText: flags.includes('hide-text'),
+    hideAccent: flags.includes('hide-accent'),
+  };
+};
 
 export const hasPronunciationMarkup = (content: string): boolean =>
   MARKUP_PATTERN.test(content);

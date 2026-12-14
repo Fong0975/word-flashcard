@@ -10,6 +10,8 @@ import { SPEECH_BUTTON_TONES } from './speechButtonStyles';
 interface InlineSpeechButtonProps {
   text: string;
   accent: Accent;
+  /** Shows only the speaker icon; the accent stays in the tooltip and label. */
+  hideAccent?: boolean;
 }
 
 /**
@@ -19,6 +21,7 @@ interface InlineSpeechButtonProps {
 export const InlineSpeechButton: React.FC<InlineSpeechButtonProps> = ({
   text,
   accent,
+  hideAccent = false,
 }) => {
   const { isSpeaking, speak } = useSpeech();
   const { label, title, locale } = ACCENT_CONFIG[accent];
@@ -37,7 +40,7 @@ export const InlineSpeechButton: React.FC<InlineSpeechButtonProps> = ({
       }`}
     >
       <SpeakerIcon className='h-3.5 w-3.5' />
-      <span>{label}</span>
+      {!hideAccent && <span>{label}</span>}
     </button>
   );
 };

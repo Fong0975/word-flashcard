@@ -12,7 +12,8 @@ type MarkdownLinkProps = React.ComponentPropsWithoutRef<'a'> & ExtraProps;
 
 /**
  * Renders a markdown link. Pronunciation markup such as `[word](#say-us)`
- * becomes its label followed by a speaker button instead of an anchor.
+ * becomes a speaker button, preceded by its label unless the mark hides it,
+ * instead of an anchor.
  */
 export const MarkdownLink: React.FC<MarkdownLinkProps> = ({
   node,
@@ -20,8 +21,8 @@ export const MarkdownLink: React.FC<MarkdownLinkProps> = ({
   children,
   ...props
 }) => {
-  const accent = parsePronunciationHref(href);
-  if (!accent) {
+  const mark = parsePronunciationHref(href);
+  if (!mark) {
     return (
       <a href={href} {...props}>
         {children}
@@ -32,8 +33,14 @@ export const MarkdownLink: React.FC<MarkdownLinkProps> = ({
   const text = getNodeText(node).trim();
   return (
     <>
-      {children}
-      {text && <InlineSpeechButton text={text} accent={accent} />}
+      {!mark.hideText && children}
+      {text && (
+        <InlineSpeechButton
+          text={text}
+          accent={mark.accent}
+          hideAccent={mark.hideAccent}
+        />
+      )}
     </>
   );
 };

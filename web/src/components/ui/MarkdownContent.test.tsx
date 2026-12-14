@@ -33,6 +33,23 @@ describe('MarkdownContent', () => {
     },
   );
 
+  it.each([
+    { flags: 'hide-text', showsText: false, showsAccent: true },
+    { flags: 'hide-accent', showsText: true, showsAccent: false },
+    { flags: 'hide-text&hide-accent', showsText: false, showsAccent: false },
+  ])(
+    'applies the $flags pronunciation flags',
+    ({ flags, showsText, showsAccent }) => {
+      render(<MarkdownContent content={`[apple](#say-us?${flags})`} />);
+
+      expect(
+        screen.getByRole('button', { name: 'Play US pronunciation of apple' }),
+      ).toBeInTheDocument();
+      expect(screen.queryByText('apple') !== null).toBe(showsText);
+      expect(screen.queryByText('US') !== null).toBe(showsAccent);
+    },
+  );
+
   it('does not unescape literal newlines by default', () => {
     render(<MarkdownContent content='line1\\nline2' />);
     // Left as-is, the literal backslash-n sequence is just plain text with

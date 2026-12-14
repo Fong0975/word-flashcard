@@ -19,14 +19,32 @@ describe('buildPronunciationHref', () => {
 
 describe('parsePronunciationHref', () => {
   it.each([
-    { href: '#say-us', expected: 'us' },
-    { href: '#say-uk', expected: 'uk' },
+    {
+      href: '#say-us',
+      expected: { accent: 'us', hideText: false, hideAccent: false },
+    },
+    {
+      href: '#say-uk?hide-text',
+      expected: { accent: 'uk', hideText: true, hideAccent: false },
+    },
+    {
+      href: '#say-us?hide-accent',
+      expected: { accent: 'us', hideText: false, hideAccent: true },
+    },
+    {
+      href: '#say-us?hide-accent&hide-text',
+      expected: { accent: 'us', hideText: true, hideAccent: true },
+    },
+    {
+      href: '#say-us?hide-txt',
+      expected: { accent: 'us', hideText: false, hideAccent: false },
+    },
     { href: '#say-fr', expected: null },
     { href: '#say-us-more', expected: null },
     { href: '/word/apple', expected: null },
     { href: undefined, expected: null },
   ])('returns $expected for $href', ({ href, expected }) => {
-    expect(parsePronunciationHref(href)).toBe(expected);
+    expect(parsePronunciationHref(href)).toEqual(expected);
   });
 });
 
@@ -34,6 +52,7 @@ describe('hasPronunciationMarkup', () => {
   it.each([
     { content: 'say [apple](#say-us) now', expected: true },
     { content: '[apple](#say-uk)', expected: true },
+    { content: '[apple](#say-uk?hide-text&hide-accent)', expected: true },
     { content: '[apple](/word/apple)', expected: false },
     { content: '#say-us', expected: false },
   ])('returns $expected for "$content"', ({ content, expected }) => {
@@ -48,6 +67,12 @@ describe('skipPronunciationLabel', () => {
       value: '[apple pie](#say-us) end',
       position: 6,
       expected: 20,
+    },
+    {
+      name: 'moves past a mark that has flags',
+      value: '[apple](#say-us?hide-text) end',
+      position: 6,
+      expected: 26,
     },
     {
       name: 'stays put outside a label',
