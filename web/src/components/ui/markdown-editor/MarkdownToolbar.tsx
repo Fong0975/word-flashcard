@@ -2,6 +2,7 @@ import React from 'react';
 
 import { SymbolButton } from '../../../types/components';
 
+import { PronunciationMenu } from './PronunciationMenu';
 import { SymbolsMenu } from './SymbolsMenu';
 
 export type MarkdownFormatAction =
@@ -12,7 +13,9 @@ export type MarkdownFormatAction =
   | 'code'
   | 'link'
   | 'bulletList'
-  | 'numberedList';
+  | 'numberedList'
+  | 'sayUs'
+  | 'sayUk';
 
 interface MarkdownToolbarProps {
   onFormat: (action: MarkdownFormatAction) => void;
@@ -233,17 +236,27 @@ export const MarkdownToolbar: React.FC<MarkdownToolbarProps> = ({
         ))}
         <ToolbarDivider />
         {FORMAT_BUTTONS.map(({ action, label, icon }) => (
-          <button
-            key={action}
-            type='button'
-            disabled={formatButtonsDisabled}
-            onClick={() => onFormat(action)}
-            title={label}
-            aria-label={label}
-            className={toolbarButtonClassName(formatButtonsDisabled)}
-          >
-            {icon}
-          </button>
+          <React.Fragment key={action}>
+            <button
+              type='button'
+              disabled={formatButtonsDisabled}
+              onClick={() => onFormat(action)}
+              title={label}
+              aria-label={label}
+              className={toolbarButtonClassName(formatButtonsDisabled)}
+            >
+              {icon}
+            </button>
+            {action === 'link' && (
+              <PronunciationMenu
+                disabled={formatButtonsDisabled}
+                buttonClassName={toolbarButtonClassName(formatButtonsDisabled)}
+                onSelect={accent =>
+                  onFormat(accent === 'us' ? 'sayUs' : 'sayUk')
+                }
+              />
+            )}
+          </React.Fragment>
         ))}
 
         {symbolButtons.length > 0 && (

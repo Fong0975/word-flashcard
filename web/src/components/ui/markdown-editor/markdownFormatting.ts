@@ -1,3 +1,6 @@
+import { Accent } from '../../../features/shared/accents';
+import { buildPronunciationHref } from '../../../features/shared/pronunciationMarkup';
+
 export interface MarkdownFormatResult {
   value: string;
   selectionStart: number;
@@ -117,6 +120,18 @@ export const applyNumberedList = (
   end: number,
 ): MarkdownFormatResult =>
   applyLinePrefix(value, start, end, index => `${index + 1}. `);
+
+const applyPronunciation =
+  (accent: Accent) =>
+  (value: string, start: number, end: number): MarkdownFormatResult =>
+    applyInlineWrap(value, start, end, {
+      before: '[',
+      after: `](${buildPronunciationHref(accent)})`,
+    });
+
+export const applySayUs = applyPronunciation('us');
+
+export const applySayUk = applyPronunciation('uk');
 
 /**
  * `[label](url)`. With a selection, the selected text becomes the label and `url`

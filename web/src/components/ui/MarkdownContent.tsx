@@ -6,6 +6,11 @@ import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
 
+import { hasPronunciationMarkup } from '../../features/shared/pronunciationMarkup';
+
+import { MarkdownLink } from './MarkdownLink';
+import { SilentModeHint } from './SilentModeHint';
+
 /**
  * `remark-github-blockquote-alert` renders its NOTE/TIP/IMPORTANT/WARNING/CAUTION
  * boxes as `className`-tagged divs/paragraphs plus an inline octicon `<svg>`. None
@@ -23,6 +28,8 @@ const markdownSanitizeSchema = {
     path: ['d'],
   },
 };
+
+const MARKDOWN_COMPONENTS = { a: MarkdownLink };
 
 export type MarkdownContentVariant = 'plain' | 'notes';
 
@@ -69,9 +76,11 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
       <ReactMarkdown
         remarkPlugins={[remarkBreaks, remarkGfm, remarkAlert]}
         rehypePlugins={[rehypeRaw, [rehypeSanitize, markdownSanitizeSchema]]}
+        components={MARKDOWN_COMPONENTS}
       >
         {text}
       </ReactMarkdown>
+      {hasPronunciationMarkup(text) && <SilentModeHint />}
     </div>
   );
 };

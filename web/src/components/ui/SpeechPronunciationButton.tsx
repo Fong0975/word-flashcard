@@ -1,31 +1,16 @@
 import React from 'react';
 
-import { SpeechLocale, warmUpSpeech } from '../../features/shared/speech';
+import { ACCENT_CONFIG, Accent } from '../../features/shared/accents';
+import { warmUpSpeech } from '../../features/shared/speech';
 import { useSpeech } from '../../hooks/useSpeech';
+
+import { SPEECH_BUTTON_TONES } from './speechButtonStyles';
 
 interface SpeechPronunciationButtonProps {
   text: string;
-  accent: 'uk' | 'us';
+  accent: Accent;
   size?: 'sm' | 'md';
 }
-
-const ACCENT_CONFIG: Record<
-  'uk' | 'us',
-  { label: string; flag: string; title: string; locale: SpeechLocale }
-> = {
-  uk: {
-    label: 'UK',
-    flag: '🇬🇧',
-    title: 'British pronunciation',
-    locale: 'en-GB',
-  },
-  us: {
-    label: 'US',
-    flag: '🇺🇸',
-    title: 'American pronunciation',
-    locale: 'en-US',
-  },
-};
 
 const SIZE_CLASSES = {
   sm: 'px-2 py-1 text-xs',
@@ -56,9 +41,7 @@ export const SpeechPronunciationButton: React.FC<
       title={title}
       aria-busy={isSpeaking}
       className={`focus-ring glass-interactive inline-flex items-center space-x-1 rounded-lg font-medium ${SIZE_CLASSES[size]} ${
-        isSpeaking
-          ? 'border-primary-400/70 bg-primary-500/25 text-primary-900 dark:border-primary-400/50 dark:bg-primary-400/25 dark:text-primary-100'
-          : 'border-primary-300/60 bg-primary-500/10 text-primary-700 hover:bg-primary-500/20 dark:border-primary-400/30 dark:bg-primary-400/10 dark:text-primary-300 dark:hover:bg-primary-400/20'
+        SPEECH_BUTTON_TONES[isSpeaking ? 'speaking' : 'idle']
       }`}
     >
       <span className='text-xs' role='img' aria-label={`${label} accent`}>

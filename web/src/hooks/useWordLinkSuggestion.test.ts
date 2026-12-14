@@ -59,6 +59,25 @@ describe('useWordLinkSuggestion', () => {
     expect(searchWordsSpy).not.toHaveBeenCalled();
   });
 
+  it('suggests inserting the link after a surrounding pronunciation mark', async () => {
+    vi.spyOn(apiService, 'searchWords').mockResolvedValue([
+      buildWord({ word: 'apple' }),
+    ]);
+    const { result } = renderHook(() => useWordLinkSuggestion());
+
+    act(() => {
+      result.current.notifyChange('[`apple`](#say-us)', 8);
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
+
+    expect(result.current.suggestion).toEqual({
+      word: 'apple',
+      insertPosition: 18,
+    });
+  });
+
   it('does not schedule a lookup for a word already dismissed', async () => {
     const searchWordsSpy = vi
       .spyOn(apiService, 'searchWords')
