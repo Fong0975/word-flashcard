@@ -33,13 +33,19 @@ describe('detectCompletedBacktickWord', () => {
       'trims surrounding whitespace but keeps the word',
       '` apple `',
       9,
-      { word: 'apple', openIndex: 0, closeIndex: 8 },
+      { word: 'apple', openIndex: 0, closeIndex: 8, linkPosition: 9 },
     ],
     [
       'detects a pair completed in the middle of the value',
       'Check `cat` now',
       11,
-      { word: 'cat', openIndex: 6, closeIndex: 10 },
+      { word: 'cat', openIndex: 6, closeIndex: 10, linkPosition: 11 },
+    ],
+    [
+      'places the link after the pronunciation mark around the pair',
+      '[`cat`](#say-us)',
+      6,
+      { word: 'cat', openIndex: 1, closeIndex: 5, linkPosition: 16 },
     ],
   ] as const)('%s', (_description, value, cursorPosition, expected) => {
     expect(detectCompletedBacktickWord(value, cursorPosition)).toEqual(
@@ -58,21 +64,21 @@ describe('findAllBacktickWords', () => {
     [
       'returns a single match for one pair',
       'Check `cat` now',
-      [{ word: 'cat', openIndex: 6, closeIndex: 10 }],
+      [{ word: 'cat', openIndex: 6, closeIndex: 10, linkPosition: 11 }],
     ],
     [
       'returns every pair in document order',
       '`apple` and `banana` and `cherry`',
       [
-        { word: 'apple', openIndex: 0, closeIndex: 6 },
-        { word: 'banana', openIndex: 12, closeIndex: 19 },
-        { word: 'cherry', openIndex: 25, closeIndex: 32 },
+        { word: 'apple', openIndex: 0, closeIndex: 6, linkPosition: 7 },
+        { word: 'banana', openIndex: 12, closeIndex: 19, linkPosition: 20 },
+        { word: 'cherry', openIndex: 25, closeIndex: 32, linkPosition: 33 },
       ],
     ],
     [
       'trims surrounding whitespace but keeps the word',
       '` apple `',
-      [{ word: 'apple', openIndex: 0, closeIndex: 8 }],
+      [{ word: 'apple', openIndex: 0, closeIndex: 8, linkPosition: 9 }],
     ],
     ['skips a pair whose content is empty', '``', []],
     ['skips a pair whose content is whitespace only', '`   `', []],
@@ -81,14 +87,22 @@ describe('findAllBacktickWords', () => {
       'skips an empty pair but keeps the valid ones around it',
       '`apple` `` `banana`',
       [
-        { word: 'apple', openIndex: 0, closeIndex: 6 },
-        { word: 'banana', openIndex: 11, closeIndex: 18 },
+        { word: 'apple', openIndex: 0, closeIndex: 6, linkPosition: 7 },
+        { word: 'banana', openIndex: 11, closeIndex: 18, linkPosition: 19 },
+      ],
+    ],
+    [
+      'places the link after the pronunciation mark around a pair',
+      '[`cat`](#say-uk) and `dog` [pig](#say-us)',
+      [
+        { word: 'cat', openIndex: 1, closeIndex: 5, linkPosition: 16 },
+        { word: 'dog', openIndex: 21, closeIndex: 25, linkPosition: 26 },
       ],
     ],
     [
       'ignores a trailing unmatched backtick',
       '`apple` and `stray',
-      [{ word: 'apple', openIndex: 0, closeIndex: 6 }],
+      [{ word: 'apple', openIndex: 0, closeIndex: 6, linkPosition: 7 }],
     ],
   ] as const)('%s', (_description, value, expected) => {
     expect(findAllBacktickWords(value)).toEqual(expected);

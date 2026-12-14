@@ -9,6 +9,8 @@ import {
   applyBulletList,
   applyNumberedList,
   applyLink,
+  applySayUs,
+  applySayUk,
 } from './markdownFormatting';
 
 describe('applyBold', () => {
@@ -114,5 +116,35 @@ describe('applyLink', () => {
       selectionStart: 8,
       selectionEnd: 11,
     });
+  });
+});
+
+describe.each([
+  { name: 'applySayUs', apply: applySayUs, accent: 'us' },
+  { name: 'applySayUk', apply: applySayUk, accent: 'uk' },
+])('$name', ({ apply, accent }) => {
+  it.each([
+    {
+      name: 'wraps the selected text and keeps it selected',
+      start: 0,
+      end: 5,
+      expected: {
+        value: `[Hello](#say-${accent}) world`,
+        selectionStart: 1,
+        selectionEnd: 6,
+      },
+    },
+    {
+      name: 'places the cursor inside the label when there is no selection',
+      start: 0,
+      end: 0,
+      expected: {
+        value: `[](#say-${accent})Hello world`,
+        selectionStart: 1,
+        selectionEnd: 1,
+      },
+    },
+  ])('$name', ({ start, end, expected }) => {
+    expect(apply('Hello world', start, end)).toEqual(expected);
   });
 });

@@ -109,7 +109,7 @@ export const useWordLinkSuggestion = (
       if (isKnownWord) {
         setSuggestion({
           word: match.word,
-          insertPosition: match.closeIndex + 1,
+          insertPosition: match.linkPosition,
         });
       }
     } catch {
@@ -146,7 +146,7 @@ export const useWordLinkSuggestion = (
       const freshMatch = findAllBacktickWords(value).find(
         m =>
           m.word.toLowerCase() === item.word.toLowerCase() &&
-          !hasWordLinkAfter(value, m.closeIndex + 1),
+          !hasWordLinkAfter(value, m.linkPosition),
       );
       if (!freshMatch) {
         continue;
@@ -154,7 +154,7 @@ export const useWordLinkSuggestion = (
 
       setSuggestion({
         word: freshMatch.word,
-        insertPosition: freshMatch.closeIndex + 1,
+        insertPosition: freshMatch.linkPosition,
       });
       setQueueProgress({ current: item.index, total: queueTotalRef.current });
       return;
@@ -229,7 +229,7 @@ export const useWordLinkSuggestion = (
       if (dismissedWordsRef.current.has(match.word.toLowerCase())) {
         return;
       }
-      if (hasWordLinkAfter(value, match.closeIndex + 1)) {
+      if (hasWordLinkAfter(value, match.linkPosition)) {
         return;
       }
 
@@ -266,7 +266,7 @@ export const useWordLinkSuggestion = (
         if (dismissedWordsRef.current.has(key)) {
           return false;
         }
-        if (hasWordLinkAfter(value, m.closeIndex + 1)) {
+        if (hasWordLinkAfter(value, m.linkPosition)) {
           return false;
         }
         seen.add(key);

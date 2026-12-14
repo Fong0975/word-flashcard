@@ -16,6 +16,8 @@ import {
   applyLink,
   applyBulletList,
   applyNumberedList,
+  applySayUs,
+  applySayUk,
   MarkdownFormatResult,
 } from './markdownFormatting';
 import { getHistoryShortcut } from './markdownHistory';
@@ -39,6 +41,8 @@ const FORMAT_HANDLERS: Record<
   link: applyLink,
   bulletList: applyBulletList,
   numberedList: applyNumberedList,
+  sayUs: applySayUs,
+  sayUk: applySayUk,
 };
 
 interface MarkdownEditorFieldProps {

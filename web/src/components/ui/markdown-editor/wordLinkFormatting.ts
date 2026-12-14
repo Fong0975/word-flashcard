@@ -1,9 +1,13 @@
+import { skipPronunciationLabel } from '../../../features/shared/pronunciationMarkup';
+
 import { MarkdownFormatResult } from './markdownFormatting';
 
 export interface BacktickWordMatch {
   word: string;
   openIndex: number;
   closeIndex: number;
+  /** Where a word link for this pair belongs. */
+  linkPosition: number;
 }
 
 /**
@@ -31,7 +35,12 @@ export const detectCompletedBacktickWord = (
     return null;
   }
 
-  return { word: content.trim(), openIndex, closeIndex };
+  return {
+    word: content.trim(),
+    openIndex,
+    closeIndex,
+    linkPosition: skipPronunciationLabel(value, closeIndex + 1),
+  };
 };
 
 /**
@@ -51,10 +60,12 @@ export const findAllBacktickWords = (value: string): BacktickWordMatch[] => {
     if (!word) {
       continue;
     }
+    const closeIndex = m.index + m[0].length - 1;
     matches.push({
       word,
       openIndex: m.index,
-      closeIndex: m.index + m[0].length - 1,
+      closeIndex,
+      linkPosition: skipPronunciationLabel(value, closeIndex + 1),
     });
   }
   return matches;

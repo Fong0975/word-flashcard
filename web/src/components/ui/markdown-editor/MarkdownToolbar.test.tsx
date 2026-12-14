@@ -49,6 +49,29 @@ describe('MarkdownToolbar', () => {
     expect(onFormat).toHaveBeenCalledWith('bulletList');
   });
 
+  it.each([
+    { accent: 'US', action: 'sayUs' },
+    { accent: 'UK', action: 'sayUk' },
+  ])(
+    'calls onFormat with $action when $accent pronunciation is picked',
+    async ({ accent, action }) => {
+      const user = userEvent.setup();
+      const onFormat = vi.fn();
+      render(
+        <MarkdownToolbar
+          onFormat={onFormat}
+          isPreview={false}
+          onTogglePreview={vi.fn()}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Pronunciation' }));
+      await user.click(screen.getByRole('menuitem', { name: accent }));
+
+      expect(onFormat).toHaveBeenCalledWith(action);
+    },
+  );
+
   it('disables format buttons while disabled or in preview mode', () => {
     render(
       <MarkdownToolbar
