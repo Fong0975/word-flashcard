@@ -288,11 +288,11 @@ describe('WordsReviewTab', () => {
     const user = userEvent.setup();
     const { fetchEntities } = renderTab();
 
-    await user.click(screen.getByRole('button', { name: 'Default' }));
+    await user.click(screen.getByRole('button', { name: 'Sort: Default' }));
     await user.click(screen.getByRole('menuitem', { name: 'Practice count' }));
 
     expect(
-      screen.getByRole('button', { name: 'Practice count' }),
+      screen.getByRole('button', { name: 'Sort: Practice count' }),
     ).toBeInTheDocument();
     expect(fetchEntities).toHaveBeenCalledWith(1);
   });

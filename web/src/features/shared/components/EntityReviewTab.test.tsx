@@ -336,20 +336,41 @@ describe('EntityReviewTab', () => {
     expect(await screen.findByText('Refresh successful')).toBeInTheDocument();
   });
 
-  it('renders toolbar, quick filters, and additional content', () => {
+  it.each([
+    { name: 'shows', entities: [{ id: 1, name: 'apple' }], count: 1 },
+    { name: 'hides', entities: [], count: 0 },
+  ])(
+    '$name the toolbar content when there are $count entities',
+    ({ entities, count }) => {
+      render(
+        <EntityReviewTab
+          config={buildConfig()}
+          actions={buildActions()}
+          entityListHook={buildEntityListHook({
+            entities,
+            totalCount: count,
+          })}
+          renderCard={entity => <span>{entity.name}</span>}
+          toolbarContent={<div>Toolbar content</div>}
+        />,
+      );
+
+      expect(screen.queryAllByText('Toolbar content')).toHaveLength(count);
+    },
+  );
+
+  it('renders quick filters and additional content', () => {
     render(
       <EntityReviewTab
         config={buildConfig()}
         actions={buildActions()}
         entityListHook={buildEntityListHook()}
         renderCard={entity => <span>{entity.name}</span>}
-        toolbarContent={<div>Toolbar content</div>}
         quickFiltersContent={<div>Quick filters</div>}
         additionalContent={<div>Additional content</div>}
       />,
     );
 
-    expect(screen.getByText('Toolbar content')).toBeInTheDocument();
     expect(screen.getByText('Quick filters')).toBeInTheDocument();
     expect(screen.getByText('Additional content')).toBeInTheDocument();
   });

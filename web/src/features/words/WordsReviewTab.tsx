@@ -10,7 +10,7 @@ import { useToast } from '../../hooks/ui/useToast';
 import { EntityReviewTab } from '../shared/components/EntityReviewTab';
 import { useQuickFilters } from '../shared/hooks/useQuickFilters';
 import { useUrlSyncedEntityList } from '../shared/hooks/useUrlSyncedEntityList';
-import { ActionButton, ToastContainer } from '../../components/ui';
+import { ToastContainer } from '../../components/ui';
 import { ConfirmationDialog } from '../../components/ui/ConfirmationDialog';
 import { ModalLoadingFallback } from '../../components/ui/ModalLoadingFallback';
 import {
@@ -35,6 +35,7 @@ import {
   QuickFilterBar,
   QuickFilterOption,
 } from '../shared/components/QuickFilterBar';
+import { SortMenu } from '../shared/components/SortMenu';
 
 import { WordFormModal } from './word-form';
 import { WordCard } from './WordCard';
@@ -210,21 +211,11 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
     });
 
   const sortToolbar = (
-    <div className='flex items-center justify-end gap-2'>
-      <span className='text-sm text-gray-500 dark:text-gray-400'>Sort:</span>
-      <ActionButton
-        label={
-          SORT_OPTIONS.find(opt => opt.value === urlSort)?.label ??
-          SORT_OPTIONS[0].label
-        }
-        items={SORT_OPTIONS.map(opt => ({
-          id: opt.value || 'default',
-          label: opt.label,
-          isSelected: opt.value === urlSort,
-          onClick: () => handleSortChange(opt.value),
-        }))}
-      />
-    </div>
+    <SortMenu
+      options={SORT_OPTIONS}
+      value={urlSort}
+      onChange={handleSortChange}
+    />
   );
 
   return (

@@ -8,6 +8,8 @@ import { TotalCountLabel } from './TotalCountLabel';
 interface EntityListSectionProps<T extends BaseEntity> {
   entities: readonly T[];
   renderCard: (entity: T, index: number) => ReactNode;
+  /** Controls shown above the first card, opposite the total count. */
+  toolbarContent?: ReactNode;
   currentPage: number;
   itemsPerPage: number;
   totalCount: number;
@@ -27,6 +29,7 @@ interface EntityListSectionProps<T extends BaseEntity> {
 export const EntityListSection = <T extends BaseEntity>({
   entities,
   renderCard,
+  toolbarContent,
   currentPage,
   itemsPerPage,
   totalCount,
@@ -43,11 +46,16 @@ export const EntityListSection = <T extends BaseEntity>({
   onLast,
 }: EntityListSectionProps<T>) => (
   <div>
-    <TotalCountLabel
-      totalCount={totalCount}
-      entityLabel={entityNamePlural.toLowerCase()}
-      onClick={onTotalCountClick}
-    />
+    <div className='flex items-end justify-between gap-3'>
+      {toolbarContent && <div className='mb-2'>{toolbarContent}</div>}
+      <div className='ml-auto'>
+        <TotalCountLabel
+          totalCount={totalCount}
+          entityLabel={entityNamePlural.toLowerCase()}
+          onClick={onTotalCountClick}
+        />
+      </div>
+    </div>
     <div className='space-y-3'>
       {entities.map((entity, index) => (
         <div key={entity.id}>

@@ -161,6 +161,27 @@ describe('DropdownMenu', () => {
     expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
   });
 
+  it.each([
+    { align: undefined, expected: 'right-0' },
+    { align: 'left' as const, expected: 'left-0' },
+  ])(
+    'places the panel with $expected when align is $align',
+    async ({ align, expected }) => {
+      const user = userEvent.setup();
+      render(
+        <DropdownMenu
+          trigger={<button>Menu</button>}
+          items={buildItems()}
+          align={align}
+        />,
+      );
+
+      await user.click(screen.getByText('Menu'));
+
+      expect(screen.getByRole('menu').parentElement).toHaveClass(expected);
+    },
+  );
+
   describe('detached', () => {
     afterEach(() => {
       vi.restoreAllMocks();

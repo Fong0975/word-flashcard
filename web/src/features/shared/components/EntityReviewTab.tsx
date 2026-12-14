@@ -30,6 +30,7 @@ interface EntityReviewTabProps<
   readonly quickFiltersContent?: ReactNode;
   /** Whether a quick filter is narrowing the list; affects the empty state. */
   readonly hasActiveFilters?: boolean;
+  /** View controls (e.g. sorting) of the list; hidden while it is empty. */
   readonly toolbarContent?: ReactNode;
   readonly onTotalCountClick?: () => void;
   /**
@@ -176,9 +177,6 @@ export const EntityReviewTab = <T extends BaseEntity>({
         />
       </div>
 
-      {/* Toolbar (e.g. sort controls) */}
-      {toolbarContent}
-
       {/* Search */}
       {config.enableSearch && (
         <EntityReviewSearchBar
@@ -225,6 +223,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
         <EntityListSection
           entities={entities}
           renderCard={renderCard}
+          toolbarContent={toolbarContent}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           totalCount={totalCount}
