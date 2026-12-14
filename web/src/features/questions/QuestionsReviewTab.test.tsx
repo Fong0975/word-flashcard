@@ -238,7 +238,7 @@ describe('QuestionsReviewTab', () => {
       const user = userEvent.setup();
       const { fetchEntities } = renderTab('/?page=3', { currentPage: 3 });
 
-      await user.click(screen.getByRole('button', { name: 'Default' }));
+      await user.click(screen.getByRole('button', { name: 'Sort: Default' }));
       await user.click(
         screen.getByRole('menuitem', { name: 'Practice count' }),
       );

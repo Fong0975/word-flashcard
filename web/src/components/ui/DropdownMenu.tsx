@@ -23,6 +23,11 @@ interface DropdownMenuProps {
   /** Tailwind width class for the menu panel, e.g. `w-24` for short labels. */
   menuWidthClassName?: string;
   /**
+   * Trigger edge the panel lines up with. Use `left` when the trigger sits near
+   * the left edge of the screen. Ignored by a detached panel.
+   */
+  align?: 'left' | 'right';
+  /**
    * Positions the panel against the nearest positioned ancestor instead of
    * the trigger wrapper. Use when the trigger lives inside a scroll container,
    * which would otherwise clip the panel; the positioned ancestor must sit
@@ -38,6 +43,7 @@ export const DropdownMenu: React.FC<DropdownMenuProps> = ({
   disabled = false,
   menuWidthClassName = 'w-56',
   detached = false,
+  align = 'right',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [detachedPosition, setDetachedPosition] =
@@ -154,7 +160,7 @@ export const DropdownMenu: React.FC<DropdownMenuProps> = ({
     }
   };
 
-  const attachedPlacementClassName = `right-0 ${openUpward ? 'bottom-full' : 'top-full'}`;
+  const attachedPlacementClassName = `${align === 'left' ? 'left-0' : 'right-0'} ${openUpward ? 'bottom-full' : 'top-full'}`;
 
   return (
     <div

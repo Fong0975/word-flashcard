@@ -16,6 +16,19 @@ describe('ActionButton', () => {
     ).toBeInTheDocument();
   });
 
+  it('uses ariaLabel as the accessible name', () => {
+    render(
+      <ActionButton
+        label='Default'
+        ariaLabel='Sort: Default'
+        items={buildItems()}
+      />,
+    );
+    expect(
+      screen.getByRole('button', { name: 'Sort: Default' }),
+    ).toBeInTheDocument();
+  });
+
   it('opens the dropdown and invokes the item handler on click', async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();

@@ -71,6 +71,60 @@ describe('WordQuizResults', () => {
     },
   );
 
+  it.each([
+    {
+      name: 'more than 20% improved',
+      changes: [['red', 'yellow']],
+      message: 'Great progress on your words.',
+      iconClass: 'text-green-700',
+    },
+    {
+      name: 'up to 20% improved',
+      changes: [
+        ['red', 'yellow'],
+        ['red', 'red'],
+        ['red', 'red'],
+        ['red', 'red'],
+        ['red', 'red'],
+      ],
+      message: 'Some words improved. Keep practising.',
+      iconClass: 'text-yellow-700',
+    },
+    {
+      name: 'nothing improved',
+      changes: [
+        ['green', 'green'],
+        ['yellow', 'yellow'],
+      ],
+      message: 'Review the words and try again.',
+      iconClass: 'text-error',
+    },
+    {
+      name: 'every word stayed green',
+      changes: [
+        ['green', 'green'],
+        ['green', 'green'],
+      ],
+      message: 'All words are still fully familiar.',
+      iconClass: 'text-green-700',
+    },
+  ])('gives feedback when $name', ({ changes, message, iconClass }) => {
+    render(
+      <WordQuizResults
+        results={changes.map(([oldFamiliarity, newFamiliarity], index) =>
+          buildResult({
+            word: buildWord({ id: index + 1 }),
+            oldFamiliarity: oldFamiliarity as FamiliarityLevel,
+            newFamiliarity: newFamiliarity as FamiliarityLevel,
+          }),
+        )}
+      />,
+    );
+
+    expect(screen.getByText(message)).toBeInTheDocument();
+    expect(screen.getByTestId('status-icon')).toHaveClass(iconClass);
+  });
+
   it('tallies the familiarity distribution and change counts', () => {
     const results: WordQuizResult[] = [
       // red -> yellow: improvement, counts toward "yellow"

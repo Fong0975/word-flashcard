@@ -2,7 +2,6 @@ import { ReactNode } from 'react';
 
 import { LoadingSpinner } from '../../../components/ui/LoadingSpinner';
 import { ErrorMessage } from '../../../components/ui/ErrorMessage';
-import { EmptyState } from '../../../components/ui/EmptyState';
 import { ToastContainer } from '../../../components/ui';
 import {
   EntityListHook,
@@ -18,6 +17,7 @@ import { useHasLoadedOnce } from '../hooks/useHasLoadedOnce';
 import { ReviewTabActionButtons } from './ReviewTabActionButtons';
 import { EntityReviewSearchBar } from './EntityReviewSearchBar';
 import { EntityListSection } from './EntityListSection';
+import { EntityEmptyState } from './EntityEmptyState';
 
 interface EntityReviewTabProps<
   T extends BaseEntity,
@@ -28,6 +28,9 @@ interface EntityReviewTabProps<
   readonly renderCard: (entity: T, index: number) => ReactNode;
   readonly additionalContent?: ReactNode;
   readonly quickFiltersContent?: ReactNode;
+  /** Whether a quick filter is narrowing the list; affects the empty state. */
+  readonly hasActiveFilters?: boolean;
+  /** View controls (e.g. sorting) of the list; hidden while it is empty. */
   readonly toolbarContent?: ReactNode;
   readonly onTotalCountClick?: () => void;
   /**
@@ -78,6 +81,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
   renderCard,
   additionalContent,
   quickFiltersContent,
+  hasActiveFilters,
   toolbarContent,
   onTotalCountClick,
   addFromSearch,
@@ -99,18 +103,9 @@ export const EntityReviewTab = <T extends BaseEntity>({
     goToPage,
     goToFirst,
     goToLast,
-    refresh,
     clearError,
     setSearchTerm,
   } = entityListHook;
-
-  const defaultEmptyState = {
-    icon: 'empty' as const,
-    title: `No ${config.entityNamePlural.toLowerCase()} found`,
-    description: `Get started by adding your first ${config.entityName.toLowerCase()}.`,
-  };
-
-  const emptyStateConfig = config.emptyStateConfig || defaultEmptyState;
 
   const {
     inputValue,
@@ -182,9 +177,6 @@ export const EntityReviewTab = <T extends BaseEntity>({
         />
       </div>
 
-      {/* Toolbar (e.g. sort controls) */}
-      {toolbarContent}
-
       {/* Search */}
       {config.enableSearch && (
         <EntityReviewSearchBar
@@ -216,23 +208,13 @@ export const EntityReviewTab = <T extends BaseEntity>({
         />
       )}
 
-      {/* Empty State - No entities at all */}
-      {!loading && entities.length === 0 && !searchTerm && (
-        <EmptyState
-          icon={emptyStateConfig.icon}
-          title={emptyStateConfig.title}
-          description={emptyStateConfig.description}
-          onRefresh={refresh}
-        />
-      )}
-
-      {/* Empty State - No search results */}
-      {!loading && entities.length === 0 && searchTerm && (
-        <EmptyState
-          icon='search'
-          title={`No ${config.entityNamePlural.toLowerCase()} found`}
-          description={`No ${config.entityNamePlural.toLowerCase()} match "${searchTerm}". Try a different search term.`}
-          onRefresh={refresh}
+      {/* Empty State */}
+      {!loading && entities.length === 0 && (
+        <EntityEmptyState
+          entityName={config.entityName}
+          entityNamePlural={config.entityNamePlural}
+          searchTerm={searchTerm}
+          hasActiveFilters={hasActiveFilters}
         />
       )}
 
@@ -241,6 +223,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
         <EntityListSection
           entities={entities}
           renderCard={renderCard}
+          toolbarContent={toolbarContent}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}
           totalCount={totalCount}

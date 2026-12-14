@@ -99,6 +99,30 @@ describe('EntityListSection', () => {
     expect(onTotalCountClick).toHaveBeenCalledTimes(1);
   });
 
+  it('shows the toolbar content above the first card', () => {
+    render(
+      <EntityListSection
+        {...baseProps}
+        entities={buildEntities(1)}
+        renderCard={() => <span>card</span>}
+        toolbarContent={<span>Toolbar content</span>}
+        currentPage={1}
+        itemsPerPage={10}
+        totalCount={1}
+        loading={false}
+        totalPages={1}
+        hasNext={false}
+        hasPrevious={false}
+      />,
+    );
+
+    expect(
+      screen
+        .getByText('Toolbar content')
+        .compareDocumentPosition(screen.getByText('card')),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it('shows a loading indicator while loading', () => {
     render(
       <EntityListSection

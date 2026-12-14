@@ -325,15 +325,15 @@ Shared icon files live in `web/src/components/ui/icons/`:
 | File | Role |
 | --- | --- |
 | `iconPaths.ts` | `ICON_PATHS` (24×24 path data by name) and the `IconName` type. Add a new icon here, not inline |
-| `StatusIcon.tsx` | Illustration for empty, error and result screens: a `h-8 w-8` icon centered in a `h-16 w-16` round `.glass-panel-card` chip. Props: `name`, `tone` (`neutral` / `error` / `warning` / `success`), `className` (spacing, e.g. `mb-4`) |
+| `StatusIcon.tsx` | Illustration for empty, error and result screens: a `h-8 w-8` icon centered in a `h-16 w-16` round `.glass-panel-card` chip. Props: `name`, `tone` (`neutral` / `error` / `warning` / `success`), `className` (spacing, e.g. `mb-4`), `plain` (no chip and a `h-16 w-16` icon; `EmptyState` and `QuizResultHeader` use it) |
 
 Usage:
 
 | Use | Component |
 | --- | --- |
-| Empty states | `EmptyState` `icon` prop takes an `IconName` (default `empty`); `EmptyStateConfig.icon` is typed the same |
+| Empty states | `EmptyState` `icon` prop takes an `IconName` (default `empty`). Entity lists use `EntityEmptyState` (`features/shared/components`): `add` when there is no data yet, `search` when a search or quick filter matches nothing |
 | Error screens | `StatusIcon` with `tone='error'` (`error`, `failure`) or `tone='warning'` (`warning`) |
-| Quiz results | `StatusIcon`: `success` (green tone) at the high score band, `progress` at medium, `study` below it (neutral tone) |
+| Quiz results | `QuizResultHeader` (`features/shared/components`): a `plain` `success` check mark whose tone follows the score tone (`success` / `warning` / `error`) |
 | Tab labels | `TabNavigation` reads `ICON_PATHS.words` / `questions` / `notes`, drawn `h-4 w-4` from `sm` up |
 
 Rules:

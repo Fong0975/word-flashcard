@@ -51,12 +51,10 @@ const SCORE_COLORS: Record<AccuracyTone, string> = {
   red: 'text-red-600 dark:text-red-400',
 };
 
-const SCORE_BADGE_COLORS: Record<AccuracyTone, string> = {
-  green:
-    'bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-200 border-green-200 dark:border-green-700',
-  yellow:
-    'bg-yellow-100 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-200 border-yellow-200 dark:border-yellow-700',
-  red: 'bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-200 border-red-200 dark:border-red-700',
+const SCORE_CAPTION_COLORS: Record<AccuracyTone, string> = {
+  green: 'text-green-800 dark:text-green-200',
+  yellow: 'text-yellow-800 dark:text-yellow-200',
+  red: 'text-red-800 dark:text-red-200',
 };
 
 /**
@@ -109,14 +107,13 @@ export const getImprovementTone = (rate: number): AccuracyTone => {
 export const getScoreColor = (tone: AccuracyTone): string => SCORE_COLORS[tone];
 
 /**
- * Get the surface, text and border classes of the capsule shown under a quiz
- * score.
+ * Get the text color of the caption shown under a quiz score.
  *
  * @param tone - Status tone of the score
  * @returns Tailwind color classes for both themes
  */
-export const getScoreBadgeColor = (tone: AccuracyTone): string =>
-  SCORE_BADGE_COLORS[tone];
+export const getScoreCaptionColor = (tone: AccuracyTone): string =>
+  SCORE_CAPTION_COLORS[tone];
 
 /**
  * Get the text color for body-sized accuracy statistics on a glass surface.

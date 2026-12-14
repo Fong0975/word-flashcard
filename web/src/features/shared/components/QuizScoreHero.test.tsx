@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { getScoreBadgeColor, getScoreColor } from '../constants/quiz';
+import { getScoreCaptionColor, getScoreColor } from '../constants/quiz';
 
 import { QuizScoreHero } from './QuizScoreHero';
 
@@ -25,7 +25,7 @@ describe('QuizScoreHero', () => {
       expect(score).toHaveTextContent(`${percentage}%`);
       expect(score).toHaveClass(...getScoreColor(tone).split(' '));
       expect(screen.getByText('some caption')).toHaveClass(
-        ...getScoreBadgeColor(tone).split(' '),
+        ...getScoreCaptionColor(tone).split(' '),
       );
     },
   );

@@ -5,8 +5,15 @@ import { StatusIcon, StatusIconTone } from './StatusIcon';
 
 interface StatusIconCase {
   name: string;
-  props: { name: IconName; tone?: StatusIconTone; className?: string };
+  props: {
+    name: IconName;
+    tone?: StatusIconTone;
+    className?: string;
+    plain?: boolean;
+  };
   expectedClasses: string[];
+  absentClasses?: string[];
+  iconSize?: string;
 }
 
 describe('StatusIcon', () => {
@@ -36,19 +43,29 @@ describe('StatusIcon', () => {
       props: { name: 'search', className: 'mb-4' },
       expectedClasses: ['glass-panel-card', 'rounded-full', 'mb-4'],
     },
+    {
+      name: 'draws a larger icon without the round chip when plain',
+      iconSize: 'h-16',
+      props: { name: 'add', plain: true },
+      expectedClasses: ['text-gray-600'],
+      absentClasses: ['glass-panel-card', 'rounded-full'],
+    },
   ];
 
-  tests.forEach(({ name, props, expectedClasses }) => {
+  tests.forEach(testCase => {
+    const { name, props, expectedClasses } = testCase;
+    const { absentClasses = [], iconSize = 'h-8' } = testCase;
+
     it(name, () => {
       render(<StatusIcon {...props} />);
 
       const chip = screen.getByTestId('status-icon');
       expect(chip).toHaveAttribute('aria-hidden', 'true');
       expectedClasses.forEach(cls => expect(chip).toHaveClass(cls));
-      expect(screen.getByTestId(`status-icon-${props.name}`)).toHaveAttribute(
-        'd',
-        ICON_PATHS[props.name],
-      );
+      absentClasses.forEach(cls => expect(chip).not.toHaveClass(cls));
+      const path = screen.getByTestId(`status-icon-${props.name}`);
+      expect(path).toHaveAttribute('d', ICON_PATHS[props.name]);
+      expect(path.parentElement).toHaveClass(iconSize);
     });
   });
 });

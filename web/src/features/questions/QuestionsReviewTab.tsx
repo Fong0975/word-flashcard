@@ -10,12 +10,12 @@ import { EntityReviewTab } from '../shared/components/EntityReviewTab';
 import { useUrlSyncedEntityList } from '../shared/hooks/useUrlSyncedEntityList';
 import { useQuickFilters } from '../shared/hooks/useQuickFilters';
 import { QuickFilterBar } from '../shared/components/QuickFilterBar';
+import { SortMenu } from '../shared/components/SortMenu';
 import {
   WITH_REMINDER_CONDITIONS,
   WITH_REMINDER_FILTER,
 } from '../shared/constants/reminder';
 import { QuizSetupModal } from '../shared/components/QuizSetupModal';
-import { ActionButton } from '../../components/ui';
 import { ModalLoadingFallback } from '../../components/ui/ModalLoadingFallback';
 import { Question } from '../../types/api';
 
@@ -137,21 +137,11 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
   };
 
   const sortToolbar = (
-    <div className='flex items-center justify-end gap-2'>
-      <span className='text-sm text-gray-500 dark:text-gray-400'>Sort:</span>
-      <ActionButton
-        label={
-          SORT_OPTIONS.find(opt => opt.value === urlSort)?.label ??
-          SORT_OPTIONS[0].label
-        }
-        items={SORT_OPTIONS.map(opt => ({
-          id: opt.value || 'default',
-          label: opt.label,
-          isSelected: opt.value === urlSort,
-          onClick: () => handleSortChange(opt.value),
-        }))}
-      />
-    </div>
+    <SortMenu
+      options={SORT_OPTIONS}
+      value={urlSort}
+      onChange={handleSortChange}
+    />
   );
 
   return (
@@ -163,12 +153,6 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
         enableSearch: true,
         searchPlaceholder: 'Search questions and options...',
         enableQuiz: true,
-        emptyStateConfig: {
-          icon: 'questions',
-          title: 'No questions found',
-          description:
-            'This section provides review materials and random quizzes. You can practice various question types, including multiple-choice and fill-in-the-blank questions, and receive instant learning feedback.',
-        },
       }}
       actions={{
         onNew: handleNew,
@@ -183,6 +167,7 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
           onToggle={toggleFilter}
         />
       }
+      hasActiveFilters={activeFilters.length > 0}
       entityListHook={patchedQuestionsHook}
       onTotalCountClick={() => setIsStatsOpen(true)}
       renderCard={(question, index) => (

@@ -5,7 +5,7 @@ import {
   getAccuracyToneClass,
   getAnswerGlowClass,
   getImprovementTone,
-  getScoreBadgeColor,
+  getScoreCaptionColor,
   getScoreColor,
 } from './quiz';
 
@@ -71,11 +71,11 @@ describe('getScoreColor', () => {
   });
 });
 
-describe('getScoreBadgeColor', () => {
+describe('getScoreCaptionColor', () => {
   it.each(['green', 'yellow', 'red'] as const)(
-    'returns the %s capsule colors',
+    'returns the %s caption color',
     tone => {
-      expect(getScoreBadgeColor(tone)).toContain(`bg-${tone}-100`);
+      expect(getScoreCaptionColor(tone)).toContain(`text-${tone}-800`);
     },
   );
 });

@@ -2,14 +2,14 @@ import React from 'react';
 
 import { WordQuizResult } from '../../../types/api';
 import { FamiliarityLevel } from '../../../types/base';
-import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
+import { QuizResultHeader } from '../../shared/components/QuizResultHeader';
 import { QuizScoreHero } from '../../shared/components/QuizScoreHero';
 import {
   FAMILIARITY_LABELS,
   getFamiliarityDisplayColors,
   getFamiliarityLabel,
 } from '../../shared/constants/familiarity';
-import { getImprovementTone } from '../../shared/constants/quiz';
+import { AccuracyTone, getImprovementTone } from '../../shared/constants/quiz';
 
 interface WordQuizResultsProps {
   results: WordQuizResult[];
@@ -76,6 +76,40 @@ const SummaryStat: React.FC<SummaryStatProps> = ({
   </span>
 );
 
+const IMPROVEMENT_MESSAGES: Record<AccuracyTone, string> = {
+  green: 'Great progress on your words.',
+  yellow: 'Some words improved. Keep practising.',
+  red: 'Review the words and try again.',
+};
+
+/**
+ * Pick the tone and feedback of a word quiz. Words already at the top
+ * familiarity cannot improve, so a quiz that kept all of them there counts as a
+ * good result despite its 0% improvement rate.
+ *
+ * @param results - Results of the quiz
+ * @param improvementRate - Improvement percentage (0-100)
+ */
+const getFeedback = (results: WordQuizResult[], improvementRate: number) => {
+  const allStayedFamiliar =
+    results.length > 0 &&
+    results.every(
+      result =>
+        result.oldFamiliarity === FamiliarityLevel.GREEN &&
+        result.newFamiliarity === FamiliarityLevel.GREEN,
+    );
+
+  if (allStayedFamiliar) {
+    return {
+      tone: 'green' as const,
+      message: 'All words are still fully familiar.',
+    };
+  }
+
+  const tone = getImprovementTone(improvementRate);
+  return { tone, message: IMPROVEMENT_MESSAGES[tone] };
+};
+
 const STAT_COLORS = {
   red: 'text-red-700 dark:text-red-300',
   yellow: 'text-yellow-700 dark:text-yellow-300',
@@ -133,6 +167,7 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
     totalQuestions > 0
       ? Math.round((improvementCount * 1000) / totalQuestions) / 10
       : 0;
+  const { tone, message } = getFeedback(results, improvementRate);
 
   const summaryRows: { heading: string; stats: SummaryStatProps[] }[] = [
     {
@@ -179,22 +214,13 @@ export const WordQuizResults: React.FC<WordQuizResultsProps> = ({
 
   return (
     <div className='mx-auto max-w-4xl pt-8'>
-      {/* Header */}
-      <div className='mb-8 text-center'>
-        <StatusIcon name='success' tone='success' className='mb-4' />
-        <h1 className='mb-2 text-xl font-semibold text-gray-900 lg:text-3xl dark:text-white'>
-          Quiz Complete
-        </h1>
-        <p className='text-gray-600 lg:text-lg dark:text-gray-300'>
-          Summary of your quiz results.
-        </p>
-      </div>
+      <QuizResultHeader tone={tone} message={message} />
 
       {/* Summary */}
       <div className='glass-panel mt-4 mb-8 grid grid-cols-1 gap-4 rounded-2xl p-8'>
         <QuizScoreHero
           percentage={improvementRate}
-          tone={getImprovementTone(improvementRate)}
+          tone={tone}
           percentageLabel='improvement rate'
           caption={`Improvement across ${totalQuestions} ${totalQuestions === 1 ? 'word' : 'words'}`}
         />

@@ -151,9 +151,7 @@ describe('NotesTab', () => {
     renderTab({ notes: [], searchTerm: 'xyz' });
 
     expect(screen.getByText('No notes found')).toBeInTheDocument();
-    expect(
-      screen.getByText('No notes match "xyz". Try a different search term.'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('No notes match "xyz".')).toBeInTheDocument();
   });
 
   it.each([

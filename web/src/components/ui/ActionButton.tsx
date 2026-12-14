@@ -8,6 +8,10 @@ interface ActionButtonProps {
   items: DropdownMenuItem[];
   disabled?: boolean;
   className?: string;
+  /** Accessible name, for when the visible label lacks context. */
+  ariaLabel?: string;
+  /** Trigger edge the menu lines up with. */
+  menuAlign?: 'left' | 'right';
 }
 
 export const ActionButton: React.FC<ActionButtonProps> = ({
@@ -16,6 +20,8 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
   items,
   disabled = false,
   className = '',
+  ariaLabel,
+  menuAlign,
 }) => {
   const buttonClass = `
     inline-flex items-center justify-center space-x-2 px-4 py-2 text-sm font-medium rounded-lg
@@ -29,7 +35,12 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
   `;
 
   const triggerButton = (
-    <button type='button' className={buttonClass} disabled={disabled}>
+    <button
+      type='button'
+      className={buttonClass}
+      disabled={disabled}
+      aria-label={ariaLabel}
+    >
       <div className='flex items-center space-x-2'>
         {icon && <span>{icon}</span>}
         <span>{label}</span>
@@ -52,6 +63,11 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
   );
 
   return (
-    <DropdownMenu trigger={triggerButton} items={items} disabled={disabled} />
+    <DropdownMenu
+      trigger={triggerButton}
+      items={items}
+      disabled={disabled}
+      align={menuAlign}
+    />
   );
 };
