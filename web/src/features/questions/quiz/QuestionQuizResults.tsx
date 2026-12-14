@@ -1,12 +1,9 @@
 import React from 'react';
 
 import { QuestionQuizResult } from '../../../types/api';
-import { StatusIcon } from '../../../components/ui/icons/StatusIcon';
+import { QuizResultHeader } from '../../shared/components/QuizResultHeader';
 import { QuizScoreHero } from '../../shared/components/QuizScoreHero';
-import {
-  ACCURACY_THRESHOLDS,
-  getAccuracyTone,
-} from '../../shared/constants/quiz';
+import { getAccuracyTone } from '../../shared/constants/quiz';
 import { calculateAccuracyRate } from '../question-detail/utils/accuracyCalculation';
 
 interface QuestionQuizResultsProps {
@@ -22,6 +19,7 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
     totalQuestions > 0
       ? Math.round((correctAnswers / totalQuestions) * 100)
       : 0;
+  const tone = getAccuracyTone(accuracyPercentage);
 
   const getOptionText = (result: QuestionQuizResult, key: string | null) => {
     if (!key) {
@@ -59,36 +57,16 @@ export const QuestionQuizResults: React.FC<QuestionQuizResultsProps> = ({
 
   return (
     <div className='mx-auto max-w-4xl pt-8'>
-      {/* Header */}
-      <div className='mb-8 text-center'>
-        <StatusIcon
-          name={
-            accuracyPercentage >= ACCURACY_THRESHOLDS.HIGH
-              ? 'success'
-              : accuracyPercentage >= ACCURACY_THRESHOLDS.MEDIUM
-                ? 'progress'
-                : 'study'
-          }
-          tone={
-            accuracyPercentage >= ACCURACY_THRESHOLDS.HIGH
-              ? 'success'
-              : 'neutral'
-          }
-          className='mb-4'
-        />
-        <h1 className='mb-2 text-xl font-semibold text-gray-900 lg:text-3xl dark:text-white'>
-          Quiz Complete
-        </h1>
-        <p className='text-gray-600 lg:text-lg dark:text-gray-300'>
-          {getPerformanceMessage(accuracyPercentage)}
-        </p>
-      </div>
+      <QuizResultHeader
+        tone={tone}
+        message={getPerformanceMessage(accuracyPercentage)}
+      />
 
       {/* Score Summary */}
       <div className='glass-panel mb-8 rounded-2xl p-8'>
         <QuizScoreHero
           percentage={accuracyPercentage}
-          tone={getAccuracyTone(accuracyPercentage)}
+          tone={tone}
           caption={`${correctAnswers} out of ${totalQuestions} correct`}
         />
 

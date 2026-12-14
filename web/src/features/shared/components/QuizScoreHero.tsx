@@ -2,7 +2,7 @@ import React from 'react';
 
 import {
   AccuracyTone,
-  getScoreBadgeColor,
+  getScoreCaptionColor,
   getScoreColor,
 } from '../constants/quiz';
 
@@ -13,12 +13,12 @@ interface QuizScoreHeroProps {
   tone: AccuracyTone;
   /** Accessible name of the percentage, for when `caption` does not name it. */
   percentageLabel?: string;
-  /** Short text shown in the capsule under the percentage. */
+  /** Short text shown under the percentage. */
   caption: string;
 }
 
 /**
- * Headline of a quiz result summary: a large percentage with a capsule below it.
+ * Headline of a quiz result summary: a large percentage with a caption below it.
  */
 export const QuizScoreHero: React.FC<QuizScoreHeroProps> = ({
   percentage,
@@ -33,9 +33,7 @@ export const QuizScoreHero: React.FC<QuizScoreHeroProps> = ({
     >
       {percentage}%
     </div>
-    <div
-      className={`inline-flex items-center rounded-full border px-4 py-2 font-semibold md:text-lg ${getScoreBadgeColor(tone)}`}
-    >
+    <div className={`font-semibold md:text-lg ${getScoreCaptionColor(tone)}`}>
       {caption}
     </div>
   </div>
