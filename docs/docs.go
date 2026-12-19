@@ -1769,6 +1769,12 @@ const docTemplate = `{
                         "description": "Sort columns, comma-separated. Format: col,-col. Allowed: id,word,familiarity,count_practise,created_at",
                         "name": "sort",
                         "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Result ranking. 'relevance' groups results as exact word match, other word-field match, then definition/notes match; the sort parameter applies within each group. Omit for plain sorting.",
+                        "name": "rank",
+                        "in": "query"
                     }
                 ],
                 "responses": {

@@ -1825,6 +1825,12 @@ paths:
         in: query
         name: sort
         type: string
+      - description: Result ranking. 'relevance' groups results as exact word match,
+          other word-field match, then definition/notes match; the sort parameter
+          applies within each group. Omit for plain sorting.
+        in: query
+        name: rank
+        type: string
       produces:
       - application/json
       responses:

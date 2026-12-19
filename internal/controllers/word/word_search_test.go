@@ -108,6 +108,76 @@ func (suite *ControllerTestSuite) TestSearchWordsInvalidSortColumn() {
 	assert.Equal(suite.T(), http.StatusBadRequest, w.Code)
 }
 
+// TestSearchWordsRank tests the rank query parameter of the SearchWords handler
+func (suite *ControllerTestSuite) TestSearchWordsRank() {
+	limitPtr := uint64(100)
+	offsetPtr := uint64(0)
+	sampleWords := getSampleWords()
+	sampleDefinition := getSampleWordDefinitions()
+	filterBody := `{"conditions": [{"key": "word", "operator": "like", "value": "%lemon%"}, {"key": "definition", "operator": "like", "value": "%lemon%"}], "logic": "OR"}`
+
+	tests := []struct {
+		name       string
+		query      string
+		setupMock  func()
+		wantStatus int
+		wantIDs    []int
+	}{
+		{
+			name:       "unsupported rank is rejected",
+			query:      "?rank=popularity",
+			setupMock:  func() {},
+			wantStatus: http.StatusBadRequest,
+		},
+		{
+			name:  "relevance puts the word-field hit before the definition-only hit",
+			query: "?rank=relevance",
+			setupMock: func() {
+				suite.mockWordPeer.EXPECT().
+					Select(([]*string)(nil), squirrel.Like{schema.WORD_WORD: "%lemon%"}, ([]*string)(nil), (*uint64)(nil), (*uint64)(nil)).
+					Return([]*dbModels.Word{sampleWords[3]}, nil).Times(1)
+				suite.mockWordDefinitionPeer.EXPECT().
+					Select(([]*string)(nil), squirrel.Like{schema.WORD_DEFINITIONS_DEFINITION: "%lemon%"}, ([]*string)(nil), (*uint64)(nil), (*uint64)(nil)).
+					Return([]*dbModels.WordDefinition{sampleDefinition[0]}, nil).Times(1)
+				// The default sort (word ASC) returns apple (1) before lemon (4).
+				suite.mockWordPeer.EXPECT().
+					Select([]*string{}, squirrel.Eq{schema.WORD_ID: []int{4, 1}}, mock.Anything, (*uint64)(nil), (*uint64)(nil)).
+					Return([]*dbModels.Word{sampleWords[0], sampleWords[3]}, nil).Times(1)
+				suite.mockWordDefinitionPeer.EXPECT().
+					Select([]*string{}, squirrel.Eq{schema.WORD_DEFINITIONS_WORD_ID: []int{4, 1}}, mock.Anything, (*uint64)(nil), (*uint64)(nil)).
+					Return([]*dbModels.WordDefinition{sampleDefinition[0], sampleDefinition[3]}, nil).Times(1)
+			},
+			wantStatus: http.StatusOK,
+			wantIDs:    []int{4, 1},
+		},
+	}
+
+	for _, tt := range tests {
+		suite.Run(tt.name, func() {
+			suite.SetupTest()
+			tt.setupMock()
+
+			w := httptest.NewRecorder()
+			ctx, _ := gin.CreateTestContext(w)
+			ctx.Params = gin.Params{gin.Param{Key: "limit", Value: fmt.Sprint(limitPtr)}, gin.Param{Key: "offset", Value: fmt.Sprint(offsetPtr)}}
+			ctx.Request = httptest.NewRequest(http.MethodPost, "/api/words/search"+tt.query, io.NopCloser(bytes.NewReader([]byte(filterBody))))
+			suite.controller.SearchWords(ctx)
+
+			assert.Equal(suite.T(), tt.wantStatus, w.Code)
+			if tt.wantStatus != http.StatusOK {
+				return
+			}
+			var got []*models.Word
+			assert.NoError(suite.T(), json.Unmarshal(w.Body.Bytes(), &got))
+			ids := make([]int, 0, len(got))
+			for _, word := range got {
+				ids = append(ids, *word.ID)
+			}
+			assert.Equal(suite.T(), tt.wantIDs, ids)
+		})
+	}
+}
+
 // TestSearchWordsEmptyFilterCustomSort tests that an empty filter with a valid
 // custom sort parameter fetches all records ordered by the requested column.
 func (suite *ControllerTestSuite) TestSearchWordsEmptyFilterCustomSort() {
