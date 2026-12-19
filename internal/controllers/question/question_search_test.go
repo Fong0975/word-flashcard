@@ -13,6 +13,7 @@ import (
 	"github.com/Masterminds/squirrel"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/mock"
 )
 
 // TestSearchQuestions tests the SearchQuestions handler
@@ -120,6 +121,105 @@ func (suite *ControllerTestSuite) TestSearchQuestions() {
 	}
 }
 
+// TestSearchQuestionsRank tests the rank query parameter of the SearchQuestions handler
+func (suite *ControllerTestSuite) TestSearchQuestionsRank() {
+	const keywordBody = `{"conditions":[{"key":"question","operator":"like","value":"%or%"},{"key":"notes","operator":"like","value":"%or%"}],"logic":"OR"}`
+	keywordWhere := squirrel.Or{squirrel.Like{"question": "%or%"}, squirrel.Like{"notes": "%or%"}}
+
+	build := func(id int, question, option, notes string) *dbModels.Question {
+		empty := ""
+		return &dbModels.Question{
+			Id: &id, Question: &question, OptionA: &option,
+			OptionB: &empty, OptionC: &empty, OptionD: &empty, Notes: &notes,
+		}
+	}
+	// The default sort (newest first) returns 1, 2, 3, 4; ranking regroups them.
+	matches := func() []*dbModels.Question {
+		return []*dbModels.Question{
+			build(1, "Pick one", "x", "a note with or"),
+			build(2, "Look for it", "x", ""),
+			build(3, "Pick one", "nor", ""),
+			build(4, "A or B", "x", ""),
+		}
+	}
+
+	testCases := []struct {
+		name           string
+		query          string
+		expectSelect   bool
+		selectError    error
+		expectedStatus int
+		expectedIDs    []int
+	}{
+		{
+			name:           "unsupported rank is rejected",
+			query:          "?rank=popularity",
+			expectedStatus: http.StatusBadRequest,
+		},
+		{
+			name:           "relevance groups by tier before the requested sort",
+			query:          "?rank=relevance",
+			expectSelect:   true,
+			expectedStatus: http.StatusOK,
+			expectedIDs:    []int{4, 2, 3, 1},
+		},
+		{
+			name:           "pagination applies after ranking",
+			query:          "?rank=relevance&limit=2&offset=2",
+			expectSelect:   true,
+			expectedStatus: http.StatusOK,
+			expectedIDs:    []int{3, 1},
+		},
+		{
+			name:           "offset beyond the results returns an empty array",
+			query:          "?rank=relevance&offset=10",
+			expectSelect:   true,
+			expectedStatus: http.StatusOK,
+			expectedIDs:    []int{},
+		},
+		{
+			name:           "invalid sort is rejected",
+			query:          "?rank=relevance&sort=unknown",
+			expectedStatus: http.StatusBadRequest,
+		},
+		{
+			name:           "database error",
+			query:          "?rank=relevance",
+			expectSelect:   true,
+			selectError:    errors.New("select failed"),
+			expectedStatus: http.StatusInternalServerError,
+		},
+	}
+
+	for _, tc := range testCases {
+		suite.Run(tc.name, func() {
+			suite.SetupTest()
+			if tc.expectSelect {
+				suite.mockQuestionPeer.EXPECT().
+					Select([]*string{}, keywordWhere, mock.Anything, (*uint64)(nil), (*uint64)(nil)).
+					Return(matches(), tc.selectError).Once()
+			}
+
+			w := httptest.NewRecorder()
+			ctx, _ := gin.CreateTestContext(w)
+			ctx.Request = httptest.NewRequest(http.MethodPost, "/api/questions/search"+tc.query, io.NopCloser(bytes.NewReader([]byte(keywordBody))))
+			suite.controller.SearchQuestions(ctx)
+
+			assert.Equal(suite.T(), tc.expectedStatus, w.Code)
+			if tc.expectedStatus != http.StatusOK {
+				return
+			}
+			var got []*models.Question
+			assert.NoError(suite.T(), json.Unmarshal(w.Body.Bytes(), &got))
+			ids := make([]int, 0, len(got))
+			for _, q := range got {
+				ids = append(ids, *q.ID)
+			}
+			assert.Equal(suite.T(), tc.expectedIDs, ids)
+		})
+	}
+}
+
 // TestParseQuestionSearchFilter tests the parseQuestionSearchFilter function
 func (suite *HelperTestSuite) TestParseQuestionSearchFilter() {
 	testCases := []struct {
@@ -159,8 +259,20 @@ func (suite *HelperTestSuite) TestParseQuestionSearchFilter() {
 			expectedOK: true,
 		},
 		{
+			name:          "notes are searchable",
+			requestBody:   `{"conditions":[{"key":"notes","operator":"like","value":"%a%"}],"logic":"OR"}`,
+			expectedWhere: squirrel.Like{"notes": "%a%"},
+			expectedOK:    true,
+		},
+		{
+			name:          "reference is searchable",
+			requestBody:   `{"conditions":[{"key":"reference","operator":"like","value":"%a%"}],"logic":"OR"}`,
+			expectedWhere: squirrel.Like{"reference": "%a%"},
+			expectedOK:    true,
+		},
+		{
 			name:        "existing column that is not searchable",
-			requestBody: `{"conditions":[{"key":"notes","operator":"like","value":"%a%"}],"logic":"OR"}`,
+			requestBody: `{"conditions":[{"key":"answer","operator":"eq","value":"A"}],"logic":"OR"}`,
 		},
 		{
 			name:        "SQL expression as key",

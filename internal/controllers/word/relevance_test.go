@@ -4,7 +4,6 @@ import (
 	"testing"
 	dbModels "word-flashcard/data/models"
 	"word-flashcard/data/schema"
-	"word-flashcard/internal/models"
 
 	"github.com/Masterminds/squirrel"
 	"github.com/stretchr/testify/assert"
@@ -21,118 +20,6 @@ func relevanceTestWordIDs(words []*dbModels.Word) []int {
 		ids = append(ids, *w.Id)
 	}
 	return ids
-}
-
-// TestValidateRankParam tests the validateRankParam function
-func TestValidateRankParam(t *testing.T) {
-	tests := []struct {
-		name    string
-		rank    string
-		wantErr bool
-	}{
-		{name: "empty means no ranking", rank: "", wantErr: false},
-		{name: "relevance is supported", rank: "relevance", wantErr: false},
-		{name: "unknown value is rejected", rank: "popularity", wantErr: true},
-		{name: "value is case sensitive", rank: "Relevance", wantErr: true},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			err := validateRankParam(tt.rank)
-			if tt.wantErr {
-				assert.Error(t, err)
-			} else {
-				assert.NoError(t, err)
-			}
-		})
-	}
-}
-
-// TestExtractExactTerms tests the extractExactTerms function
-func TestExtractExactTerms(t *testing.T) {
-	tests := []struct {
-		name   string
-		filter *models.SearchFilter
-		want   []string
-	}{
-		{name: "nil filter", filter: nil, want: nil},
-		{
-			name: "like with surrounding wildcards",
-			filter: &models.SearchFilter{Conditions: []models.SearchCondition{
-				{Key: schema.WORD_WORD, Operator: "like", Value: "%pleasant%"},
-			}},
-			want: []string{"pleasant"},
-		},
-		{
-			name: "equal operator keeps the value",
-			filter: &models.SearchFilter{Conditions: []models.SearchCondition{
-				{Key: schema.WORD_WORD, Operator: "eq", Value: "pleasant"},
-			}},
-			want: []string{"pleasant"},
-		},
-		{
-			name: "escaped wildcards are literal",
-			filter: &models.SearchFilter{Conditions: []models.SearchCondition{
-				{Key: schema.WORD_WORD, Operator: "like", Value: `%100\%\_ok%`},
-			}},
-			want: []string{"100%_ok"},
-		},
-		{
-			name: "unescaped inner wildcard is skipped",
-			filter: &models.SearchFilter{Conditions: []models.SearchCondition{
-				{Key: schema.WORD_WORD, Operator: "like", Value: "%ple_sant%"},
-			}},
-			want: nil,
-		},
-		{
-			name: "only wildcards yields nothing",
-			filter: &models.SearchFilter{Conditions: []models.SearchCondition{
-				{Key: schema.WORD_WORD, Operator: "like", Value: "%%"},
-			}},
-			want: nil,
-		},
-		{
-			name: "other columns and operators are ignored",
-			filter: &models.SearchFilter{Conditions: []models.SearchCondition{
-				{Key: schema.WORD_FAMILIARITY, Operator: "in", Value: `["red"]`},
-				{Key: schema.WORD_WORD, Operator: "ne", Value: "pleasant"},
-			}},
-			want: nil,
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			assert.Equal(t, tt.want, extractExactTerms(tt.filter))
-		})
-	}
-}
-
-// TestUnescapeLikePattern tests the unescapeLikePattern function
-func TestUnescapeLikePattern(t *testing.T) {
-	tests := []struct {
-		name        string
-		pattern     string
-		want        string
-		wantLiteral bool
-	}{
-		{name: "plain text", pattern: "pleasant", want: "pleasant", wantLiteral: true},
-		{name: "escaped percent", pattern: `a\%b`, want: "a%b", wantLiteral: true},
-		{name: "escaped underscore", pattern: `a\_b`, want: "a_b", wantLiteral: true},
-		{name: "escaped backslash", pattern: `a\\b`, want: `a\b`, wantLiteral: true},
-		{name: "trailing lone backslash is kept", pattern: `ab\`, want: `ab\`, wantLiteral: true},
-		{name: "unescaped percent", pattern: "a%b", want: "", wantLiteral: false},
-		{name: "unescaped underscore", pattern: "a_b", want: "", wantLiteral: false},
-		{name: "multibyte text", pattern: "愉快pleasant", want: "愉快pleasant", wantLiteral: true},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			got, ok := unescapeLikePattern(tt.pattern)
-			assert.Equal(t, tt.wantLiteral, ok)
-			assert.Equal(t, tt.want, got)
-		})
-	}
 }
 
 // TestRankWordsByRelevance tests the rankWordsByRelevance function
@@ -200,39 +87,6 @@ func TestRankWordsByRelevance(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := rankWordsByRelevance(tt.words, tt.wordFieldIDs, tt.exactTerms)
-			assert.Equal(t, tt.wantIDs, relevanceTestWordIDs(got))
-		})
-	}
-}
-
-// TestPaginateWords tests the paginateWords function
-func TestPaginateWords(t *testing.T) {
-	u := func(v uint64) *uint64 { return &v }
-	words := []*dbModels.Word{
-		newRelevanceTestWord(1, "a"),
-		newRelevanceTestWord(2, "b"),
-		newRelevanceTestWord(3, "c"),
-		newRelevanceTestWord(4, "d"),
-		newRelevanceTestWord(5, "e"),
-	}
-
-	tests := []struct {
-		name    string
-		limit   *uint64
-		offset  *uint64
-		wantIDs []int
-	}{
-		{name: "no limit and no offset", limit: nil, offset: nil, wantIDs: []int{1, 2, 3, 4, 5}},
-		{name: "first page", limit: u(2), offset: u(0), wantIDs: []int{1, 2}},
-		{name: "middle page", limit: u(2), offset: u(2), wantIDs: []int{3, 4}},
-		{name: "last partial page", limit: u(2), offset: u(4), wantIDs: []int{5}},
-		{name: "offset beyond the end", limit: u(2), offset: u(10), wantIDs: []int{}},
-		{name: "limit larger than the list", limit: u(100), offset: u(1), wantIDs: []int{2, 3, 4, 5}},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			got := paginateWords(words, tt.limit, tt.offset)
 			assert.Equal(t, tt.wantIDs, relevanceTestWordIDs(got))
 		})
 	}

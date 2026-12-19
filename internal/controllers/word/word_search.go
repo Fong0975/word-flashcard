@@ -56,7 +56,7 @@ func (wc *Controller) SearchWords(c *gin.Context) {
 	}
 
 	rank := c.Query("rank")
-	if err := validateRankParam(rank); err != nil {
+	if err := common.ValidateRankParam(rank); err != nil {
 		common.ResponseError(http.StatusBadRequest, "Invalid rank parameter", models.ErrCodeInvalidRequest, err, c)
 		return
 	}
@@ -110,8 +110,8 @@ func (wc *Controller) SearchWords(c *gin.Context) {
 
 	// ================ 8. Query final words with pagination ================
 	var wordEntities []*models.Word
-	if rank == rankRelevance {
-		wordEntities, err = wc.queryRankedWordsByIDsWithPagination(finalWordIDs, orderByClauses, wordsIDs, extractExactTerms(wordsFilter), &limitPtr, &offsetPtr)
+	if rank == common.RankRelevance {
+		wordEntities, err = wc.queryRankedWordsByIDsWithPagination(finalWordIDs, orderByClauses, wordsIDs, common.ExtractLikeTerms(wordsFilter, schema.WORD_WORD), &limitPtr, &offsetPtr)
 	} else {
 		wordEntities, err = wc.queryWordsByIDsWithPagination(finalWordIDs, orderByClauses, &limitPtr, &offsetPtr)
 	}

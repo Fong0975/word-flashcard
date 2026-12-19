@@ -1377,7 +1377,7 @@ paths:
       - application/json
       description: |-
         Search questions using filter criteria with pagination and multi-column sorting. An empty body returns all questions.
-        Allowed condition keys: question, option_a, option_b, option_c, option_d, reminder.
+        Allowed condition keys: question, option_a, option_b, option_c, option_d, reference, notes, reminder.
       parameters:
       - description: Search filter criteria
         in: body
@@ -1396,6 +1396,11 @@ paths:
           Allowed: id,question,answer,count_practise,count_failure_practise,created_at,updated_at'
         in: query
         name: sort
+        type: string
+      - description: Result ranking. 'relevance' groups whole-word, partial, option,
+          then notes/reference matches; sort applies within each group.
+        in: query
+        name: rank
         type: string
       produces:
       - application/json
@@ -1825,9 +1830,9 @@ paths:
         in: query
         name: sort
         type: string
-      - description: Result ranking. 'relevance' groups results as exact word match,
-          other word-field match, then definition/notes match; the sort parameter
-          applies within each group. Omit for plain sorting.
+      - description: Result ranking. 'relevance' groups exact word, partial word,
+          then definition/notes matches; sort applies within each group. Omit for
+          plain sorting.
         in: query
         name: rank
         type: string

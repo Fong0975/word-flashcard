@@ -27,33 +27,33 @@ func (qc *Controller) ListQuestions(c *gin.Context) {
 	qc.respondQuestionList(c, nil)
 }
 
-// respondQuestionList writes the page of questions matching where, using the
-// limit, offset and sort query parameters. A nil where matches all questions.
-// Invalid parameters and database failures are written as error responses.
-func (qc *Controller) respondQuestionList(c *gin.Context, where squirrel.Sqlizer) {
-	// ================ 1. Parse pagination parameters ================
+// listQuery holds the pagination and ordering of a question list request.
+type listQuery struct {
+	limit   uint64
+	offset  uint64
+	orderBy []*string
+}
+
+// parseListQuery reads the limit, offset and sort query parameters, falling back
+// to the newest-first default order. On invalid input it writes a 400 response
+// and returns false.
+func parseListQuery(c *gin.Context) (listQuery, bool) {
 	limit, offset, err := common.ParseLimitAndOffsetFromPath(c)
 	if err != nil {
 		common.ResponseError(http.StatusBadRequest, "Invalid limit/offset parameter", models.ErrCodeInvalidRequest, err, c)
-		return
+		return listQuery{}, false
 	}
 
-	// Convert to *uint64 for database layer
-	limitPtr := uint64(limit)
-	offsetPtr := uint64(offset)
-
-	// ================ 2. Parse and validate sort parameters ================
 	sortParam, err := models.ParseSortParam(c.Query("sort"))
 	if err != nil {
 		common.ResponseError(http.StatusBadRequest, "Invalid sort parameter", models.ErrCodeInvalidRequest, err, c)
-		return
+		return listQuery{}, false
 	}
 	if err := sortParam.Validate(questionSortableColumns); err != nil {
 		common.ResponseError(http.StatusBadRequest, "Invalid sort parameter", models.ErrCodeInvalidRequest, err, c)
-		return
+		return listQuery{}, false
 	}
 
-	// Build ORDER BY clauses: use provided sort or fall back to default
 	var orderByClauses []*string
 	if !sortParam.IsEmpty() {
 		orderByClauses = sortParam.ToOrderByClauses()
@@ -63,16 +63,23 @@ func (qc *Controller) respondQuestionList(c *gin.Context, where squirrel.Sqlizer
 		orderByClauses = []*string{&defaultOrder1, &defaultOrder2}
 	}
 
-	// ================ 3. Fetch data from database ================
-	questions, err := qc.questionPeer.Select([]*string{}, where, orderByClauses, &limitPtr, &offsetPtr)
+	return listQuery{limit: uint64(limit), offset: uint64(offset), orderBy: orderByClauses}, true
+}
+
+// respondQuestionList writes the page of questions matching where, using the
+// limit, offset and sort query parameters. A nil where matches all questions.
+// Invalid parameters and database failures are written as error responses.
+func (qc *Controller) respondQuestionList(c *gin.Context, where squirrel.Sqlizer) {
+	query, ok := parseListQuery(c)
+	if !ok {
+		return
+	}
+
+	questions, err := qc.questionPeer.Select([]*string{}, where, query.orderBy, &query.limit, &query.offset)
 	if err != nil {
 		common.ResponseError(http.StatusInternalServerError, "Failed to fetch data from database", models.ErrCodeInternalError, err, c)
 		return
 	}
 
-	// ================ 4. Transform data to API model ================
-	questionEntities := qc.convertToEntities(questions)
-
-	// ================ 5. Send response ================
-	common.ResponseSuccess(http.StatusOK, questionEntities, c)
+	common.ResponseSuccess(http.StatusOK, qc.convertToEntities(questions), c)
 }
