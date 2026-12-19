@@ -83,8 +83,8 @@ describe('EntityListSection', () => {
     const [firstHeader, secondHeader] = screen
       .getAllByRole('heading')
       .map(heading => heading.parentElement);
-    expect(firstHeader).toHaveClass('pt-4');
-    expect(secondHeader).toHaveClass('pt-3');
+    expect(firstHeader).not.toHaveClass('pt-2');
+    expect(secondHeader).toHaveClass('pt-2');
     expect(renderGroupHeader).toHaveBeenNthCalledWith(
       1,
       { id: 1, name: 'word-1' },
@@ -95,6 +95,30 @@ describe('EntityListSection', () => {
       { id: 2, name: 'word-2' },
       { id: 1, name: 'word-1' },
     );
+  });
+
+  it.each([
+    { name: 'a card', withHeader: false },
+    { name: 'a group header', withHeader: true },
+  ])('keeps the first item, $name, below the toolbar row', ({ withHeader }) => {
+    render(
+      <EntityListSection
+        {...baseProps}
+        entities={buildEntities(2)}
+        renderCard={entity => <span>{entity.name}</span>}
+        renderGroupHeader={withHeader ? () => <h3>Group</h3> : undefined}
+        currentPage={1}
+        itemsPerPage={10}
+        totalCount={2}
+        loading={false}
+        totalPages={1}
+        hasNext={false}
+        hasPrevious={false}
+      />,
+    );
+
+    const list = screen.getByText('word-1').closest('.space-y-3');
+    expect(list).toHaveClass('pt-3');
   });
 
   it('shows the total count as plain text when there is no click handler', () => {
