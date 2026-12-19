@@ -11,7 +11,10 @@ export const Header: React.FC = () => {
   const { isDarkMode, toggleTheme } = useDarkMode();
 
   return (
-    <header className='glass-panel-strong relative z-20 border-x-0 border-t-0'>
+    // The ::before extends the header tint above the page so iOS overscroll
+    // shows it instead of the fixed backdrop. No backdrop-blur there: nested
+    // inside the header's own blur it would have nothing to sample.
+    <header className='glass-panel-strong relative z-20 border-x-0 border-t-0 pt-[env(safe-area-inset-top)] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-screen before:bg-white/[58%] dark:before:bg-gray-800/[64%]'>
       <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
         <div className='flex h-16 items-center justify-between'>
           {/* Logo and Title */}
