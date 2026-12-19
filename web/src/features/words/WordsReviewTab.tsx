@@ -37,11 +37,11 @@ import {
 } from '../shared/components/QuickFilterBar';
 import { SortMenu } from '../shared/components/SortMenu';
 import { SearchGroupHeader } from '../shared/components/SearchGroupHeader';
+import { SearchScopeToggle } from '../shared/components/SearchScopeToggle';
+import { useSearchScope } from '../shared/hooks/useSearchScope';
 
 import { WordFormModal } from './word-form';
 import { WordCard } from './WordCard';
-import { SearchScopeToggle } from './SearchScopeToggle';
-import { useWordSearchScope } from './useWordSearchScope';
 import { WORD_MATCH_GROUP_LABELS, getWordMatchGroup } from './wordSearchMatch';
 import {
   hasExactWordMatch,
@@ -102,9 +102,8 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
     SESSION_QUICK_FILTERS_KEY,
   );
 
-  const { scope: searchScope, setScope: setSearchScope } = useWordSearchScope(
-    SESSION_SEARCH_SCOPE_KEY,
-  );
+  const { scope: searchScope, setScope: setSearchScope } =
+    useSearchScope<'word'>(SESSION_SEARCH_SCOPE_KEY, 'word');
 
   // Read the persisted search term from sessionStorage once on mount (clears when browser closes).
   const [initialSessionTerm] = useState(
@@ -264,7 +263,12 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
         }}
         toolbarContent={sortToolbar}
         searchInlineContent={
-          <SearchScopeToggle value={searchScope} onChange={setSearchScope} />
+          <SearchScopeToggle
+            value={searchScope}
+            narrowScope='word'
+            narrowLabel='Word only'
+            onChange={setSearchScope}
+          />
         }
         quickFiltersContent={
           <QuickFilterBar

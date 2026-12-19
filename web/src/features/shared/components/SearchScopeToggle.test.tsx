@@ -11,7 +11,14 @@ describe('SearchScopeToggle', () => {
     'shows $label and switches to $next on click',
     async ({ value, label, next }) => {
       const onChange = vi.fn();
-      render(<SearchScopeToggle value={value} onChange={onChange} />);
+      render(
+        <SearchScopeToggle
+          value={value}
+          narrowScope='word'
+          narrowLabel='Word only'
+          onChange={onChange}
+        />,
+      );
 
       const button = screen.getByRole('button', {
         name: `Search scope: ${label}`,
@@ -22,4 +29,22 @@ describe('SearchScopeToggle', () => {
       expect(onChange).toHaveBeenCalledWith(next);
     },
   );
+
+  it('explains the switch in its tooltip', () => {
+    render(
+      <SearchScopeToggle
+        value='all'
+        narrowScope='question'
+        narrowLabel='Question only'
+        onChange={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Search scope: All fields' }),
+    ).toHaveAttribute(
+      'title',
+      'Search in: All fields. Click to switch to Question only.',
+    );
+  });
 });

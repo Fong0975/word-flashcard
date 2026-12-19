@@ -23,6 +23,8 @@ export interface UseQuestionsActions {
   fetchQuestions: (page?: number) => Promise<string | undefined>;
 }
 
+export type QuestionSearchScope = 'all' | 'question';
+
 export interface UseQuestionsOptions {
   itemsPerPage?: number;
   initialPage?: number;
@@ -34,6 +36,11 @@ export interface UseQuestionsOptions {
    */
   extraConditions?: readonly SearchCondition[];
   sort?: string;
+  /**
+   * Which fields the keyword is matched against: `all` also searches options,
+   * notes and reference, `question` only the question text.
+   */
+  searchScope?: QuestionSearchScope;
 }
 
 export interface UseQuestionsReturn
@@ -45,27 +52,36 @@ const SEARCHABLE_QUESTION_KEYS = [
   'option_b',
   'option_c',
   'option_d',
+  'notes',
+  'reference',
 ] as const;
 
+const isKeywordCondition = (condition: SearchCondition): boolean =>
+  condition.key === 'question' && condition.operator === SearchOperation.LIKE;
+
 /**
- * Builds a filter matching questions whose text or any answer option contains
- * the whole search term, narrowed by any extra conditions.
+ * Builds a filter matching questions whose text, any answer option, notes or
+ * reference contains the whole search term, narrowed by any extra conditions.
  *
  * A filter has a single logic operator, so it cannot OR the keyword across
- * fields and also AND the extra conditions. With extra conditions, the keyword
- * is therefore matched against the question text only.
+ * fields and also AND the extra conditions. With extra conditions, or when the
+ * user asks for it, the keyword is therefore matched against the question text
+ * only.
  *
  * @param searchTerm - Raw search input; surrounding whitespace is ignored.
  * @param extraConditions - Conditions every result must also satisfy.
+ * @param searchScope - `question` limits the keyword to the question text.
  * @returns The filter, or `undefined` when there is nothing to filter by.
  */
 const createQuestionsSearchFilter = (
   searchTerm: string,
   extraConditions: readonly SearchCondition[] = [],
+  searchScope: QuestionSearchScope = 'all',
 ): SearchFilter | undefined => {
   const hasExtra = extraConditions.length > 0;
   const keyword = searchTerm.trim();
-  const keywordKeys = hasExtra
+  const questionOnly = hasExtra || searchScope === 'question';
+  const keywordKeys = questionOnly
     ? (['question'] as const)
     : SEARCHABLE_QUESTION_KEYS;
   const value = `%${escapeLikePattern(keyword)}%`;
@@ -78,7 +94,10 @@ const createQuestionsSearchFilter = (
     return undefined;
   }
 
-  return { conditions, logic: hasExtra ? SearchLogic.AND : SearchLogic.OR };
+  return {
+    conditions,
+    logic: questionOnly ? SearchLogic.AND : SearchLogic.OR,
+  };
 };
 
 export const useQuestions = (
@@ -91,6 +110,7 @@ export const useQuestions = (
     autoFetch = true,
     extraConditions,
     sort,
+    searchScope = 'all',
   } = options;
 
   // Use a ref so the fetchList closure always reads the latest sort value
@@ -103,13 +123,20 @@ export const useQuestions = (
       entityName: 'questions',
       apiService: {
         fetchList: params =>
-          apiService.searchQuestions({ ...params, sort: sortRef.current }),
+          apiService.searchQuestions({
+            ...params,
+            sort: sortRef.current,
+            // Only a keyword search has a relevance to rank by.
+            rank: params.searchFilter?.conditions.some(isKeywordCondition)
+              ? 'relevance'
+              : undefined,
+          }),
         getCount: searchFilter => apiService.getQuestionsCount(searchFilter),
       },
       searchConfig: {
         type: 'server',
         createSearchFilter: searchTerm =>
-          createQuestionsSearchFilter(searchTerm, extraConditions),
+          createQuestionsSearchFilter(searchTerm, extraConditions, searchScope),
       },
       itemsPerPage,
       initialPage,
@@ -122,6 +149,7 @@ export const useQuestions = (
       initialSearchTerm,
       autoFetch,
       extraConditions,
+      searchScope,
       sortRef,
     ],
   );

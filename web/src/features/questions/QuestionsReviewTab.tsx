@@ -11,6 +11,9 @@ import { useUrlSyncedEntityList } from '../shared/hooks/useUrlSyncedEntityList';
 import { useQuickFilters } from '../shared/hooks/useQuickFilters';
 import { QuickFilterBar } from '../shared/components/QuickFilterBar';
 import { SortMenu } from '../shared/components/SortMenu';
+import { SearchGroupHeader } from '../shared/components/SearchGroupHeader';
+import { SearchScopeToggle } from '../shared/components/SearchScopeToggle';
+import { useSearchScope } from '../shared/hooks/useSearchScope';
 import {
   WITH_REMINDER_CONDITIONS,
   WITH_REMINDER_FILTER,
@@ -20,6 +23,10 @@ import { ModalLoadingFallback } from '../../components/ui/ModalLoadingFallback';
 import { Question } from '../../types/api';
 
 import { QuestionCard } from './QuestionCard';
+import {
+  QUESTION_MATCH_GROUP_LABELS,
+  getQuestionMatchGroup,
+} from './questionSearchMatch';
 import { QuestionFormModal } from './question-form/QuestionFormModal';
 
 // Pulls in `recharts`, so it's only downloaded once the stats modal is
@@ -32,6 +39,10 @@ const QuestionStatsModal = lazy(() =>
 
 const SESSION_SEARCH_KEY = 'question-review-search';
 const SESSION_QUICK_FILTERS_KEY = 'question-review-quick-filters';
+const SESSION_SEARCH_SCOPE_KEY = 'question-review-search-scope';
+
+const SORT_WITHIN_MATCHES_HINT =
+  'Best matches first, then sorted within groups';
 
 const QUESTION_QUICK_FILTERS = [WITH_REMINDER_FILTER];
 
@@ -60,6 +71,9 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
   const { activeFilters, toggleFilter, filtersKey } = useQuickFilters(
     SESSION_QUICK_FILTERS_KEY,
   );
+
+  const { scope: searchScope, setScope: setSearchScope } =
+    useSearchScope<'question'>(SESSION_SEARCH_SCOPE_KEY, 'question');
 
   // Read the persisted search term from sessionStorage once on mount (clears when browser closes).
   const [initialSessionTerm] = useState(
@@ -92,6 +106,7 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
     initialSearchTerm: initialSessionTerm,
     extraConditions,
     sort: initialUrlSort,
+    searchScope,
   });
 
   const {
@@ -101,8 +116,10 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
   } = useUrlSyncedEntityList({
     entityListHook: questionsHook,
     sessionSearchKey: SESSION_SEARCH_KEY,
-    filtersKey,
+    filtersKey: `${filtersKey}|${searchScope}`,
   });
+
+  const committedTerm = patchedQuestionsHook.searchTerm.trim();
 
   const handleNew = () => {
     modalManager.openModal(MODAL_NAMES.ADD);
@@ -141,8 +158,23 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
       options={SORT_OPTIONS}
       value={urlSort}
       onChange={handleSortChange}
+      hint={committedTerm ? SORT_WITHIN_MATCHES_HINT : undefined}
     />
   );
+
+  const renderGroupHeader = (
+    question: Question,
+    previous: Question | undefined,
+  ) => {
+    if (!committedTerm) {
+      return null;
+    }
+    const group = getQuestionMatchGroup(question, committedTerm);
+    if (previous && getQuestionMatchGroup(previous, committedTerm) === group) {
+      return null;
+    }
+    return <SearchGroupHeader label={QUESTION_MATCH_GROUP_LABELS[group]} />;
+  };
 
   return (
     <EntityReviewTab
@@ -151,7 +183,7 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
         entityName: 'Question',
         entityNamePlural: 'Questions',
         enableSearch: true,
-        searchPlaceholder: 'Search questions and options...',
+        searchPlaceholder: 'Search questions, options and notes...',
         enableQuiz: true,
       }}
       actions={{
@@ -160,6 +192,14 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
         onRefresh: () => questionsHook.refresh(),
       }}
       toolbarContent={sortToolbar}
+      searchInlineContent={
+        <SearchScopeToggle
+          value={searchScope}
+          narrowScope='question'
+          narrowLabel='Question only'
+          onChange={setSearchScope}
+        />
+      }
       quickFiltersContent={
         <QuickFilterBar
           filters={QUESTION_QUICK_FILTERS}
@@ -171,8 +211,14 @@ export const QuestionsReviewTab: React.FC<QuestionsReviewTabProps> = ({
       entityListHook={patchedQuestionsHook}
       onTotalCountClick={() => setIsStatsOpen(true)}
       renderCard={(question, index) => (
-        <QuestionCard key={question.id} index={index} question={question} />
+        <QuestionCard
+          key={question.id}
+          index={index}
+          question={question}
+          searchTerm={committedTerm}
+        />
       )}
+      renderGroupHeader={renderGroupHeader}
       additionalContent={
         <>
           {/* Question Stats Modal */}

@@ -188,7 +188,7 @@ describe('EntityReviewSearchBar', () => {
       expect(
         screen.queryByRole('button', { name: 'Clear search' }) !== null,
       ).toBe(clearShown);
-      expect(screen.getByRole('textbox')).toHaveClass('pr-[8rem]');
+      expect(screen.getByRole('textbox')).toHaveClass('pr-[10rem]');
     },
   );
 
@@ -199,13 +199,13 @@ describe('EntityReviewSearchBar', () => {
       name: 'with inline content',
       onAdd: undefined,
       inline: <span>Scope</span>,
-      padding: 'pr-[8rem]',
+      padding: 'pr-[10rem]',
     },
     {
       name: 'with add and inline content',
       onAdd: vi.fn(),
       inline: <span>Scope</span>,
-      padding: 'pr-[10rem]',
+      padding: 'pr-[12rem]',
     },
   ])('reserves room for the controls: $name', ({ onAdd, inline, padding }) => {
     render(

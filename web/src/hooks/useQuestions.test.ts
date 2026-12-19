@@ -80,6 +80,8 @@ describe('useQuestions', () => {
                 'option_b',
                 'option_c',
                 'option_d',
+                'notes',
+                'reference',
               ].map(key => ({ key, operator: 'like', value: pattern })),
               logic: 'OR',
             };
@@ -128,6 +130,62 @@ describe('useQuestions', () => {
 
     expect(listSpy.mock.lastCall?.[0]?.searchFilter).toEqual(expectedFilter);
     expect(countSpy).toHaveBeenLastCalledWith(expectedFilter);
+  });
+
+  it('searches only the question text when the scope is question', async () => {
+    const listSpy = vi
+      .spyOn(apiService, 'searchQuestions')
+      .mockResolvedValue([]);
+    vi.spyOn(apiService, 'getQuestionsCount').mockResolvedValue({ count: 0 });
+
+    const { result } = renderHook(() =>
+      useQuestions({ initialSearchTerm: 'take', searchScope: 'question' }),
+    );
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(listSpy.mock.lastCall?.[0]?.searchFilter).toEqual({
+      conditions: [{ key: 'question', operator: 'like', value: '%take%' }],
+      logic: 'AND',
+    });
+  });
+
+  it.each([
+    {
+      name: 'a keyword is searched',
+      term: 'take',
+      extra: undefined,
+      rank: 'relevance',
+    },
+    {
+      name: 'a keyword is searched with extra conditions',
+      term: 'take',
+      extra: extraConditions,
+      rank: 'relevance',
+    },
+    {
+      name: 'there is no keyword',
+      term: '',
+      extra: extraConditions,
+      rank: undefined,
+    },
+    {
+      name: 'there is nothing to search',
+      term: '',
+      extra: undefined,
+      rank: undefined,
+    },
+  ])('requests rank $rank when $name', async ({ term, extra, rank }) => {
+    const listSpy = vi
+      .spyOn(apiService, 'searchQuestions')
+      .mockResolvedValue([]);
+    vi.spyOn(apiService, 'getQuestionsCount').mockResolvedValue({ count: 0 });
+
+    const { result } = renderHook(() =>
+      useQuestions({ initialSearchTerm: term, extraConditions: extra }),
+    );
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(listSpy.mock.lastCall?.[0]?.rank).toBe(rank);
   });
 
   it('keeps the server results without filtering them again', async () => {

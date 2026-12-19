@@ -21,11 +21,12 @@ interface EntityReviewSearchBarProps {
 /**
  * Right padding of the input, which keeps its text clear of the controls laid
  * over it. The classes are spelled out so Tailwind can see them. With
- * `inlineContent` the reserved width is the 6rem section plus the buttons.
+ * `inlineContent` the reserved width covers an inline section of up to 8rem
+ * plus the buttons.
  */
 const getInputPaddingClass = (hasAdd: boolean, hasInline: boolean): string => {
   if (hasInline) {
-    return hasAdd ? 'pr-[10rem]' : 'pr-[8rem]';
+    return hasAdd ? 'pr-[12rem]' : 'pr-[10rem]';
   }
   return hasAdd ? 'pr-16' : 'pr-8';
 };
