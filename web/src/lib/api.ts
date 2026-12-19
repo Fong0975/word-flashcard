@@ -56,12 +56,13 @@ export class ApiError extends Error {
   }
 }
 
-// Builds a `?limit=&offset=&sort=` query string from list/pagination params,
-// omitting any parameter that isn't provided.
+// Builds a `?limit=&offset=&sort=&rank=` query string from list/pagination
+// params, omitting any parameter that isn't provided.
 const buildListQueryString = (params: {
   limit?: number;
   offset?: number;
   sort?: string;
+  rank?: string;
 }): string => {
   const searchParams = new URLSearchParams();
 
@@ -75,6 +76,10 @@ const buildListQueryString = (params: {
 
   if (params.sort) {
     searchParams.append('sort', params.sort);
+  }
+
+  if (params.rank) {
+    searchParams.append('rank', params.rank);
   }
 
   const query = searchParams.toString();

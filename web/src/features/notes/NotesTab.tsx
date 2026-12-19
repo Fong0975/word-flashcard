@@ -271,7 +271,7 @@ export const NotesTab: React.FC = () => {
             searchTerm={notesHook.searchTerm}
           />
         ) : (
-          <div className='space-y-3'>
+          <div className='space-y-3 pt-3'>
             {orderedNotes.map((note, index) => (
               <NoteCard
                 key={note.id}

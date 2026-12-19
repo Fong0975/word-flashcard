@@ -23,13 +23,19 @@ const buildQuestion = (overrides: Partial<Question> = {}): Question => ({
   ...overrides,
 });
 
-const renderWithRouter = (question: Question) =>
+const renderWithRouter = (question: Question, searchTerm?: string) =>
   render(
     <TestMemoryRouter initialEntries={['/']}>
       <Routes>
         <Route
           path='/'
-          element={<QuestionCard index={1} question={question} />}
+          element={
+            <QuestionCard
+              index={1}
+              question={question}
+              searchTerm={searchTerm}
+            />
+          }
         />
         <Route path='/question/:id' element={<div>Question detail page</div>} />
       </Routes>
@@ -42,6 +48,53 @@ describe('QuestionCard', () => {
     expect(screen.getByText('What is 2 + 2?')).toBeInTheDocument();
     expect(screen.getByText('4')).toBeInTheDocument();
     expect(screen.getByText('3')).toBeInTheDocument();
+  });
+
+  it.each([
+    {
+      name: 'marks the keyword in the question text',
+      question: buildQuestion({ question: 'Either A or B' }),
+      term: 'or',
+      marks: ['or'],
+      source: null,
+    },
+    {
+      name: 'marks the keyword in an option',
+      question: buildQuestion({ option_a: 'nor' }),
+      term: 'or',
+      marks: ['or'],
+      source: null,
+    },
+    {
+      name: 'explains a notes-only match with a marked excerpt',
+      question: buildQuestion({ notes: '## Tip\n- either **gerund** form' }),
+      term: 'gerund',
+      marks: ['gerund'],
+      source: 'In notes',
+    },
+    {
+      name: 'explains a reference-only match',
+      question: buildQuestion({ reference: 'YBM TEST4 Q.102' }),
+      term: 'test4',
+      marks: ['TEST4'],
+      source: 'In reference',
+    },
+    {
+      name: 'marks nothing without a keyword',
+      question: buildQuestion({ notes: 'gerund' }),
+      term: '',
+      marks: [],
+      source: null,
+    },
+  ])('$name', ({ question, term, marks, source }) => {
+    const { container } = renderWithRouter(question, term);
+
+    expect(
+      Array.from(container.querySelectorAll('mark')).map(m => m.textContent),
+    ).toEqual(marks);
+    ['In notes', 'In reference'].forEach(label => {
+      expect(screen.queryByText(label) !== null).toBe(label === source);
+    });
   });
 
   it('shows a "No Practice" badge when never practiced', () => {

@@ -198,6 +198,14 @@ describe('NotesTab', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/note/1');
   });
 
+  it('keeps the first note below the count line like the other lists', () => {
+    renderTab({ notes: [buildNote({ id: 1, title: 'First note' })] });
+
+    expect(screen.getByText('First note').closest('.space-y-3')).toHaveClass(
+      'pt-3',
+    );
+  });
+
   it('updates the search term while typing, and clears it', async () => {
     const user = userEvent.setup();
     const { setSearchTerm } = renderTab({

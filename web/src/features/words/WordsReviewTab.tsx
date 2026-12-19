@@ -36,9 +36,13 @@ import {
   QuickFilterOption,
 } from '../shared/components/QuickFilterBar';
 import { SortMenu } from '../shared/components/SortMenu';
+import { SearchGroupHeader } from '../shared/components/SearchGroupHeader';
+import { SearchScopeToggle } from '../shared/components/SearchScopeToggle';
+import { useSearchScope } from '../shared/hooks/useSearchScope';
 
 import { WordFormModal } from './word-form';
 import { WordCard } from './WordCard';
+import { WORD_MATCH_GROUP_LABELS, getWordMatchGroup } from './wordSearchMatch';
 import {
   hasExactWordMatch,
   useAddWordFromSearch,
@@ -54,6 +58,10 @@ type WordsReviewTabProps = BaseComponentProps;
 
 const SESSION_SEARCH_KEY = 'word-review-search';
 const SESSION_QUICK_FILTERS_KEY = 'word-review-quick-filters';
+const SESSION_SEARCH_SCOPE_KEY = 'word-review-search-scope';
+
+const SORT_WITHIN_MATCHES_HINT =
+  'Best matches first, then sorted within groups';
 
 const SORT_OPTIONS = [
   { label: 'Default', value: '' },
@@ -93,6 +101,9 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
   const { activeFilters, toggleFilter, filtersKey } = useQuickFilters(
     SESSION_QUICK_FILTERS_KEY,
   );
+
+  const { scope: searchScope, setScope: setSearchScope } =
+    useSearchScope<'word'>(SESSION_SEARCH_SCOPE_KEY, 'word');
 
   // Read the persisted search term from sessionStorage once on mount (clears when browser closes).
   const [initialSessionTerm] = useState(
@@ -139,6 +150,7 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
     initialSearchTerm: initialSessionTerm,
     extraConditions,
     sort: initialUrlSort,
+    searchScope,
   });
 
   const {
@@ -148,8 +160,10 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
   } = useUrlSyncedEntityList({
     entityListHook: wordsHook,
     sessionSearchKey: SESSION_SEARCH_KEY,
-    filtersKey,
+    filtersKey: `${filtersKey}|${searchScope}`,
   });
+
+  const committedTerm = patchedWordsHook.searchTerm.trim();
 
   const handleNew = () => {
     modalManager.openModal(MODAL_NAMES.ADD);
@@ -215,8 +229,20 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
       options={SORT_OPTIONS}
       value={urlSort}
       onChange={handleSortChange}
+      hint={committedTerm ? SORT_WITHIN_MATCHES_HINT : undefined}
     />
   );
+
+  const renderGroupHeader = (word: Word, previous: Word | undefined) => {
+    if (!committedTerm) {
+      return null;
+    }
+    const group = getWordMatchGroup(word, committedTerm);
+    if (previous && getWordMatchGroup(previous, committedTerm) === group) {
+      return null;
+    }
+    return <SearchGroupHeader label={WORD_MATCH_GROUP_LABELS[group]} />;
+  };
 
   return (
     <>
@@ -236,6 +262,14 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
           onRefresh: () => wordsHook.refresh(),
         }}
         toolbarContent={sortToolbar}
+        searchInlineContent={
+          <SearchScopeToggle
+            value={searchScope}
+            narrowScope='word'
+            narrowLabel='Word only'
+            onChange={setSearchScope}
+          />
+        }
         quickFiltersContent={
           <QuickFilterBar
             filters={WORD_QUICK_FILTERS}
@@ -256,9 +290,11 @@ export const WordsReviewTab: React.FC<WordsReviewTabProps> = ({
             key={word.id}
             index={index}
             word={word}
+            searchTerm={committedTerm}
             onWordUpdated={() => wordsHook.refresh().catch(() => {})}
           />
         )}
+        renderGroupHeader={renderGroupHeader}
         additionalContent={
           <>
             {/* Word Stats Modal */}

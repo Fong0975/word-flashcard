@@ -21,6 +21,11 @@ export interface UseWordsActions {
   fetchWords: (page?: number) => Promise<string | undefined>;
 }
 
+export type WordSearchScope = 'all' | 'word';
+
+const isKeywordCondition = (condition: SearchCondition): boolean =>
+  condition.key === 'word' && condition.operator === SearchOperation.LIKE;
+
 export interface UseWordsOptions {
   itemsPerPage?: number;
   initialPage?: number;
@@ -29,6 +34,11 @@ export interface UseWordsOptions {
   /** Additional filter conditions to AND with keyword search results */
   extraConditions?: SearchCondition[];
   sort?: string;
+  /**
+   * Which fields the keyword is matched against: `all` also searches
+   * definitions and notes, `word` only the word itself.
+   */
+  searchScope?: WordSearchScope;
 }
 
 export interface UseWordsReturn
@@ -42,6 +52,7 @@ export const useWords = (options: UseWordsOptions = {}): UseWordsReturn => {
     autoFetch = true,
     extraConditions,
     sort,
+    searchScope = 'all',
   } = options;
 
   // Create configuration for the generic hook
@@ -50,7 +61,14 @@ export const useWords = (options: UseWordsOptions = {}): UseWordsReturn => {
       entityName: 'words',
       apiService: {
         fetchList: params =>
-          apiService.searchWords({ ...params, sort: sort || undefined }),
+          apiService.searchWords({
+            ...params,
+            sort: sort || undefined,
+            // Only a keyword search has a relevance to rank by.
+            rank: params.searchFilter?.conditions.some(isKeywordCondition)
+              ? 'relevance'
+              : undefined,
+          }),
         getCount: searchFilter => apiService.getWordsCount(searchFilter),
       },
       searchConfig: {
@@ -59,9 +77,11 @@ export const useWords = (options: UseWordsOptions = {}): UseWordsReturn => {
           const hasExtra = extraConditions && extraConditions.length > 0;
 
           // When both keyword and extra conditions are present, scope keyword to the
-          // `word` field only to avoid OR/AND logic conflicts.
+          // `word` field only to avoid OR/AND logic conflicts. The user can also
+          // ask for a word-only search explicitly.
+          const wordFieldOnly = hasExtra || searchScope === 'word';
           const keywordConditions: SearchCondition[] = searchTerm
-            ? hasExtra
+            ? wordFieldOnly
               ? [
                   {
                     key: 'word',
@@ -97,9 +117,9 @@ export const useWords = (options: UseWordsOptions = {}): UseWordsReturn => {
             return undefined;
           }
 
-          // Use OR only when there's a keyword with no extra conditions (multi-field search)
+          // Use OR only for a multi-field keyword search
           const logic =
-            searchTerm && !hasExtra ? SearchLogic.OR : SearchLogic.AND;
+            searchTerm && !wordFieldOnly ? SearchLogic.OR : SearchLogic.AND;
 
           return { conditions: allConditions, logic };
         },
@@ -116,6 +136,7 @@ export const useWords = (options: UseWordsOptions = {}): UseWordsReturn => {
       autoFetch,
       extraConditions,
       sort,
+      searchScope,
     ],
   );
 

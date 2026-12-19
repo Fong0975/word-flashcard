@@ -36,7 +36,7 @@ func (suite *ControllerTestSuite) TestCountQuestions() {
 		},
 		{
 			name:           "disallowed key",
-			requestBody:    `{"conditions":[{"key":"reference","operator":"like","value":"%a%"}],"logic":"OR"}`,
+			requestBody:    `{"conditions":[{"key":"answer","operator":"eq","value":"A"}],"logic":"OR"}`,
 			expectedStatus: http.StatusBadRequest,
 		},
 		{

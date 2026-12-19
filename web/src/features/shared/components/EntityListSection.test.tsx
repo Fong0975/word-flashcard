@@ -56,6 +56,71 @@ describe('EntityListSection', () => {
     );
   });
 
+  it('renders a group header only where the callback returns one', () => {
+    const renderGroupHeader = vi.fn(
+      (entity: TestEntity, previous: TestEntity | undefined) =>
+        previous && previous.id === 1 ? null : <h3>Group of {entity.name}</h3>,
+    );
+    render(
+      <EntityListSection
+        {...baseProps}
+        entities={buildEntities(3)}
+        renderCard={entity => <span>{entity.name}</span>}
+        renderGroupHeader={renderGroupHeader}
+        currentPage={1}
+        itemsPerPage={10}
+        totalCount={3}
+        loading={false}
+        totalPages={1}
+        hasNext={false}
+        hasPrevious={false}
+      />,
+    );
+
+    expect(
+      screen.getAllByRole('heading').map(heading => heading.textContent),
+    ).toEqual(['Group of word-1', 'Group of word-3']);
+    const [firstHeader, secondHeader] = screen
+      .getAllByRole('heading')
+      .map(heading => heading.parentElement);
+    expect(firstHeader).not.toHaveClass('pt-2');
+    expect(secondHeader).toHaveClass('pt-2');
+    expect(renderGroupHeader).toHaveBeenNthCalledWith(
+      1,
+      { id: 1, name: 'word-1' },
+      undefined,
+    );
+    expect(renderGroupHeader).toHaveBeenNthCalledWith(
+      2,
+      { id: 2, name: 'word-2' },
+      { id: 1, name: 'word-1' },
+    );
+  });
+
+  it.each([
+    { name: 'a card', withHeader: false },
+    { name: 'a group header', withHeader: true },
+  ])('keeps the first item, $name, below the toolbar row', ({ withHeader }) => {
+    render(
+      <EntityListSection
+        {...baseProps}
+        entities={buildEntities(2)}
+        renderCard={entity => <span>{entity.name}</span>}
+        renderGroupHeader={withHeader ? () => <h3>Group</h3> : undefined}
+        currentPage={1}
+        itemsPerPage={10}
+        totalCount={2}
+        loading={false}
+        totalPages={1}
+        hasNext={false}
+        hasPrevious={false}
+      />,
+    );
+
+    const list = screen.getByText('word-1').closest('.space-y-3');
+    expect(list).toHaveClass('pt-3');
+  });
+
   it('shows the total count as plain text when there is no click handler', () => {
     render(
       <EntityListSection

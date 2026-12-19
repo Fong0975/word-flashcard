@@ -165,4 +165,62 @@ describe('EntityReviewSearchBar', () => {
 
     expect(screen.getByText('Quick filters')).toBeInTheDocument();
   });
+
+  it.each([
+    { name: 'with a value', value: 'cat', clearShown: true },
+    { name: 'without a value', value: '', clearShown: false },
+  ])(
+    'renders inline content inside the input $name',
+    ({ value, clearShown }) => {
+      render(
+        <EntityReviewSearchBar
+          value={value}
+          onChange={vi.fn()}
+          onCompositionStart={vi.fn()}
+          onCompositionEnd={vi.fn()}
+          onClear={vi.fn()}
+          placeholder='Search words...'
+          inlineContent={<button type='button'>Scope</button>}
+        />,
+      );
+
+      expect(screen.getByRole('button', { name: 'Scope' })).toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: 'Clear search' }) !== null,
+      ).toBe(clearShown);
+      expect(screen.getByRole('textbox')).toHaveClass('pr-[10rem]');
+    },
+  );
+
+  it.each([
+    { name: 'plain', onAdd: undefined, inline: undefined, padding: 'pr-8' },
+    { name: 'with add', onAdd: vi.fn(), inline: undefined, padding: 'pr-16' },
+    {
+      name: 'with inline content',
+      onAdd: undefined,
+      inline: <span>Scope</span>,
+      padding: 'pr-[10rem]',
+    },
+    {
+      name: 'with add and inline content',
+      onAdd: vi.fn(),
+      inline: <span>Scope</span>,
+      padding: 'pr-[12rem]',
+    },
+  ])('reserves room for the controls: $name', ({ onAdd, inline, padding }) => {
+    render(
+      <EntityReviewSearchBar
+        value='cat'
+        onChange={vi.fn()}
+        onCompositionStart={vi.fn()}
+        onCompositionEnd={vi.fn()}
+        onClear={vi.fn()}
+        placeholder='Search words...'
+        onAdd={onAdd}
+        inlineContent={inline}
+      />,
+    );
+
+    expect(screen.getByRole('textbox')).toHaveClass(padding);
+  });
 });

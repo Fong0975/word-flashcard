@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import type { Mock } from 'vitest';
 
@@ -19,10 +20,12 @@ vi.mock('../shared/components/EntityReviewTab', () => ({
   EntityReviewTab: (props: {
     config: EntityReviewConfig;
     entityListHook: EntityListHook<Question>;
+    searchInlineContent?: ReactNode;
   }) =>
     !props.config.enableSearch ? null : (
       <div>
         <span>{props.config.searchPlaceholder}</span>
+        {props.searchInlineContent}
         <button onClick={() => props.entityListHook.setSearchTerm('apple')}>
           Search
         </button>
@@ -40,6 +43,7 @@ const LocationSearch = () => (
 const renderTab = (path: string, currentPage = 1) => {
   const hook = {
     currentPage,
+    searchTerm: '',
     fetchEntities: vi.fn().mockResolvedValue(undefined),
     setSearchTerm: vi.fn(),
   };
@@ -65,7 +69,45 @@ describe('QuestionsReviewTab search', () => {
     renderTab('/');
 
     expect(
-      screen.getByText('Search questions and options...'),
+      screen.getByText('Search questions, options and notes...'),
+    ).toBeInTheDocument();
+  });
+
+  it.each([
+    { name: 'all fields by default', stored: null, expected: 'all' },
+    {
+      name: 'the persisted narrow scope',
+      stored: 'question',
+      expected: 'question',
+    },
+  ])('searches $name', ({ stored, expected }) => {
+    if (stored !== null) {
+      sessionStorage.setItem('question-review-search-scope', stored);
+    }
+
+    renderTab('/');
+
+    expect(useQuestions).toHaveBeenCalledWith(
+      expect.objectContaining({ searchScope: expected }),
+    );
+  });
+
+  it('switches the scope and persists it', async () => {
+    const user = userEvent.setup();
+    renderTab('/');
+
+    await user.click(
+      screen.getByRole('button', { name: 'Search scope: All fields' }),
+    );
+
+    expect(useQuestions).toHaveBeenLastCalledWith(
+      expect.objectContaining({ searchScope: 'question' }),
+    );
+    expect(sessionStorage.getItem('question-review-search-scope')).toBe(
+      'question',
+    );
+    expect(
+      screen.getByRole('button', { name: 'Search scope: Question only' }),
     ).toBeInTheDocument();
   });
 

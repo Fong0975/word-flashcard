@@ -19,6 +19,7 @@ import (
 // @Param limit query int false "Maximum number of records to return (default: 100, max: 1000)"
 // @Param offset query int false "Number of records to skip (default: 0)"
 // @Param sort query string false "Sort columns, comma-separated. Format: col,-col. Allowed: id,word,familiarity,count_practise,created_at"
+// @Param rank query string false "Result ranking. 'relevance' groups exact word, partial word, then definition/notes matches; sort applies within each group. Omit for plain sorting."
 // @Success 200 {array} models.Word "Words found matching the search criteria"
 // @Failure 400 {object} models.ErrorResponse "Bad request - Invalid request body, filter, or query parameters"
 // @Failure 500 {object} models.ErrorResponse "Internal server error - Failed to fetch data from database"
@@ -51,6 +52,12 @@ func (wc *Controller) SearchWords(c *gin.Context) {
 	}
 	if err := sortParam.Validate(wordSortableColumns); err != nil {
 		common.ResponseError(http.StatusBadRequest, "Invalid sort parameter", models.ErrCodeInvalidRequest, err, c)
+		return
+	}
+
+	rank := c.Query("rank")
+	if err := common.ValidateRankParam(rank); err != nil {
+		common.ResponseError(http.StatusBadRequest, "Invalid rank parameter", models.ErrCodeInvalidRequest, err, c)
 		return
 	}
 
@@ -102,7 +109,12 @@ func (wc *Controller) SearchWords(c *gin.Context) {
 	finalWordIDs := wc.combineWordIDsWithLogic(wordsIDs, wordDefsIDs, searchReq.Logic)
 
 	// ================ 8. Query final words with pagination ================
-	wordEntities, err := wc.queryWordsByIDsWithPagination(finalWordIDs, orderByClauses, &limitPtr, &offsetPtr)
+	var wordEntities []*models.Word
+	if rank == common.RankRelevance {
+		wordEntities, err = wc.queryRankedWordsByIDsWithPagination(finalWordIDs, orderByClauses, wordsIDs, common.ExtractLikeTerms(wordsFilter, schema.WORD_WORD), &limitPtr, &offsetPtr)
+	} else {
+		wordEntities, err = wc.queryWordsByIDsWithPagination(finalWordIDs, orderByClauses, &limitPtr, &offsetPtr)
+	}
 	if err != nil {
 		common.ResponseError(http.StatusInternalServerError, "Failed to fetch final word data from database", models.ErrCodeInternalError, err, c)
 		return

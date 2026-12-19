@@ -43,6 +43,20 @@ describe('ApiService - words', () => {
       expect(JSON.parse(options.body)).toEqual(searchFilter);
     });
 
+    it.each([
+      ['relevance', '?rank=relevance'],
+      [undefined, ''],
+    ] as const)('puts rank=%s in the query string', async (rank, query) => {
+      fetchMock.mockResolvedValueOnce(buildMockResponse([]));
+
+      await apiService.searchWords({ rank });
+
+      const [url] = fetchMock.mock.calls[0];
+      expect(url).toBe(
+        `${API_CONFIG.baseURL}${API_ENDPOINTS.wordsSearch}${query}`,
+      );
+    });
+
     it('sends an empty object as the body when no search filter is provided', async () => {
       fetchMock.mockResolvedValueOnce(buildMockResponse([]));
 

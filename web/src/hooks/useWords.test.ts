@@ -90,6 +90,64 @@ describe('useWords', () => {
     });
   });
 
+  it('searches only the word field when the scope is word', async () => {
+    const { result } = renderHook(() => useWords({ searchScope: 'word' }));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    act(() => {
+      result.current.setSearchTerm('cat');
+    });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    const params = lastCallArg(apiService.searchWords as Mock);
+    expect(params.searchFilter).toEqual({
+      conditions: [
+        { key: 'word', operator: SearchOperation.LIKE, value: '%cat%' },
+      ],
+      logic: SearchLogic.AND,
+    });
+  });
+
+  it.each([
+    {
+      name: 'a keyword is searched',
+      term: 'cat',
+      extraConditions: undefined,
+      rank: 'relevance',
+    },
+    {
+      name: 'a keyword is searched with extra conditions',
+      term: 'cat',
+      extraConditions: [
+        { key: 'familiarity', operator: SearchOperation.EQUALS, value: 'red' },
+      ],
+      rank: 'relevance',
+    },
+    {
+      name: 'there is no keyword',
+      term: '',
+      extraConditions: [
+        { key: 'familiarity', operator: SearchOperation.EQUALS, value: 'red' },
+      ],
+      rank: undefined,
+    },
+  ])(
+    'requests rank $rank when $name',
+    async ({ term, extraConditions, rank }) => {
+      const { result } = renderHook(() => useWords({ extraConditions }));
+      await waitFor(() => expect(result.current.loading).toBe(false));
+
+      if (term) {
+        act(() => {
+          result.current.setSearchTerm(term);
+        });
+        await waitFor(() => expect(result.current.loading).toBe(false));
+      }
+
+      expect(lastCallArg(apiService.searchWords as Mock).rank).toBe(rank);
+    },
+  );
+
   it('passes the sort option through to the API', async () => {
     renderHook(() => useWords({ sort: 'word_asc' }));
 

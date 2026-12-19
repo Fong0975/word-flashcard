@@ -1053,7 +1053,7 @@ const docTemplate = `{
         },
         "/api/questions/search": {
             "post": {
-                "description": "Search questions using filter criteria with pagination and multi-column sorting. An empty body returns all questions.\nAllowed condition keys: question, option_a, option_b, option_c, option_d, reminder.",
+                "description": "Search questions using filter criteria with pagination and multi-column sorting. An empty body returns all questions.\nAllowed condition keys: question, option_a, option_b, option_c, option_d, reference, notes, reminder.",
                 "consumes": [
                     "application/json"
                 ],
@@ -1088,6 +1088,12 @@ const docTemplate = `{
                         "type": "string",
                         "description": "Sort columns/expressions, comma-separated. Format: col,-col,(expr),-(expr). Allowed: id,question,answer,count_practise,count_failure_practise,created_at,updated_at",
                         "name": "sort",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Result ranking. 'relevance' groups whole-word, partial, option, then notes/reference matches; sort applies within each group.",
+                        "name": "rank",
                         "in": "query"
                     }
                 ],
@@ -1768,6 +1774,12 @@ const docTemplate = `{
                         "type": "string",
                         "description": "Sort columns, comma-separated. Format: col,-col. Allowed: id,word,familiarity,count_practise,created_at",
                         "name": "sort",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Result ranking. 'relevance' groups exact word, partial word, then definition/notes matches; sort applies within each group. Omit for plain sorting.",
+                        "name": "rank",
                         "in": "query"
                     }
                 ],

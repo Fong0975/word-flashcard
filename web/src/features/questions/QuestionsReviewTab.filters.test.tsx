@@ -27,6 +27,7 @@ const LocationSearch = () => (
 const renderTab = (path = '/') => {
   const hook = {
     currentPage: 1,
+    searchTerm: '',
     fetchEntities: vi.fn().mockResolvedValue(undefined),
     setSearchTerm: vi.fn(),
   };

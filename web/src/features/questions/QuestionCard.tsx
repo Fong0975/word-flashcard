@@ -1,11 +1,16 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { HighlightedText } from '../../components/ui/HighlightedText';
 import { Question } from '../../types/api';
 import { EntityCard } from '../shared/components/EntityCard';
 import { getAccuracyTextColor } from '../shared/constants/quiz';
 
 import { AccuracyBar } from './AccuracyBar';
+import {
+  HIDDEN_MATCH_LABELS,
+  getHiddenMatchSnippet,
+} from './questionSearchMatch';
 import { calculateAccuracyRate } from './question-detail/utils/accuracyCalculation';
 import { getAvailableOptions } from './question-detail/utils/optionHelpers';
 
@@ -13,12 +18,15 @@ interface QuestionCardProps {
   index: number;
   question: Question;
   className?: string;
+  /** Committed search keyword; marked in the question and options, and explained when found only in the notes or reference. */
+  searchTerm?: string;
 }
 
 export const QuestionCard: React.FC<QuestionCardProps> = ({
   index,
   question,
   className = '',
+  searchTerm = '',
 }) => {
   const navigate = useNavigate();
 
@@ -27,6 +35,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   };
 
   const availableOptions = getAvailableOptions(question);
+  const hiddenMatch = getHiddenMatchSnippet(question, searchTerm);
   const accuracyRate = calculateAccuracyRate(
     question.count_practise,
     question.count_failure_practise,
@@ -85,12 +94,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           {/* Question Content - Full Width */}
           <div className='mb-4'>
             <h3 className='text-lg leading-relaxed font-semibold text-gray-900 dark:text-white'>
-              {question.question}
+              <HighlightedText text={question.question} term={searchTerm} />
             </h3>
           </div>
 
           {/* Options - Responsive Layout */}
-          <div className='mb-8'>
+          <div className={hiddenMatch ? 'mb-3' : 'mb-8'}>
             <div className='grid grid-cols-1 gap-2 md:grid-cols-2'>
               {availableOptions.map(option => (
                 <div
@@ -101,12 +110,22 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     {option.key}
                   </span>
                   <span className='leading-relaxed text-gray-600 dark:text-gray-300'>
-                    {option.value}
+                    <HighlightedText text={option.value} term={searchTerm} />
                   </span>
                 </div>
               ))}
             </div>
           </div>
+
+          {/* Where the keyword was found when the card does not show it itself */}
+          {hiddenMatch && (
+            <p className='text-supporting mb-8 line-clamp-2 text-xs'>
+              <span className='mr-1.5 inline-flex rounded-full bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-800 dark:bg-primary-400/20 dark:text-primary-200'>
+                {HIDDEN_MATCH_LABELS[hiddenMatch.kind]}
+              </span>
+              <HighlightedText text={hiddenMatch.text} term={searchTerm} />
+            </p>
+          )}
 
           {/* Statistics */}
           <div
