@@ -45,7 +45,7 @@ export const DetailPageLayout: React.FC<DetailPageLayoutProps> = ({
   const spacing = CARD_SPACING[compact ? 'compact' : 'regular'];
 
   return (
-    <div className='flex h-screen flex-col overflow-hidden pt-[env(safe-area-inset-top)] pb-[max(1rem,env(safe-area-inset-bottom))] transition-colors duration-300 sm:pb-0'>
+    <div className='flex h-screen flex-col overflow-hidden pb-[max(1rem,env(safe-area-inset-bottom))] transition-colors duration-300 sm:pb-0'>
       <PageBackground />
       <Header />
       <main className='flex flex-1 flex-col overflow-hidden'>

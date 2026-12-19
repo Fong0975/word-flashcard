@@ -64,7 +64,7 @@ function HomePage() {
   );
 
   return (
-    <div className='flex min-h-screen flex-col pt-[env(safe-area-inset-top)] pb-[max(1rem,env(safe-area-inset-bottom))] transition-colors duration-300 sm:pb-0'>
+    <div className='flex min-h-screen flex-col pb-[max(1rem,env(safe-area-inset-bottom))] transition-colors duration-300 sm:pb-0'>
       <PageBackground />
       <Header />
 
