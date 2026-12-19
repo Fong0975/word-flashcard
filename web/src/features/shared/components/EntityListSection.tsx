@@ -8,6 +8,14 @@ import { TotalCountLabel } from './TotalCountLabel';
 interface EntityListSectionProps<T extends BaseEntity> {
   entities: readonly T[];
   renderCard: (entity: T, index: number) => ReactNode;
+  /**
+   * Heading shown above an entity, e.g. where a new group of results starts.
+   * Receives the entity before it on the page (undefined for the first one).
+   * Its top gap matches the one between groups: below the toolbar it is
+   * `pt-4` on top of the toolbar's `mb-2`, between cards `pt-3` on top of the
+   * list's `space-y-3`, so both come to 1.5rem.
+   */
+  renderGroupHeader?: (entity: T, previous: T | undefined) => ReactNode;
   /** Controls shown above the first card, opposite the total count. */
   toolbarContent?: ReactNode;
   currentPage: number;
@@ -29,6 +37,7 @@ interface EntityListSectionProps<T extends BaseEntity> {
 export const EntityListSection = <T extends BaseEntity>({
   entities,
   renderCard,
+  renderGroupHeader,
   toolbarContent,
   currentPage,
   itemsPerPage,
@@ -57,11 +66,17 @@ export const EntityListSection = <T extends BaseEntity>({
       </div>
     </div>
     <div className='space-y-3'>
-      {entities.map((entity, index) => (
-        <div key={entity.id}>
-          {renderCard(entity, (currentPage - 1) * itemsPerPage + index + 1)}
-        </div>
-      ))}
+      {entities.map((entity, index) => {
+        const groupHeader = renderGroupHeader?.(entity, entities[index - 1]);
+        return (
+          <div key={entity.id}>
+            {groupHeader && (
+              <div className={index > 0 ? 'pt-3' : 'pt-4'}>{groupHeader}</div>
+            )}
+            {renderCard(entity, (currentPage - 1) * itemsPerPage + index + 1)}
+          </div>
+        );
+      })}
     </div>
 
     {loading && (

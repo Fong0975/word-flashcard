@@ -26,6 +26,11 @@ interface EntityReviewTabProps<
   readonly actions: EntityReviewActions;
   readonly entityListHook: EntityListHook<T>;
   readonly renderCard: (entity: T, index: number) => ReactNode;
+  /** Heading shown above an entity that starts a new group of results. */
+  readonly renderGroupHeader?: (
+    entity: T,
+    previous: T | undefined,
+  ) => ReactNode;
   readonly additionalContent?: ReactNode;
   readonly quickFiltersContent?: ReactNode;
   /** Whether a quick filter is narrowing the list; affects the empty state. */
@@ -33,6 +38,8 @@ interface EntityReviewTabProps<
   /** View controls (e.g. sorting) of the list; hidden while it is empty. */
   readonly toolbarContent?: ReactNode;
   readonly onTotalCountClick?: () => void;
+  /** Compact control placed inside the search input, at its right edge. */
+  readonly searchInlineContent?: ReactNode;
   /**
    * Enables a '+' button in the search bar. `canAdd` decides, for the
    * committed (trimmed) search term, whether the entity is still missing.
@@ -79,11 +86,13 @@ export const EntityReviewTab = <T extends BaseEntity>({
   actions,
   entityListHook,
   renderCard,
+  renderGroupHeader,
   additionalContent,
   quickFiltersContent,
   hasActiveFilters,
   toolbarContent,
   onTotalCountClick,
+  searchInlineContent,
   addFromSearch,
   className = '',
 }: EntityReviewTabProps<T>) => {
@@ -196,6 +205,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
             `Search ${config.entityNamePlural.toLowerCase()}...`
           }
           quickFiltersContent={quickFiltersContent}
+          inlineContent={searchInlineContent}
         />
       )}
 
@@ -223,6 +233,7 @@ export const EntityReviewTab = <T extends BaseEntity>({
         <EntityListSection
           entities={entities}
           renderCard={renderCard}
+          renderGroupHeader={renderGroupHeader}
           toolbarContent={toolbarContent}
           currentPage={currentPage}
           itemsPerPage={itemsPerPage}

@@ -27,11 +27,14 @@ const buildWord = (overrides: Partial<Word> = {}): Word => ({
   ...overrides,
 });
 
-const renderWithRouter = (word: Word) =>
+const renderWithRouter = (word: Word, searchTerm?: string) =>
   render(
     <TestMemoryRouter initialEntries={['/']}>
       <Routes>
-        <Route path='/' element={<WordCard index={1} word={word} />} />
+        <Route
+          path='/'
+          element={<WordCard index={1} word={word} searchTerm={searchTerm} />}
+        />
         <Route path='/word/:wordText' element={<div>Word detail page</div>} />
       </Routes>
     </TestMemoryRouter>,
@@ -43,6 +46,68 @@ describe('WordCard', () => {
     expect(screen.getByText('apple')).toBeInTheDocument();
     expect(screen.getByText(/1 definition/)).toBeInTheDocument();
     expect(screen.getByText(/2 practises/)).toBeInTheDocument();
+  });
+
+  it.each([
+    {
+      name: 'marks the keyword inside the word',
+      word: buildWord({ word: 'unpleasant' }),
+      term: 'pleas',
+      marks: ['pleas'],
+      source: null,
+    },
+    {
+      name: 'explains a definition-only match with a marked excerpt',
+      word: buildWord({
+        definitions: [
+          {
+            id: 1,
+            definition: 'a pleasant stay',
+            examples: [],
+            notes: '',
+            part_of_speech: 'noun',
+            phonetics: {},
+          },
+        ],
+      }),
+      term: 'pleasant',
+      marks: ['pleasant'],
+      source: 'In definition',
+    },
+    {
+      name: 'explains a notes-only match',
+      word: buildWord({
+        definitions: [
+          {
+            id: 1,
+            definition: 'a fruit',
+            examples: [],
+            notes: '## Tip\n- very **pleasant**',
+            part_of_speech: 'noun',
+            phonetics: {},
+          },
+        ],
+      }),
+      term: 'pleasant',
+      marks: ['pleasant'],
+      source: 'In notes',
+    },
+    {
+      name: 'marks nothing without a keyword',
+      word: buildWord(),
+      term: '',
+      marks: [],
+      source: null,
+    },
+  ])('$name', ({ word, term, marks, source }) => {
+    const { container } = renderWithRouter(word, term);
+
+    expect(
+      Array.from(container.querySelectorAll('mark')).map(m => m.textContent),
+    ).toEqual(marks);
+    ['In definition', 'In notes'].forEach(label => {
+      expect(screen.queryByText(label) !== null).toBe(label === source);
+    });
   });
 
   it('uses singular phrasing for one practice', () => {

@@ -29,6 +29,20 @@ describe('ActionButton', () => {
     ).toBeInTheDocument();
   });
 
+  it.each([
+    { name: 'sets', title: 'Hover text', expected: 'Hover text' },
+    { name: 'omits', title: undefined, expected: null },
+  ])('$name the native tooltip from title', ({ title, expected }) => {
+    render(<ActionButton label='Actions' title={title} items={buildItems()} />);
+
+    const button = screen.getByRole('button', { name: /actions/i });
+    if (expected === null) {
+      expect(button).not.toHaveAttribute('title');
+    } else {
+      expect(button).toHaveAttribute('title', expected);
+    }
+  });
+
   it('opens the dropdown and invokes the item handler on click', async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();

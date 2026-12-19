@@ -25,6 +25,22 @@ describe('SortMenu', () => {
     ).toBeInTheDocument();
   });
 
+  it.each([
+    { name: 'shows the hint as the native tooltip', hint: 'Grouped first' },
+    { name: 'has no tooltip without a hint', hint: undefined },
+  ])('$name', ({ hint }) => {
+    render(
+      <SortMenu options={OPTIONS} value='' onChange={vi.fn()} hint={hint} />,
+    );
+
+    const button = screen.getByRole('button', { name: 'Sort: Default' });
+    if (hint === undefined) {
+      expect(button).not.toHaveAttribute('title');
+    } else {
+      expect(button).toHaveAttribute('title', hint);
+    }
+  });
+
   it('reports the picked option value', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

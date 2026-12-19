@@ -56,6 +56,47 @@ describe('EntityListSection', () => {
     );
   });
 
+  it('renders a group header only where the callback returns one', () => {
+    const renderGroupHeader = vi.fn(
+      (entity: TestEntity, previous: TestEntity | undefined) =>
+        previous && previous.id === 1 ? null : <h3>Group of {entity.name}</h3>,
+    );
+    render(
+      <EntityListSection
+        {...baseProps}
+        entities={buildEntities(3)}
+        renderCard={entity => <span>{entity.name}</span>}
+        renderGroupHeader={renderGroupHeader}
+        currentPage={1}
+        itemsPerPage={10}
+        totalCount={3}
+        loading={false}
+        totalPages={1}
+        hasNext={false}
+        hasPrevious={false}
+      />,
+    );
+
+    expect(
+      screen.getAllByRole('heading').map(heading => heading.textContent),
+    ).toEqual(['Group of word-1', 'Group of word-3']);
+    const [firstHeader, secondHeader] = screen
+      .getAllByRole('heading')
+      .map(heading => heading.parentElement);
+    expect(firstHeader).toHaveClass('pt-4');
+    expect(secondHeader).toHaveClass('pt-3');
+    expect(renderGroupHeader).toHaveBeenNthCalledWith(
+      1,
+      { id: 1, name: 'word-1' },
+      undefined,
+    );
+    expect(renderGroupHeader).toHaveBeenNthCalledWith(
+      2,
+      { id: 2, name: 'word-2' },
+      { id: 1, name: 'word-1' },
+    );
+  });
+
   it('shows the total count as plain text when there is no click handler', () => {
     render(
       <EntityListSection

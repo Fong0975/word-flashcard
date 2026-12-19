@@ -128,6 +128,11 @@ export interface WordsSearchParams extends PaginationParams {
   readonly familiarity?: readonly FamiliarityLevel[];
   readonly hasDefinitions?: boolean;
   readonly sort?: string;
+  /**
+   * `relevance` groups results as exact word, partial word, then
+   * definition/notes matches; `sort` then applies within each group.
+   */
+  readonly rank?: 'relevance';
 }
 
 /**

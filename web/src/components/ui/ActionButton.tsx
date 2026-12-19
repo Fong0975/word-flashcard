@@ -10,6 +10,8 @@ interface ActionButtonProps {
   className?: string;
   /** Accessible name, for when the visible label lacks context. */
   ariaLabel?: string;
+  /** Native tooltip shown when hovering the button. */
+  title?: string;
   /** Trigger edge the menu lines up with. */
   menuAlign?: 'left' | 'right';
 }
@@ -21,6 +23,7 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
   disabled = false,
   className = '',
   ariaLabel,
+  title,
   menuAlign,
 }) => {
   const buttonClass = `
@@ -40,6 +43,7 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
       className={buttonClass}
       disabled={disabled}
       aria-label={ariaLabel}
+      title={title}
     >
       <div className='flex items-center space-x-2'>
         {icon && <span>{icon}</span>}

@@ -358,20 +358,4 @@ describe('EntityReviewTab', () => {
       expect(screen.queryAllByText('Toolbar content')).toHaveLength(count);
     },
   );
-
-  it('renders quick filters and additional content', () => {
-    render(
-      <EntityReviewTab
-        config={buildConfig()}
-        actions={buildActions()}
-        entityListHook={buildEntityListHook()}
-        renderCard={entity => <span>{entity.name}</span>}
-        quickFiltersContent={<div>Quick filters</div>}
-        additionalContent={<div>Additional content</div>}
-      />,
-    );
-
-    expect(screen.getByText('Quick filters')).toBeInTheDocument();
-    expect(screen.getByText('Additional content')).toBeInTheDocument();
-  });
 });

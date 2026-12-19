@@ -11,6 +11,8 @@ interface SortMenuProps<TValue extends string> {
   readonly options: readonly SortOption<TValue>[];
   readonly value: string;
   readonly onChange: (value: TValue) => void;
+  /** Optional explanation shown as a tooltip when hovering the button. */
+  readonly hint?: string;
 }
 
 /**
@@ -21,12 +23,14 @@ export const SortMenu = <TValue extends string>({
   options,
   value,
   onChange,
+  hint,
 }: SortMenuProps<TValue>) => {
   const label =
     options.find(option => option.value === value)?.label ?? options[0].label;
 
   return (
     <ActionButton
+      title={hint}
       label={label}
       ariaLabel={`Sort: ${label}`}
       menuAlign='left'
